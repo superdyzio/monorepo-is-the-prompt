@@ -19,4 +19,8 @@ describe('formatPrice', () => {
     expect(formatPrice(19.99, 'EUR')).toBe('19,99 €');
     expect(formatPrice(5, 'USD')).toBe('5,00 $');
   });
+
+  it('formats large refunds', () => {
+    expect(formatPrice(-1250000)).toBe('-1 250 000,00zł');
+  });
 });
