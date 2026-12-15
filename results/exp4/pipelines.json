@@ -28,5 +28,10 @@
     "kind": "readiness",
     "ref": "exp4/pilot-f1b merge of fixed baseline (PR #2)",
     "at": "2026-12-15T17:57:48+01:00"
+  },
+  {
+    "kind": "readiness",
+    "ref": "exp4/pilot-f1b",
+    "at": "2026-12-15T18:40:46+01:00"
   }
 ]
