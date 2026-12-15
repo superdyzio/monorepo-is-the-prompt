@@ -1,4 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
+import { applyDiscount, orderDiscountPercent } from '@shop-ws/checkout-util';
 import { Product } from '@shop-ws/shared-data-access-api';
 
 export interface CartItem {
@@ -22,6 +23,13 @@ export class CartService {
       Math.round(
         this._items().reduce((s, i) => s + i.unitPrice * i.quantity, 0) * 100,
       ) / 100,
+  );
+
+  /** Discount percent applied at checkout (10% over 500 PLN). */
+  readonly discountPercent = computed(() => orderDiscountPercent(this.total()));
+  /** Total payable after discount, in PLN. */
+  readonly payableTotal = computed(() =>
+    applyDiscount(this.total(), this.discountPercent()),
   );
 
   add(product: Pick<Product, 'id' | 'name' | 'price'>, quantity = 1): void {

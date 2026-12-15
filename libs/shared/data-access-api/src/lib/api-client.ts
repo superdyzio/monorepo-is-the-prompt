@@ -24,12 +24,14 @@ export class ApiClient {
     return of(structuredClone(this.orders));
   }
 
-  createOrder(customer: string, lines: OrderLine[]): Observable<Order> {
+  createOrder(
+    customer: string,
+    lines: OrderLine[],
+    discountPercent = 0,
+  ): Observable<Order> {
     const id = Math.max(0, ...this.orders.map((o) => o.id)) + 1;
-    const total =
-      Math.round(
-        lines.reduce((sum, l) => sum + l.unitPrice * l.quantity, 0) * 100,
-      ) / 100;
+    const gross = lines.reduce((sum, l) => sum + l.unitPrice * l.quantity, 0);
+    const total = Math.round(gross * (100 - discountPercent)) / 100;
     const order: Order = {
       id,
       createdAt: new Date().toISOString(),

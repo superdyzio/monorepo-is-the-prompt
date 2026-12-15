@@ -15,7 +15,8 @@ describe('CartPage', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelectorAll('.line').length).toBe(2);
     expect(el.querySelector('.line')?.textContent).toContain('109,80 zł');
-    expect(el.querySelector('.total')?.textContent).toContain('1 358,80 zł');
+    expect(el.querySelector('.total')?.textContent).toContain('1 222,92 zł');
+    expect(el.querySelector('.discount')?.textContent).toContain('135,88 zł');
   });
 
   it('confirms a placed order with the customer-facing order number', async () => {
@@ -30,5 +31,15 @@ describe('CartPage', () => {
       /Order ORD\/\d{4}\/000126 confirmed/,
     );
     expect(el.querySelector('.total')?.textContent).toContain('0,00 zł');
+  });
+
+  it('does not discount orders of 500 PLN or less', async () => {
+    const cart = TestBed.inject(CartService);
+    cart.add({ id: 'p-500', name: 'Beans 500', price: 500 });
+    const fixture = TestBed.createComponent(CartPage);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.discount')).toBeNull();
+    expect(el.querySelector('.total')?.textContent).toContain('500,00 zł');
   });
 });

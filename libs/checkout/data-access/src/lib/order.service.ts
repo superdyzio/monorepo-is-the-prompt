@@ -16,7 +16,7 @@ export class OrderService {
       unitPrice: i.unitPrice,
     }));
     return this.api
-      .createOrder(customer, lines)
+      .createOrder(customer, lines, this.cart.discountPercent())
       .pipe(tap(() => this.cart.clear()));
   }
 }
