@@ -1,0 +1,457 @@
+
+ NX   Running target test for 12 projects:
+
+- admin-feature-products
+- shared-data-access-api
+- admin-feature-orders
+- checkout-data-access
+- catalog-data-access
+- shared-util-format
+- checkout-feature
+- catalog-feature
+- checkout-util
+- shared-ui
+- admin
+- shop
+
+
+
+> nx run shared-data-access-api:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/selftest-victims/repo/libs/shared/data-access-api
+
+ ✓ |shared-data-access-api| src/lib/api-client.spec.ts (2 tests) 3ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  17:09:53
+   Duration  658ms (transform 91ms, setup 243ms, import 13ms, tests 3ms, environment 321ms)
+
+
+> nx run shared-util-format:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/selftest-victims/repo/libs/shared/util-format
+
+ ✓ |shared-util-format| src/lib/format-date.spec.ts (2 tests) 2ms
+ ❯ |shared-util-format| src/lib/format-price.spec.ts (4 tests | 3 failed) 5ms
+     × formats złoty by default with Polish separators 4ms
+     × groups large amounts and keeps two decimals 0ms
+     × formats refunds (negative amounts) with a leading minus 0ms
+     ✓ supports other currencies when passed explicitly 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |shared-util-format| src/lib/format-price.spec.ts > formatPrice > formats złoty by default with Polish separators
+AssertionError: expected '1 234,50 €' to be '1 234,50 zł' // Object.is equality
+
+Expected: "1 234,50 zł"
+Received: "1 234,50 €"
+
+ ❯ src/lib/format-price.spec.ts:5:33
+      3| describe('formatPrice', () => {
+      4|   it('formats złoty by default with Polish separators', () => {
+      5|     expect(formatPrice(1234.5)).toBe('1 234,50 zł');
+       |                                 ^
+      6|     expect(formatPrice(0)).toBe('0,00 zł');
+      7|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |shared-util-format| src/lib/format-price.spec.ts > formatPrice > groups large amounts and keeps two decimals
+AssertionError: expected '1 250 000,00 €' to be '1 250 000,00 zł' // Object.is equality
+
+Expected: "1 250 000,00 zł"
+Received: "1 250 000,00 €"
+
+ ❯ src/lib/format-price.spec.ts:10:34
+      8|
+      9|   it('groups large amounts and keeps two decimals', () => {
+     10|     expect(formatPrice(1250000)).toBe('1 250 000,00 zł');
+       |                                  ^
+     11|     expect(formatPrice(9.999)).toBe('10,00 zł');
+     12|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |shared-util-format| src/lib/format-price.spec.ts > formatPrice > formats refunds (negative amounts) with a leading minus
+AssertionError: expected '-49,90 €' to be '-49,90 zł' // Object.is equality
+
+Expected: "-49,90 zł"
+Received: "-49,90 €"
+
+ ❯ src/lib/format-price.spec.ts:15:32
+     13|
+     14|   it('formats refunds (negative amounts) with a leading minus', () => {
+     15|     expect(formatPrice(-49.9)).toBe('-49,90 zł');
+       |                                ^
+     16|   });
+     17|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 3 passed (6)
+   Start at  17:09:53
+   Duration  664ms (transform 154ms, setup 470ms, import 13ms, tests 7ms, environment 654ms)
+
+Warning: command "vitest" exited with non-zero status code
+> nx run shared-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/selftest-victims/repo/libs/shared/ui
+
+ ✓ |shared-ui| src/lib/ui.spec.ts (2 tests) 45ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  17:09:53
+   Duration  705ms (transform 88ms, setup 239ms, import 16ms, tests 45ms, environment 322ms)
+
+
+> nx run checkout-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/selftest-victims/repo/libs/checkout/util
+
+ ✓ |checkout-util| src/lib/checkout-util.spec.ts (5 tests) 2ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  17:09:55
+   Duration  558ms (transform 81ms, setup 223ms, import 7ms, tests 2ms, environment 238ms)
+
+
+> nx run catalog-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/selftest-victims/repo/libs/catalog/data-access
+
+ ✓ |catalog-data-access| src/lib/product.service.spec.ts (2 tests) 9ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  17:09:55
+   Duration  545ms (transform 87ms, setup 212ms, import 15ms, tests 9ms, environment 230ms)
+
+
+> nx run checkout-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/selftest-victims/repo/libs/checkout/data-access
+
+ ✓ |checkout-data-access| src/lib/checkout-data-access.spec.ts (3 tests) 10ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  17:09:55
+   Duration  526ms (transform 90ms, setup 202ms, import 15ms, tests 10ms, environment 224ms)
+
+
+> nx run admin-feature-orders:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/selftest-victims/repo/libs/admin/feature-orders
+
+ ❯ |admin-feature-orders| src/lib/orders-list.spec.ts (2 tests | 1 failed) 44ms
+     ✓ renders one row per order with number, date and customer 35ms
+     × shows order totals as prices 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |admin-feature-orders| src/lib/orders-list.spec.ts > OrdersList > shows order totals as prices
+AssertionError: expected [ Array(3) ] to deeply equal [ '1 249,00 zł', '229,79 zł', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "1 249,00 zł",
+-   "229,79 zł",
+-   "118,50 zł",
++   "1 249,00 €",
++   "229,79 €",
++   "118,50 €",
+  ]
+
+ ❯ src/lib/orders-list.spec.ts:29:20
+     27|       (td) => td.textContent,
+     28|     );
+     29|     expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);
+       |                    ^
+     30|   });
+     31| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  17:09:57
+   Duration  596ms (transform 95ms, setup 203ms, import 27ms, tests 44ms, environment 240ms)
+
+Warning: command "vitest" exited with non-zero status code
+> nx run checkout-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/selftest-victims/repo/libs/checkout/feature
+
+ ❯ |checkout-feature| src/lib/cart-page.spec.ts (2 tests | 2 failed) 57ms
+     × lists cart lines and the total in złoty 49ms
+     × confirms a placed order with the customer-facing order number 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |checkout-feature| src/lib/cart-page.spec.ts > CartPage > lists cart lines and the total in złoty
+AssertionError: expected ' 2 × Ethiopia Yirgacheffe 250 g — 109…' to contain '109,80 zł'
+
+Expected: "109,80 zł"
+Received: " 2 × Ethiopia Yirgacheffe 250 g — 109,80 €  Remove "
+
+ ❯ src/lib/cart-page.spec.ts:17:52
+     15|     const el = fixture.nativeElement as HTMLElement;
+     16|     expect(el.querySelectorAll('.line').length).toBe(2);
+     17|     expect(el.querySelector('.line')?.textContent).toContain('109,80 z…
+       |                                                    ^
+     18|     expect(el.querySelector('.total')?.textContent).toContain('1 358,8…
+     19|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |checkout-feature| src/lib/cart-page.spec.ts > CartPage > confirms a placed order with the customer-facing order number
+AssertionError: expected 'Total: 0,00 €' to contain '0,00 zł'
+
+Expected: "0,00 zł"
+Received: "Total: 0,00 €"
+
+ ❯ src/lib/cart-page.spec.ts:32:53
+     30|       /Order ORD\/\d{4}\/000126 confirmed/,
+     31|     );
+     32|     expect(el.querySelector('.total')?.textContent).toContain('0,00 zł…
+       |                                                     ^
+     33|   });
+     34| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  17:09:57
+   Duration  600ms (transform 102ms, setup 194ms, import 35ms, tests 57ms, environment 233ms)
+
+Warning: command "vitest" exited with non-zero status code
+> nx run catalog-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/selftest-victims/repo/libs/catalog/feature
+
+ ❯ |catalog-feature| src/lib/catalog-feature.spec.ts (3 tests | 2 failed) 59ms
+     × shows every product with its price in złoty 46ms
+     × renders the product page with price and stock 9ms
+     ✓ shows a not-found message for unknown products 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |catalog-feature| src/lib/catalog-feature.spec.ts > ProductList > shows every product with its price in złoty
+AssertionError: expected '1 249,00 €' to be '1 249,00 zł' // Object.is equality
+
+Expected: "1 249,00 zł"
+Received: "1 249,00 €"
+
+ ❯ src/lib/catalog-feature.spec.ts:15:59
+     13|     );
+     14|     expect(items.length).toBe(5);
+     15|     expect(items[3].querySelector('.price')?.textContent).toBe('1 249,…
+       |                                                           ^
+     16|   });
+     17| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |catalog-feature| src/lib/catalog-feature.spec.ts > ProductDetail > renders the product page with price and stock
+AssertionError: expected '129,00 €' to be '129,00 zł' // Object.is equality
+
+Expected: "129,00 zł"
+Received: "129,00 €"
+
+ ❯ src/lib/catalog-feature.spec.ts:28:53
+     26|       'Brazil Cerrado 1 kg',
+     27|     );
+     28|     expect(el.querySelector('.price')?.textContent).toBe('129,00 zł');
+       |                                                     ^
+     29|     expect(el.querySelector('.stock')?.textContent?.trim()).toBe(
+     30|       'In stock: 12',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  17:09:57
+   Duration  625ms (transform 102ms, setup 205ms, import 48ms, tests 59ms, environment 233ms)
+
+Warning: command "vitest" exited with non-zero status code
+> nx run admin-feature-products:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/selftest-victims/repo/libs/admin/feature-products
+
+ ❯ |admin-feature-products| src/lib/products-admin.spec.ts (2 tests | 1 failed) 39ms
+     × lists products with shop prices 33ms
+     ✓ highlights products with low stock 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |admin-feature-products| src/lib/products-admin.spec.ts > ProductsAdmin > lists products with shop prices
+AssertionError: expected '119,99 €' to be '119,99 zł' // Object.is equality
+
+Expected: "119,99 zł"
+Received: "119,99 €"
+
+ ❯ src/lib/products-admin.spec.ts:12:58
+     10|     );
+     11|     expect(rows.length).toBe(5);
+     12|     expect(rows[4].querySelector('.price')?.textContent).toBe('119,99 …
+       |                                                          ^
+     13|   });
+     14|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  17:09:59
+   Duration  589ms (transform 75ms, setup 170ms, import 19ms, tests 39ms, environment 280ms)
+
+Warning: command "vitest" exited with non-zero status code
+> nx run admin:test
+
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+chunk-CGZBV6BD.js    | -                 |   4.12 kB | 
+spec-app-app.js      | spec-app-app      |   2.84 kB | 
+init-testbed.js      | init-testbed      |   2.27 kB | 
+vitest-mock-patch.js | vitest-mock-patch |   1.02 kB | 
+init-compiler.js     | init-compiler     | 166 bytes | 
+styles.css           | styles            |  67 bytes | 
+
+                     | Initial total     |  10.49 kB
+
+Application bundle generation complete. [0.586 seconds] - 2026-12-15T16:09:59.062Z
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/selftest-victims/repo
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  17:09:59
+   Duration  501ms (transform 23ms, setup 141ms, import 25ms, tests 26ms, environment 231ms)
+
+
+> nx run shop:test
+
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+spec-app-app.js      | spec-app-app      |  10.35 kB | 
+chunk-RSTWSNOR.js    | -                 |   4.80 kB | 
+init-testbed.js      | init-testbed      |   2.27 kB | 
+vitest-mock-patch.js | vitest-mock-patch |   1.02 kB | 
+init-compiler.js     | init-compiler     | 166 bytes | 
+styles.css           | styles            |  66 bytes | 
+
+                     | Initial total     |  18.68 kB
+
+Application bundle generation complete. [0.660 seconds] - 2026-12-15T16:09:59.099Z
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/selftest-victims/repo
+
+ ❯  shop  apps/shop/src/app/app.spec.ts (2 tests | 2 failed) 27ms
+     × shows an empty cart summary in the header 23ms
+     × updates the header when products are added to the cart 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   shop  apps/shop/src/app/app.spec.ts > App (shop) > shows an empty cart summary in the header
+AssertionError: expected 'Cart: 0 items · 0,00 €' to be 'Cart: 0 items · 0,00 zł' // Object.is equality
+
+Expected: "Cart: 0 items · 0,00 zł"
+Received: "Cart: 0 items · 0,00 €"
+
+ ❯ apps/shop/src/app/app.spec.ts:20:34
+     18|       '.cart-summary',
+     19|     );
+     20|     expect(summary?.textContent).toBe('Cart: 0 items · 0,00 zł');
+       |                                  ^
+     21|   });
+     22|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   shop  apps/shop/src/app/app.spec.ts > App (shop) > updates the header when products are added to the cart
+AssertionError: expected 'Cart: 2 items · 258,00 €' to be 'Cart: 2 items · 258,00 zł' // Object.is equality
+
+Expected: "Cart: 2 items · 258,00 zł"
+Received: "Cart: 2 items · 258,00 €"
+
+ ❯ apps/shop/src/app/app.spec.ts:33:34
+     31|       '.cart-summary',
+     32|     );
+     33|     expect(summary?.textContent).toBe('Cart: 2 items · 258,00 zł');
+       |                                  ^
+     34|   });
+     35| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  17:09:59
+   Duration  493ms (transform 30ms, setup 134ms, import 30ms, tests 27ms, environment 223ms)
+
+
+
+
+ NX   Running target test for 12 projects failed
+
+Failed tasks:
+
+- shared-util-format:test
+- admin-feature-orders:test
+- checkout-feature:test
+- catalog-feature:test
+- admin-feature-products:test
+- shop:test
+
+  Run duration:      7.0s
+  Cache:             Skipped (--skip-nx-cache)
+  Critical path:     1.9s (1 task)
+  Recoverable time:  5.1s (73% of the run)

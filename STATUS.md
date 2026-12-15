@@ -8,8 +8,9 @@
 > 5. **Enable Self-Healing CI** (https://cloud.nx.app/go/workspace/settings/self-healing-ci), keep **GitHub PR comments ON**, **auto-apply OFF**.
 
 - Session start: 2026-12-15 15:59 CET · DEADLINE 21:59 · runs stop-at 20:59
-- Phase: 2/3 (harness + pilot)
+- Phase: 4 (runs) — started 17:2x, queue = 32 primary + 48 pre-registered extension runs, PARALLEL=3, stop-at 20:59
 - Done: Phase 0 (workspace, Nx Cloud id, CI w/ fix-ci + start-ci-run), Phase 1 (shop workspace, 3 baseline branches, verified trap: EUR default breaks 6 projects; boundary lint works), MCP/plugin vendored, isolation smoke tests
-- Next: harness (run-all/judge/analyze/exp4), pilot runs, HYPOTHESES.md
-- ETA: runs start ~18:30
-- Cost so far: ~$0.2 (smoke tests) + pilot in progress
+- Done (Phase 2/3): harness (run-one, run-all, wait, judge, analyze, exp4), pilot 8/8 VALID, victim self-test PASS, HYPOTHESES.md committed, profile = fallback (clean profile not logged in)
+- Next: runs in background; Exp4 waits for Nx Cloud VCS integration (readiness re-check every 30 min, BLOCKED at 19:59)
+- ETA: primary queue ~25 min, extension ~40 min; Phase 5 analysis after
+- Cost so far: ~$1.2 (smoke + pilot subjects ~$0.8, pilot judge ~$0.4)

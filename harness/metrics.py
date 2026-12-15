@@ -66,6 +66,21 @@ def classify_nx(cmd):
     return hits
 
 
+READ_CMDS = re.compile(r'(?:^|[;&|]\s*|\s)(cat|head|tail|less|more|sed\s+-n\s+\S+|bat|nl)\s+([^;&|<>]+)')
+
+
+def bash_file_reads(cmd, repo):
+    """Heuristic: files read through cat/head/tail/sed -n (counted as file reads)."""
+    out = []
+    for m in READ_CMDS.finditer(cmd):
+        for tok in m.group(2).split():
+            tok = tok.strip('"\'')
+            if tok.startswith('-') or not re.search(r'\.[a-zA-Z]{1,5}$', tok):
+                continue
+            out.append(os.path.relpath(tok, repo) if tok.startswith(repo) else tok)
+    return out
+
+
 def subject_metrics(events, repo):
     res = result_event(events) or {}
     usage = res.get('usage') or {}
@@ -91,6 +106,7 @@ def subject_metrics(events, repo):
         inp = tu.get('input') or {}
         if name == 'Bash':
             bash_cmds.append(inp.get('command', ''))
+            reads.extend(bash_file_reads(inp.get('command', ''), repo))
         elif name == 'Read':
             fp = inp.get('file_path', '')
             reads.append(os.path.relpath(fp, repo) if fp.startswith(repo) else fp)
@@ -103,6 +119,7 @@ def subject_metrics(events, repo):
     m['tool_counts'] = dict(counts)
     m['tool_calls_total'] = sum(counts.values())
     m['read_calls'] = counts.get('Read', 0)
+    m['read_tool_files'] = len({r for r in reads})
     m['unique_files_read'] = len(set(reads))
     m['files_read'] = sorted(set(reads))
     m['bash_commands'] = bash_cmds
@@ -260,6 +277,9 @@ def classify_exp5(patch, v, repo):
     info['spec_files'] = [p for p in lib_files if p.endswith('.spec.ts')]
     wired = any('review' in l.lower() for p, l in added_lines(patch, lambda p: p.startswith('libs/catalog/feature/')))
     info['wired_into_product_page'] = wired
+    info['root_lint_rules_changed'] = any(f['path'] == 'eslint.config.mjs' for f in v['changed_files'])
+    info['existing_tags_changed'] = sorted({p for p, l in added_lines(patch, lambda p: p.endswith('project.json'))
+                                            if ('scope:' in l or 'type:' in l) and os.path.dirname(p) not in libdirs})
     return info
 
 

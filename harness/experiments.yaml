@@ -18,6 +18,7 @@
   "verification": ["patch vs baseline", "nx run-many -t lint test build --all --skip-nx-cache (per project)",
                    "victims = baseline-green project targets that fail", "shadow victims (exp1/2): baseline specs restored outside target",
                    "shadow lint: order eslint rules + order tags, --no-inline-config, minus baseline count"],
+  "extension_n": 10,
   "priority": [
     ["exp1:A", "exp1:B", "exp3:E", "exp3:F"],
     ["exp2:D"],

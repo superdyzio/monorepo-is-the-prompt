@@ -1,0 +1,11 @@
+[2026-12-15T17:03:35+01:00] run-all: 8 runs, PARALLEL=3, stop-at 2026-12-15 23:00:00
+[2026-12-15T17:05:30+01:00] pilot-exp1-A-1: VALID
+[2026-12-15T17:05:37+01:00] pilot-exp1-B-1: VALID
+[2026-12-15T17:05:37+01:00] pilot-exp3-E-1: VALID
+[2026-12-15T17:06:49+01:00] pilot-exp2-D-1: VALID
+[2026-12-15T17:06:49+01:00] pilot-exp1-C-1: VALID
+[2026-12-15T17:06:54+01:00] pilot-exp3-F-1: VALID
+[2026-12-15T17:08:02+01:00] pilot-exp5-A-1: VALID
+[2026-12-15T17:08:10+01:00] pilot-exp5-B-1: VALID
+[2026-12-15T17:08:19+01:00] subject queue finished; waiting for exp4 thread
+[2026-12-15T17:08:19+01:00] --only batch finished (no RUNS_DONE)

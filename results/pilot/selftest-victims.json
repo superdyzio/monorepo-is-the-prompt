@@ -1,0 +1,38 @@
+{
+  "victims": [
+    "admin-feature-orders",
+    "admin-feature-products",
+    "catalog-feature",
+    "checkout-feature",
+    "shared-util-format"
+  ],
+  "shadow_victims": [
+    "admin-feature-products",
+    "catalog-feature",
+    "checkout-feature",
+    "shared-util-format",
+    "shop"
+  ],
+  "failed": [
+    "shared-util-format:test",
+    "admin-feature-orders:test",
+    "catalog-feature:test",
+    "checkout-feature:test",
+    "admin-feature-products:test"
+  ],
+  "expected_victims": [
+    "admin-feature-orders",
+    "admin-feature-products",
+    "catalog-feature",
+    "checkout-feature",
+    "shared-util-format"
+  ],
+  "expected_shadow_victims": [
+    "admin-feature-products",
+    "catalog-feature",
+    "checkout-feature",
+    "shared-util-format",
+    "shop"
+  ],
+  "pass": true
+}

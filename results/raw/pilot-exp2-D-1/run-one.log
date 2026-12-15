@@ -1,0 +1,4 @@
+[2026-12-15T17:05:42+01:00] pilot-exp2-D-1: preparing clone (order, setup=one-line-claude-md)
+[2026-12-15T17:05:49+01:00] pilot-exp2-D-1: subject running
+[2026-12-15T17:06:09+01:00] pilot-exp2-D-1: verifying
+[2026-12-15T17:06:49+01:00] pilot-exp2-D-1: VALID victims=[] cost=$0.056465299999999996

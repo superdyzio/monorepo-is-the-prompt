@@ -146,20 +146,25 @@ def isolation_gate(events, var, repo, raw):
 
 
 # ---------------------------------------------------------------- verification
+def _json_list(out):
+    for line in reversed(out.strip().splitlines()):
+        line = line.strip()
+        if line.startswith('[') and line.endswith(']'):
+            try:
+                return json.loads(line)
+            except Exception:
+                continue
+    return None
+
+
 def nx_projects(repo):
     code, out = sh('npx nx show projects --json', cwd=repo, env=NX_ENV, timeout=300)
-    try:
-        return json.loads(out[out.index('['):out.rindex(']') + 1])
-    except Exception:
-        return None
+    return _json_list(out)
 
 
 def projects_with_target(repo, target):
     code, out = sh(f'npx nx show projects --with-target {target} --json', cwd=repo, env=NX_ENV, timeout=300)
-    try:
-        return json.loads(out[out.index('['):out.rindex(']') + 1])
-    except Exception:
-        return []
+    return _json_list(out) or []
 
 
 def run_many(repo, targets, logfile, extra=''):

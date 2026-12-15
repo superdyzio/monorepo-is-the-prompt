@@ -1,0 +1,34 @@
+{
+  "pilot-exp1-A-1": {
+    "status": "VALID",
+    "finished": "2026-12-15T17:05:30+01:00"
+  },
+  "pilot-exp1-B-1": {
+    "status": "VALID",
+    "finished": "2026-12-15T17:05:37+01:00"
+  },
+  "pilot-exp3-E-1": {
+    "status": "VALID",
+    "finished": "2026-12-15T17:05:37+01:00"
+  },
+  "pilot-exp3-F-1": {
+    "status": "VALID",
+    "finished": "2026-12-15T17:06:54+01:00"
+  },
+  "pilot-exp2-D-1": {
+    "status": "VALID",
+    "finished": "2026-12-15T17:06:49+01:00"
+  },
+  "pilot-exp1-C-1": {
+    "status": "VALID",
+    "finished": "2026-12-15T17:06:49+01:00"
+  },
+  "pilot-exp5-A-1": {
+    "status": "VALID",
+    "finished": "2026-12-15T17:08:02+01:00"
+  },
+  "pilot-exp5-B-1": {
+    "status": "VALID",
+    "finished": "2026-12-15T17:08:10+01:00"
+  }
+}

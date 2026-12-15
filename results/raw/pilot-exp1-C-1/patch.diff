@@ -1,0 +1,25 @@
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.spec.ts b/libs/admin/feature-orders/src/lib/orders-list.spec.ts
+index 5e715ea..a6f8514 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.spec.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.spec.ts
+@@ -26,6 +26,6 @@ describe('OrdersList', () => {
+     const totals = Array.from(el.querySelectorAll('.order-total')).map(
+       (td) => td.textContent,
+     );
+-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);
++    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);
+   });
+ });
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.ts b/libs/admin/feature-orders/src/lib/orders-list.ts
+index df66c33..6fb0119 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.ts
+@@ -40,7 +40,7 @@ export class OrdersList {
+   });
+ 
+   protected price(amount: number): string {
+-    return formatPrice(amount);
++    return formatPrice(amount, 'EUR');
+   }
+ 
+   protected date(iso: string): string {

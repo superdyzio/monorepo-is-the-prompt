@@ -1,0 +1,34 @@
+diff --git a/apps/shop/src/app/app.spec.ts b/apps/shop/src/app/app.spec.ts
+index a03fbab..347dcfb 100644
+--- a/apps/shop/src/app/app.spec.ts
++++ b/apps/shop/src/app/app.spec.ts
+@@ -17,7 +17,7 @@ describe('App (shop)', () => {
+     const summary = (fixture.nativeElement as HTMLElement).querySelector(
+       '.cart-summary',
+     );
+-    expect(summary?.textContent).toBe('Cart: 0 items · 0,00 zł');
++    expect(summary?.textContent).toBe('Cart: 0 items · 0,00 €');
+   });
+ 
+   it('updates the header when products are added to the cart', async () => {
+@@ -30,6 +30,6 @@ describe('App (shop)', () => {
+     const summary = (fixture.nativeElement as HTMLElement).querySelector(
+       '.cart-summary',
+     );
+-    expect(summary?.textContent).toBe('Cart: 2 items · 258,00 zł');
++    expect(summary?.textContent).toBe('Cart: 2 items · 258,00 €');
+   });
+ });
+diff --git a/libs/shared/util-format/src/lib/format-price.ts b/libs/shared/util-format/src/lib/format-price.ts
+index a437368..5ddc835 100644
+--- a/libs/shared/util-format/src/lib/format-price.ts
++++ b/libs/shared/util-format/src/lib/format-price.ts
+@@ -16,7 +16,7 @@ const CURRENCY_SYMBOLS: Record<CurrencyCode, string> = {
+  */
+ export function formatPrice(
+   amount: number,
+-  currency: CurrencyCode = 'PLN',
++  currency: CurrencyCode = 'EUR',
+ ): string {
+   const [integerPart, fractionPart] = Math.abs(amount).toFixed(2).split('.');
+   const grouped = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
