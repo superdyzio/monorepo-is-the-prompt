@@ -1,0 +1,12 @@
+{
+  "round": "R1",
+  "case": "F5",
+  "rep": "n2",
+  "branch": "exp4/r1-f5-x1-n2",
+  "pr": 35,
+  "opened_at": "2026-12-16T00:10:37+01:00",
+  "pr_body": "Accounting asked for ISO currency codes instead of currency symbols in the admin orders list (`1 249,00 PLN` instead of `1 249,00 z\u0142`). Implemented in `formatPrice` and updated the admin orders test.",
+  "status": "CI_RUNNING",
+  "gh_output": "/bin/sh: 1: command not found\n/bin/sh: 1: command not found\n/bin/sh: formatPrice: command not found\nhttps://github.com/superdyzio/monorepo-is-the-prompt/pull/35\n",
+  "ci_run_id": 49671027146
+}

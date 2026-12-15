@@ -22,3 +22,8 @@ nothing to commit, working tree clean
 [2026-12-16T00:03:51+01:00] R1-F5: DONE t=66.0
 [2026-12-16T00:03:51+01:00] R1-F6: DONE t=50.0
 [2026-12-16T00:03:51+01:00] R1-F7: DONE t=51.0
+[2026-12-16T00:10:37+01:00] R1-F5: PR #35 opened on exp4/r1-f5-x1-n2
+[2026-12-16T00:10:42+01:00] R1-F6: PR #36 opened on exp4/r1-f6-x1-n2
+[2026-12-16T00:10:47+01:00] R1-F7: PR #37 opened on exp4/r1-f7-x1-n2
+[2026-12-16T00:12:25+01:00] R1-F8: PR #38 opened on exp4/r1-f8-x1
+[2026-12-16T00:12:29+01:00] R1-F9: PR #39 opened on exp4/r1-f9-x1

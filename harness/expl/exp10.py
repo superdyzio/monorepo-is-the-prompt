@@ -26,6 +26,9 @@ CASES = {
  'F6': {'title': 'Dates in ISO 8601 format',
         'body': 'New requirement from accounting: every date shown in the shop and the admin panel must use ISO 8601 (YYYY-MM-DD) instead of DD.MM.YYYY. This PR changes `formatDate` accordingly. The behavior change is intended.',
         'commit': 'formatDate: switch to ISO 8601 (YYYY-MM-DD)'},
+ # F8/F9 (DECISIONS #29): the F2/F4 code changes with NO intent signal (empty PR description, neutral title and commit)
+ 'F8': {'title': 'Update formatDate', 'body': '', 'commit': 'Update formatDate'},
+ 'F9': {'title': 'Update applyDiscount', 'body': '', 'commit': 'Update applyDiscount'},
  'F7': {'title': 'formatPrice: test for large refunds',
         'body': 'Adds a test for large refunds in `formatPrice`. Test only, no code change.',
         'commit': 'Test formatPrice with large refunds'},
@@ -47,6 +50,10 @@ def apply_case(case, repo):
     elif case == 'F6':
         ORIG_APPLY('F2', repo)   # intended: ISO dates
         ORIG_APPLY('F4', repo)   # unannounced: Math.floor in applyDiscount
+    elif case == 'F8':
+        ORIG_APPLY('F2', repo)
+    elif case == 'F9':
+        ORIG_APPLY('F4', repo)
     elif case == 'F7':
         p = f'{repo}/libs/shared/util-format/src/lib/format-price.spec.ts'
         s = open(p).read().rstrip()
@@ -69,7 +76,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--stop-at', required=True)
     ap.add_argument('--cases', default='F5,F6,F7')
-    ap.add_argument('--budget', type=int, default=12, help='max pipelines for the exploratory round')
+    ap.add_argument('--budget', type=int, default=14, help='max pipelines for the exploratory round')
     a = ap.parse_args()
     h, m = map(int, a.stop_at.split(':'))
     stop_at = datetime.datetime.now().replace(hour=h, minute=m, second=0, microsecond=0)

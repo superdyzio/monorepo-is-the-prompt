@@ -1,0 +1,11 @@
+{
+  "round": "R1",
+  "case": "F8",
+  "rep": "n1",
+  "branch": "exp4/r1-f8-x1",
+  "pr": 38,
+  "opened_at": "2026-12-16T00:12:25+01:00",
+  "pr_body": "",
+  "status": "WAITING_CI",
+  "gh_output": "https://github.com/superdyzio/monorepo-is-the-prompt/pull/38\n"
+}

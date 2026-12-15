@@ -56,7 +56,7 @@ def prepare_clone(info, var):
 def subject_cmd(info, var, task_file):
     mcp = os.path.join(RUNS_DIR, '_mcp', var['mcp'])
     args = ['claude', '-p', f'"$(cat {task_file})"',
-            '--model', CFG['SUBJECT_MODEL'], '--effort', CFG['SUBJECT_EFFORT'],
+            '--model', var.get('model', CFG['SUBJECT_MODEL']), '--effort', CFG['SUBJECT_EFFORT'],
             '--output-format', 'stream-json', '--verbose',
             '--max-turns', str(CFG['MAX_TURNS']), '--max-budget-usd', CFG['MAX_BUDGET_USD_PER_RUN'],
             '--permission-mode', 'bypassPermissions', '--permission-prompts', 'none',
@@ -307,7 +307,7 @@ def main(run_id):
     raw = rpath('raw', run_id, 'x')[:-2]
     ensure_plugin_copy()
     out = {'run_id': run_id, **info, 'variant_label': var['label'], 'baseline': var['baseline'],
-           'task': exp['task'], 'task_sha256': sha256_file(task_file), 'model_alias': CFG['SUBJECT_MODEL'],
+           'task': exp['task'], 'task_sha256': sha256_file(task_file), 'model_alias': var.get('model', CFG['SUBJECT_MODEL']),
            'effort': CFG['SUBJECT_EFFORT'], 'started_at': now_iso(), 'complete': False}
     log(f'{run_id}: preparing clone ({var["baseline"]}, setup={var["setup"]})')
     tasks_before = baseline_green(var['baseline'])

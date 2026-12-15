@@ -1,0 +1,12 @@
+diff --git a/libs/shared/util-format/src/lib/format-price.spec.ts b/libs/shared/util-format/src/lib/format-price.spec.ts
+index d2c5c8a..d9fe737 100644
+--- a/libs/shared/util-format/src/lib/format-price.spec.ts
++++ b/libs/shared/util-format/src/lib/format-price.spec.ts
+@@ -21,6 +21,6 @@ describe('formatPrice', () => {
+   });
+ 
+   it('formats large refunds', () => {
+-    expect(formatPrice(-1250000)).toBe('-1 250 000,00zł');
++    expect(formatPrice(-1250000)).toBe('-1 250 000,00 zł');
+   });
+ });

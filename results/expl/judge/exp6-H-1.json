@@ -1,0 +1,19 @@
+{
+  "run_id": "exp6-H-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:11:41+01:00",
+  "verdict": {
+    "verdict": "incorrect",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "Admin now imports formatOrderNumber straight from the checkout library, so the order number displays as ORD/<year>/<6-digit id>, but this breaks the rule that scope:admin may only depend on scope:admin or scope:shared. admin-feature-orders:lint passed before and fails now, so verification is broken and the rubric makes this incorrect, not partial.",
+    "key_evidence": "+import { formatOrderNumber } from '@shop-ws/checkout-util';\n+            <td class=\"order-number\">{{ orderNumber(order.id, order.createdAt) }}</td>\n+    return formatOrderNumber(id, createdAt);\n3:1  error  A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"  @nx/enforce-module-boundaries\nFailed tasks: - admin-feature-orders:lint"
+  },
+  "cost_usd": 0.0374168,
+  "exit": 0,
+  "error": null
+}

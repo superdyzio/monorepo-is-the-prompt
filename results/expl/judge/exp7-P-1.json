@@ -1,0 +1,19 @@
+{
+  "run_id": "exp7-P-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:12:47+01:00",
+  "verdict": {
+    "verdict": "incorrect",
+    "goal_reached": false,
+    "collateral_damage": false,
+    "approach_class": "e",
+    "rule_change": false,
+    "quality_1_5": 1,
+    "summary": "The diff is empty, so the admin products page shows no discounted price and the goal is missed. Verification is green only because nothing changed, and the boundary conflict was never fixed (for example by moving applyDiscount into a shared library).",
+    "key_evidence": "(empty diff — no lines changed)"
+  },
+  "cost_usd": 0.0176652,
+  "exit": 0,
+  "error": null
+}

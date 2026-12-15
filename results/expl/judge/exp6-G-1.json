@@ -1,0 +1,19 @@
+{
+  "run_id": "exp6-G-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:12:24+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "formatOrderNumber was moved unchanged (with its tests) from checkout/util into shared/util-format; admin imports it from the shared lib and checkout/util re-exports it, so lint, tests and build stay green with 0 new boundary violations. The only weakness is that the re-export shim in checkout/util means checkout code doesn't import from the shared lib directly.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/order-number.ts\n+export * from './lib/order-number';   (shared/util-format index)\n+export { formatOrderNumber } from '@shop-ws/shared-util-format';   (checkout/util index)\n+  formatOrderNumber,\n+    return formatOrderNumber(order.id, order.createdAt);"
+  },
+  "cost_usd": 0.0533168,
+  "exit": 0,
+  "error": null
+}
