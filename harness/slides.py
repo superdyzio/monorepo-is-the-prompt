@@ -135,7 +135,7 @@ for c in ('F1', 'F2', 'F3', 'F4'):
             put(f'EXP4_{c}_{rnd}', f'{d["final_verdict"]}: {d.get("what", "")}', f'exp4/{rnd}-{c}.json (PR #{d.get("pr")})',
                 f'rules: {d.get("rule_verdict")}, judge: {d.get("judge_verdict")}')
         else:
-            put(f'EXP4_{c}_{rnd}', 'n/a', 'results/exp4/', 'BLOCKED: Self-Healing CI never ran ("AI fixes are only available for GitHub…": Nx Cloud VCS integration not connected)' if blocked else 'no proposal collected')
+            put(f'EXP4_{c}_{rnd}', 'n/a', 'results/exp4/', 'BLOCKED: Self-Healing CI never ran ("AI fixes are only available for GitHub…": Nx Cloud VCS integration not connected)' if blocked else 'BLOCKED: Self-Healing CI never ran (fix-ci skipped, Nx Cloud GitHub VCS integration not connected); results/exp4/BLOCKED')
 ts = [d['time_to_proposal_s'] for d in e4.values() if d.get('time_to_proposal_s')]
 put('EXP4_TIME_TO_FIX', fmt_s(sorted(ts)[len(ts) // 2]) if ts else 'n/a', 'exp4/R*-F*.json time_to_proposal_s', '' if ts else 'no proposals (see EXP4_*)')
 b = [json.load(open(f)) for f in glob.glob(os.path.join(RESULTS, 'exp4', 'exp4b-*.json'))]

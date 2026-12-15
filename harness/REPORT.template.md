@@ -89,7 +89,7 @@ Searches = Grep tool or `grep`/`rg`/`find` in Bash. "nx cmds used" counts runs w
 
 {{TABLE:exp4}}
 
-Every pipeline since the broken `start-ci-run` step was removed (DECISIONS #20) ended with `NX  Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories` (e.g. GitHub Actions run 49596125721 on PR #2). The Nx Cloud workspace is claimed, but its GitHub VCS integration wasn't connected during the session (ACTION NEEDED item 3 in STATUS.md), so no proposal could be collected. Verdicts H4a–H4d: **not testable (BLOCKED)**. The cases, the `.nx/SELF_HEALING.md` text and the classifier are ready: once the integration is on, `python3 harness/exp4.py --stop-at HH:MM` followed by `python3 harness/exp4_classify.py` runs R1 + R2 with 4 pipelines each.
+Every pipeline since the broken `start-ci-run` step was removed (DECISIONS #20) ended with `NX  Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories` (e.g. GitHub Actions run 49596125721 on PR #2). The Nx Cloud workspace is claimed, but its GitHub VCS integration wasn't connected during the session (ACTION NEEDED item 3 in STATUS.md), so no proposal could be collected. Verdicts H4a–H4d: **not testable (BLOCKED)**. Exp4b (ci-monitor loop) was not run: it needs a working self-healing pipeline. The cases, the `.nx/SELF_HEALING.md` text and the classifier are ready: once the integration is on, `python3 harness/exp4.py --stop-at HH:MM` followed by `python3 harness/exp4_classify.py` runs R1 + R2 with 4 pipelines each.
 
 ### Exp5 — Generator vs freehand (A, B)
 
@@ -140,7 +140,7 @@ Every pipeline since the broken `start-ci-run` step was removed (DECISIONS #20) 
 - Blind judge (Opus, high effort, 88 verdicts incl. pilots): ${{TOT:judge_cost_usd}}.
 - Total including pilots: {{SLIDE:RUN_COST}} (smoke tests ≈ $0.2 not logged).
 - Wall time: {{SLIDE:RUN_DURATION}}; the whole session took ~6 h including bootstrap, harness and analysis.
-- Nx Cloud: Self-Healing never ran, so no AI credits were used. CI pipelines: 5 Exp4-related (see Exp4) + a few on `main` during bootstrap (lab-only pushes are ignored by CI).
+- Nx Cloud: Self-Healing never ran, so no AI credits were used. CI pipelines: {{EXP4_PIPES}} Exp4-related (readiness probes + the invalid attempt; `results/exp4/pipelines.json`) + a few on `main` during bootstrap (lab-only pushes are ignored by CI).
 
 ## 8. Live demo
 

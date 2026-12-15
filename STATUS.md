@@ -1,16 +1,21 @@
 # STATUS
 
-> ## ⚠️ ACTION NEEDED (Dawid) — the experiment keeps running without these; Exp4 waits for 2–5
-> 1. ~~Claude clean profile login~~ — moot: all counted runs used the documented fallback (DECISIONS #17).
-> 2. ✅ Nx Cloud workspace claimed (org superdyzio, workspace monorepo-is-the-prompt) — thanks.
-> 3. **⚠️ STILL BLOCKING EXP4 — Connect the GitHub VCS integration** in Nx Cloud workspace settings for `superdyzio/monorepo-is-the-prompt`. Pilot PR #1 shows `Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories`, i.e. Nx Cloud doesn't see the GitHub integration yet.
-> 4. **Enable AI features** (organization settings).
-> 5. **Enable Self-Healing CI** (https://cloud.nx.app/go/workspace/settings/self-healing-ci), keep **GitHub PR comments ON**, **auto-apply OFF**.
+**DONE** — 2026-12-15 19:55 CET. Read `REPORT.md` and `results/slides-data.json` (with sources in `SLIDES.md`).
 
-- Session start: 2026-12-15 15:59 CET · DEADLINE 21:59 · runs stop-at 20:59
-- Phase: 4→5 — subject queue DONE (80/80 VALID, 17:51); Exp4 waiting for Nx Cloud VCS integration (probe PR #2); Phase 5 analysis in progress
-- Done: Phase 0 (workspace, Nx Cloud id, CI w/ fix-ci + start-ci-run), Phase 1 (shop workspace, 3 baseline branches, verified trap: EUR default breaks 6 projects; boundary lint works), MCP/plugin vendored, isolation smoke tests
-- Done (Phase 2/3): harness (run-one, run-all, wait, judge, analyze, exp4), pilot 8/8 VALID, victim self-test PASS, HYPOTHESES.md committed, profile = fallback (clean profile not logged in)
-- Next: runs in background; Exp4 waits for Nx Cloud VCS integration (readiness re-check every 30 min, BLOCKED at 19:59)
-- ETA: primary queue ~25 min, extension ~40 min; Phase 5 analysis after
-- Cost so far: subjects $7.50 + judge $3.12 (+ pilot/smoke ~$1.5) · 11.4M tokens (1.28M non-cached) · CI pipelines: 5 Exp4-related of 14
+- Phase: 5 complete.
+- Subject runs: 80/80 VALID (0 INVALID, 0 FAILED), 17:13–17:51. Exp1 A/B/C, Exp2 D, Exp3 E/F and Exp5 A/B were run at n = 10 each (primary + pre-registered extension).
+- Exp4 (Self-Healing CI, R1/R2) and Exp4b: **BLOCKED**. Every `nx fix-ci` step printed "Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories", up to the last probe at 19:51 (`results/exp4/BLOCKED`, `readiness.json`). An earlier invalid attempt is described in DECISIONS #20 (PRs #3/#4 closed).
+- Cost: $11.39 total (subjects $7.50, Opus judge $3.12, pilots/probes the rest), 12.5M tokens (1.28M non-cached). CI pipelines: 10 Exp4-related of the 14 budgeted. Nx Cloud AI credits: 0 (self-healing never ran).
+
+## If you want Exp4 later (optional, after the talk or before it)
+1. In Nx Cloud, workspace `monorepo-is-the-prompt`: connect the **GitHub VCS integration** for `superdyzio/monorepo-is-the-prompt`.
+2. Enable **AI features** (organization settings).
+3. Enable **Self-Healing CI**, with GitHub PR comments ON and auto-apply OFF.
+4. Rerun the probe (`gh run rerun 49596125721`). Once its fix-ci step stops saying "skipped", run `rm results/exp4/BLOCKED && python3 harness/exp4.py --stop-at HH:MM`, then `python3 harness/exp4_classify.py`, then `cd harness && python3 analyze.py && python3 extra.py && python3 slides.py && python3 report.py`. That uses 4 pipelines per round. The probe PR #2 is reused as R1-F1.
+
+## Live demo
+`demo/live-exp3.sh --prepare` the evening before, then `demo/live-exp3.sh` on stage (REPORT § 8). The Claude Code login on this machine was reported to expire 17–20 Dec: re-login before the talk.
+
+## Open PRs in the lab repo
+- #1 and #2: Exp4 readiness probes (F1 code on `baseline/order-nx-ai`), left open as evidence. Safe to close.
+- #3 and #4: closed (invalid attempt, DECISIONS #20).

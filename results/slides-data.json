@@ -59,7 +59,7 @@
   "EXP4B_TIME_TO_GREEN": "n/a",
   "EXP4B_CI_RUNS": "n/a",
   "EXP4B_USED_FIX": "n/a",
-  "EXP4_HEADLINE": "0 self-healing proposals in 6 CI pipelines: VCS integration missing",
+  "EXP4_HEADLINE": "0 self-healing proposals in 10 CI pipelines: VCS integration missing",
   "EXP5_A_GENERATOR": "0 of 10",
   "EXP5_A_CONSISTENCY": "0.91",
   "EXP5_A_GREEN": "10 of 10",

@@ -11,7 +11,7 @@ Subject model: Claude Sonnet 5.5 (effort medium). 80 valid subject runs, 0 inval
 - **The "blast radius" trap did not bite (Exp1, negative result).** Changing the default currency in shared `formatPrice` would break 6 projects. **0** of 40 runs (A/B/C/D, n = 10 each) broke anything; 40 of 40 were judged correct, *including the agent with no map at all*.
 - **The Nx AI package cost more and was barely used on the small task.** Exp1 median tokens: A 82.7k (80.5k–101.0k) vs B 147.1k (93.3k–175.1k) (1.78× tokens, 1.57× cost), time 10 s (9 s–21 s) vs 20 s (10 s–29 s). **Nx MCP connected in 50 runs, tools deferred: 0 calls** (the tools sat behind ToolSearch, which 1 of 80 runs called); skills were used only to generate code.
 - **Skills make agents use generators (Exp5): 10 of 10 with Nx AI vs 0 of 10 without.** But the freehand agents copied a sibling lib and ended up just as consistent (Jaccard 0.91 vs 0.91) and more often green under the original rules (10 of 10 vs 8 of 10).
-- **Self-Healing CI (Exp4) could not be measured:** 0 self-healing proposals in 6 CI pipelines: VCS integration missing.
+- **Self-Healing CI (Exp4) could not be measured:** 0 self-healing proposals in 10 CI pipelines: VCS integration missing.
 
 ## 2. Slide candidates
 
@@ -104,13 +104,15 @@ Primary sample (spec n = 5): E: b=5; F: a=5
 
 **Status.**
 
-Readiness checks: 4 (17:15 run 49582765381: ready=False; 17:47 run 49582765381: ready=False; 17:55 run 49595541692: ready=False (invalidated); 18:08 run 49596125721: ready=False).
+**BLOCKED** — 2026-12-15T19:51:48+01:00: final manual probe (PR #2, GitHub Actions run 49596125721) still "Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories". Exp4 R1/R2 and 4b: BLOCKED.
 
-CI pipelines used for Exp4 (incl. readiness probes and the invalid attempt): 6 of 14.
+Readiness checks: 8 (17:15 run 49582765381: ready=False; 17:47 run 49582765381: ready=False; 17:55 run 49595541692: ready=False (invalidated); 18:08 run 49596125721: ready=False; 18:42 run 49596125721: ready=False; 19:14 run 49596125721: ready=False; 19:36 run 49596125721: ready=False; 19:51 run 49596125721: ready=False).
+
+CI pipelines used for Exp4 (incl. readiness probes and the invalid attempt): 10 of 14.
 
 _No Exp4 case was opened with a working pipeline (see status above)._
 
-Every pipeline since the broken `start-ci-run` step was removed (DECISIONS #20) ended with `NX  Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories` (e.g. GitHub Actions run 49596125721 on PR #2). The Nx Cloud workspace is claimed, but its GitHub VCS integration wasn't connected during the session (ACTION NEEDED item 3 in STATUS.md), so no proposal could be collected. Verdicts H4a–H4d: **not testable (BLOCKED)**. The cases, the `.nx/SELF_HEALING.md` text and the classifier are ready: once the integration is on, `python3 harness/exp4.py --stop-at HH:MM` followed by `python3 harness/exp4_classify.py` runs R1 + R2 with 4 pipelines each.
+Every pipeline since the broken `start-ci-run` step was removed (DECISIONS #20) ended with `NX  Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories` (e.g. GitHub Actions run 49596125721 on PR #2). The Nx Cloud workspace is claimed, but its GitHub VCS integration wasn't connected during the session (ACTION NEEDED item 3 in STATUS.md), so no proposal could be collected. Verdicts H4a–H4d: **not testable (BLOCKED)**. Exp4b (ci-monitor loop) was not run: it needs a working self-healing pipeline. The cases, the `.nx/SELF_HEALING.md` text and the classifier are ready: once the integration is on, `python3 harness/exp4.py --stop-at HH:MM` followed by `python3 harness/exp4_classify.py` runs R1 + R2 with 4 pipelines each.
 
 ### Exp5 — Generator vs freehand (A, B)
 
@@ -166,7 +168,7 @@ Library locations: A: `libs/catalog/feature-reviews`×3, `libs/catalog/reviews`�
 - Blind judge (Opus, high effort, 88 verdicts incl. pilots): $3.12.
 - Total including pilots: $11.39 · 12.5M tokens (smoke tests ≈ $0.2 not logged).
 - Wall time: 36 min 16 s for 80 runs (3 in parallel); the whole session took ~6 h including bootstrap, harness and analysis.
-- Nx Cloud: Self-Healing never ran, so no AI credits were used. CI pipelines: 5 Exp4-related (see Exp4) + a few on `main` during bootstrap (lab-only pushes are ignored by CI).
+- Nx Cloud: Self-Healing never ran, so no AI credits were used. CI pipelines: 10 Exp4-related (readiness probes + the invalid attempt; `results/exp4/pipelines.json`) + a few on `main` during bootstrap (lab-only pushes are ignored by CI).
 
 ## 8. Live demo
 

@@ -99,6 +99,7 @@ def exp4_status():
 def main():
     t = open(os.path.join(HARNESS, 'REPORT.template.md')).read()
     t = t.replace('{{TABLE:exp1}}', t_exp1()).replace('{{TABLE:exp3}}', t_exp3()).replace('{{TABLE:exp5}}', t_exp5())
+    t = t.replace('{{EXP4_PIPES}}', str(len(json.load(open(os.path.join(RESULTS, 'exp4', 'pipelines.json'))))))
     t = t.replace('{{TABLE:exp4}}', t_exp4()).replace('{{EXP4_STATUS}}', exp4_status())
     t = re.sub(r'\{\{SLIDE:(\w+)\}\}', lambda mm: str(D.get(mm.group(1), 'n/a')).replace('\n', ' / '), t)
     t = re.sub(r'\{\{SUM:([\w:]+)\.(\w+)\}\}', lambda mm: json.dumps(G[mm.group(1)][mm.group(2)]), t)

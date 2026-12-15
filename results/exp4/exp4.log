@@ -43,3 +43,4 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 [2026-12-15T19:14:44+01:00] readiness check: ready=False
 [2026-12-15T19:14:44+01:00] Exp4 not ready; next readiness check in 10 min
 [2026-12-15T19:24:45+01:00] Exp4 not ready; next readiness check in 10 min
+[2026-12-15T19:34:46+01:00] Exp4 BLOCKED
