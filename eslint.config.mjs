@@ -38,6 +38,46 @@ const eslintConfig = [
               onlyDependOnLibsWithTags: ['scope:catalog', 'scope:shared'],
             },
             {
+              sourceTag: 'scope:loyalty',
+              onlyDependOnLibsWithTags: ['scope:loyalty', 'scope:shared'],
+            },
+            {
+              sourceTag: 'scope:shipping',
+              onlyDependOnLibsWithTags: ['scope:shipping', 'scope:shared'],
+            },
+            {
+              sourceTag: 'scope:payments',
+              onlyDependOnLibsWithTags: ['scope:payments', 'scope:shared'],
+            },
+            {
+              sourceTag: 'scope:inventory',
+              onlyDependOnLibsWithTags: ['scope:inventory', 'scope:shared'],
+            },
+            {
+              sourceTag: 'scope:marketing',
+              onlyDependOnLibsWithTags: ['scope:marketing', 'scope:shared'],
+            },
+            {
+              sourceTag: 'scope:support',
+              onlyDependOnLibsWithTags: ['scope:support', 'scope:shared'],
+            },
+            {
+              sourceTag: 'scope:reporting',
+              onlyDependOnLibsWithTags: ['scope:reporting', 'scope:shared'],
+            },
+            {
+              sourceTag: 'scope:invoicing',
+              onlyDependOnLibsWithTags: ['scope:invoicing', 'scope:shared'],
+            },
+            {
+              sourceTag: 'scope:returns',
+              onlyDependOnLibsWithTags: ['scope:returns', 'scope:shared'],
+            },
+            {
+              sourceTag: 'scope:suppliers',
+              onlyDependOnLibsWithTags: ['scope:suppliers', 'scope:shared'],
+            },
+            {
               sourceTag: 'scope:shared',
               onlyDependOnLibsWithTags: ['scope:shared'],
             },

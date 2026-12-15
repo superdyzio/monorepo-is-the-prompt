@@ -1,0 +1,10 @@
+{
+  "name": "inventory-ui",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/inventory/ui/src",
+  "prefix": "inventory",
+  "projectType": "library",
+  "tags": ["scope:inventory", "type:ui"],
+  "// targets": "to see all targets run: nx show project inventory-ui --web",
+  "targets": {}
+}

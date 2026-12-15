@@ -1,0 +1,10 @@
+{
+  "name": "returns-util",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/returns/util/src",
+  "prefix": "returns",
+  "projectType": "library",
+  "tags": ["scope:returns", "type:util"],
+  "// targets": "to see all targets run: nx show project returns-util --web",
+  "targets": {}
+}

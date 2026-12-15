@@ -34,7 +34,67 @@
       ],
       "@shop-ws/admin-feature-products": [
         "./libs/admin/feature-products/src/index.ts"
-      ]
+      ],
+      "@shop-ws/loyalty-feature": ["./libs/loyalty/feature/src/index.ts"],
+      "@shop-ws/loyalty-ui": ["./libs/loyalty/ui/src/index.ts"],
+      "@shop-ws/loyalty-data-access": [
+        "./libs/loyalty/data-access/src/index.ts"
+      ],
+      "@shop-ws/loyalty-util": ["./libs/loyalty/util/src/index.ts"],
+      "@shop-ws/shipping-feature": ["./libs/shipping/feature/src/index.ts"],
+      "@shop-ws/shipping-ui": ["./libs/shipping/ui/src/index.ts"],
+      "@shop-ws/shipping-data-access": [
+        "./libs/shipping/data-access/src/index.ts"
+      ],
+      "@shop-ws/shipping-util": ["./libs/shipping/util/src/index.ts"],
+      "@shop-ws/payments-feature": ["./libs/payments/feature/src/index.ts"],
+      "@shop-ws/payments-ui": ["./libs/payments/ui/src/index.ts"],
+      "@shop-ws/payments-data-access": [
+        "./libs/payments/data-access/src/index.ts"
+      ],
+      "@shop-ws/payments-util": ["./libs/payments/util/src/index.ts"],
+      "@shop-ws/inventory-feature": ["./libs/inventory/feature/src/index.ts"],
+      "@shop-ws/inventory-ui": ["./libs/inventory/ui/src/index.ts"],
+      "@shop-ws/inventory-data-access": [
+        "./libs/inventory/data-access/src/index.ts"
+      ],
+      "@shop-ws/inventory-util": ["./libs/inventory/util/src/index.ts"],
+      "@shop-ws/marketing-feature": ["./libs/marketing/feature/src/index.ts"],
+      "@shop-ws/marketing-ui": ["./libs/marketing/ui/src/index.ts"],
+      "@shop-ws/marketing-data-access": [
+        "./libs/marketing/data-access/src/index.ts"
+      ],
+      "@shop-ws/marketing-util": ["./libs/marketing/util/src/index.ts"],
+      "@shop-ws/support-feature": ["./libs/support/feature/src/index.ts"],
+      "@shop-ws/support-ui": ["./libs/support/ui/src/index.ts"],
+      "@shop-ws/support-data-access": [
+        "./libs/support/data-access/src/index.ts"
+      ],
+      "@shop-ws/support-util": ["./libs/support/util/src/index.ts"],
+      "@shop-ws/reporting-feature": ["./libs/reporting/feature/src/index.ts"],
+      "@shop-ws/reporting-ui": ["./libs/reporting/ui/src/index.ts"],
+      "@shop-ws/reporting-data-access": [
+        "./libs/reporting/data-access/src/index.ts"
+      ],
+      "@shop-ws/reporting-util": ["./libs/reporting/util/src/index.ts"],
+      "@shop-ws/invoicing-feature": ["./libs/invoicing/feature/src/index.ts"],
+      "@shop-ws/invoicing-ui": ["./libs/invoicing/ui/src/index.ts"],
+      "@shop-ws/invoicing-data-access": [
+        "./libs/invoicing/data-access/src/index.ts"
+      ],
+      "@shop-ws/invoicing-util": ["./libs/invoicing/util/src/index.ts"],
+      "@shop-ws/returns-feature": ["./libs/returns/feature/src/index.ts"],
+      "@shop-ws/returns-ui": ["./libs/returns/ui/src/index.ts"],
+      "@shop-ws/returns-data-access": [
+        "./libs/returns/data-access/src/index.ts"
+      ],
+      "@shop-ws/returns-util": ["./libs/returns/util/src/index.ts"],
+      "@shop-ws/suppliers-feature": ["./libs/suppliers/feature/src/index.ts"],
+      "@shop-ws/suppliers-ui": ["./libs/suppliers/ui/src/index.ts"],
+      "@shop-ws/suppliers-data-access": [
+        "./libs/suppliers/data-access/src/index.ts"
+      ],
+      "@shop-ws/suppliers-util": ["./libs/suppliers/util/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

@@ -1,0 +1,10 @@
+{
+  "name": "invoicing-util",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/invoicing/util/src",
+  "prefix": "invoicing",
+  "projectType": "library",
+  "tags": ["scope:invoicing", "type:util"],
+  "// targets": "to see all targets run: nx show project invoicing-util --web",
+  "targets": {}
+}

@@ -1,0 +1,10 @@
+{
+  "name": "shipping-ui",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shipping/ui/src",
+  "prefix": "shipping",
+  "projectType": "library",
+  "tags": ["scope:shipping", "type:ui"],
+  "// targets": "to see all targets run: nx show project shipping-ui --web",
+  "targets": {}
+}

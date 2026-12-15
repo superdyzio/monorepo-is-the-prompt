@@ -1,0 +1,10 @@
+{
+  "name": "shipping-feature",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shipping/feature/src",
+  "prefix": "shipping",
+  "projectType": "library",
+  "tags": ["scope:shipping", "type:feature"],
+  "// targets": "to see all targets run: nx show project shipping-feature --web",
+  "targets": {}
+}

@@ -1,0 +1,10 @@
+{
+  "name": "payments-ui",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/payments/ui/src",
+  "prefix": "payments",
+  "projectType": "library",
+  "tags": ["scope:payments", "type:ui"],
+  "// targets": "to see all targets run: nx show project payments-ui --web",
+  "targets": {}
+}

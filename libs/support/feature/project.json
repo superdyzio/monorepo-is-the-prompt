@@ -1,0 +1,10 @@
+{
+  "name": "support-feature",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/support/feature/src",
+  "prefix": "support",
+  "projectType": "library",
+  "tags": ["scope:support", "type:feature"],
+  "// targets": "to see all targets run: nx show project support-feature --web",
+  "targets": {}
+}

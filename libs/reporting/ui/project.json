@@ -1,0 +1,10 @@
+{
+  "name": "reporting-ui",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/reporting/ui/src",
+  "prefix": "reporting",
+  "projectType": "library",
+  "tags": ["scope:reporting", "type:ui"],
+  "// targets": "to see all targets run: nx show project reporting-ui --web",
+  "targets": {}
+}

@@ -1,0 +1,10 @@
+{
+  "name": "support-ui",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/support/ui/src",
+  "prefix": "support",
+  "projectType": "library",
+  "tags": ["scope:support", "type:ui"],
+  "// targets": "to see all targets run: nx show project support-ui --web",
+  "targets": {}
+}

@@ -1,0 +1,10 @@
+{
+  "name": "loyalty-util",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/loyalty/util/src",
+  "prefix": "loyalty",
+  "projectType": "library",
+  "tags": ["scope:loyalty", "type:util"],
+  "// targets": "to see all targets run: nx show project loyalty-util --web",
+  "targets": {}
+}

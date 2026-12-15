@@ -1,0 +1,10 @@
+{
+  "name": "suppliers-ui",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/suppliers/ui/src",
+  "prefix": "suppliers",
+  "projectType": "library",
+  "tags": ["scope:suppliers", "type:ui"],
+  "// targets": "to see all targets run: nx show project suppliers-ui --web",
+  "targets": {}
+}

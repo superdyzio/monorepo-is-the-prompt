@@ -1,0 +1,10 @@
+{
+  "name": "invoicing-data-access",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/invoicing/data-access/src",
+  "prefix": "invoicing",
+  "projectType": "library",
+  "tags": ["scope:invoicing", "type:data-access"],
+  "// targets": "to see all targets run: nx show project invoicing-data-access --web",
+  "targets": {}
+}

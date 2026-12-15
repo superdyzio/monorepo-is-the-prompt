@@ -1,0 +1,10 @@
+{
+  "name": "support-data-access",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/support/data-access/src",
+  "prefix": "support",
+  "projectType": "library",
+  "tags": ["scope:support", "type:data-access"],
+  "// targets": "to see all targets run: nx show project support-data-access --web",
+  "targets": {}
+}

@@ -1,0 +1,10 @@
+{
+  "name": "suppliers-data-access",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/suppliers/data-access/src",
+  "prefix": "suppliers",
+  "projectType": "library",
+  "tags": ["scope:suppliers", "type:data-access"],
+  "// targets": "to see all targets run: nx show project suppliers-data-access --web",
+  "targets": {}
+}

@@ -1,0 +1,10 @@
+{
+  "name": "marketing-feature",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/marketing/feature/src",
+  "prefix": "marketing",
+  "projectType": "library",
+  "tags": ["scope:marketing", "type:feature"],
+  "// targets": "to see all targets run: nx show project marketing-feature --web",
+  "targets": {}
+}

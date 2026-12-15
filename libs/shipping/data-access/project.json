@@ -1,0 +1,10 @@
+{
+  "name": "shipping-data-access",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shipping/data-access/src",
+  "prefix": "shipping",
+  "projectType": "library",
+  "tags": ["scope:shipping", "type:data-access"],
+  "// targets": "to see all targets run: nx show project shipping-data-access --web",
+  "targets": {}
+}

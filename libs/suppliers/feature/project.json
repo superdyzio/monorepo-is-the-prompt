@@ -1,0 +1,10 @@
+{
+  "name": "suppliers-feature",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/suppliers/feature/src",
+  "prefix": "suppliers",
+  "projectType": "library",
+  "tags": ["scope:suppliers", "type:feature"],
+  "// targets": "to see all targets run: nx show project suppliers-feature --web",
+  "targets": {}
+}
