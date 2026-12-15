@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - main
+    # lab bookkeeping on main (harness, results, reports) must not burn CI pipelines
+    paths-ignore:
+      - '**/*.md'
+      - 'results/**'
+      - 'harness/**'
+      - 'demo/**'
   pull_request:
 
 permissions:

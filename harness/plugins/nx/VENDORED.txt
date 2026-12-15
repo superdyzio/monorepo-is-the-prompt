@@ -1,0 +1,1 @@
+nrwl/nx-ai-agents-config@774bfa4c3c4c2e629f2a85d171d3183179731696 (plugin nx 0.2.36), vendored without .mcp.json (MCP is passed explicitly via --mcp-config)
