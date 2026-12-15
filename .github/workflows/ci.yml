@@ -26,6 +26,9 @@ jobs:
       # Uncomment this line to enable task distribution
       # - run: npx nx-cloud start-workers
 
+      # Start an Nx Cloud CI pipeline execution (required for Self-Healing CI), no task distribution
+      - run: npx nx-cloud start-ci-run --no-distribution
+
       # Cache node_modules
       - uses: actions/setup-node@v6
         with:
