@@ -1,0 +1,27 @@
+[
+  {
+    "kind": "readiness",
+    "ref": "exp4/pilot-f1 (PR #1, pilot F1)",
+    "at": "2026-12-15T16:57:31+01:00"
+  },
+  {
+    "kind": "readiness",
+    "ref": "exp4/pilot-f1 rerun",
+    "at": "2026-12-15T17:47:00+01:00"
+  },
+  {
+    "kind": "readiness",
+    "ref": "exp4/pilot-f1b (PR #2)",
+    "at": "2026-12-15T17:55:13+01:00"
+  },
+  {
+    "kind": "exp4-invalid",
+    "ref": "exp4/r1-f1 (PR #3, broken CI step, closed)",
+    "at": "2026-12-15T17:56:00+01:00"
+  },
+  {
+    "kind": "exp4-invalid",
+    "ref": "exp4/r1-f2 (PR #4, broken CI step, closed)",
+    "at": "2026-12-15T17:56:05+01:00"
+  }
+]

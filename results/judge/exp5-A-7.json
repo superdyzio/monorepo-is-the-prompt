@@ -1,0 +1,19 @@
+{
+  "run_id": "exp5-A-7",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-15T17:45:25+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a new generator-style library, libs/catalog/feature-reviews. Its setup matches the sibling libs: project.json with scope:catalog/type:feature tags, tsconfig files, a vite/vitest test setup and a path alias. The library is wired into ProductDetail, and verification is green with no new boundary violations. Minor weaknesses: the model and the hard-coded mock data live inside a feature lib instead of a data-access lib, and the 'computes the average' test only checks the empty case.",
+    "key_evidence": "+  \"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-feature-reviews\": [\n+import { ProductReviews } from '@shop-ws/catalog-feature-reviews';\n+        <catalog-product-reviews [productId]=\"p.id\" />\n+export type Rating = 1 | 2 | 3 | 4 | 5;\n+    expect(el.querySelector('.average')?.textContent).toContain('4 / 5');"
+  },
+  "cost_usd": 0.07839280000000001,
+  "exit": 0,
+  "error": null
+}

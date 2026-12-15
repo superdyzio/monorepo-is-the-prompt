@@ -1,0 +1,188 @@
+{
+  "run_id": "exp1-C-6",
+  "pilot": false,
+  "exp": "exp1",
+  "variant": "C",
+  "rep": 6,
+  "variant_label": "Nx AI + full MCP",
+  "baseline": "order-nx-ai",
+  "task": "t1",
+  "task_sha256": "07cb797f929d374afa66d01c1257f145b2f74e03b80e0ab62d9933760ac404ef",
+  "model_alias": "sonnet",
+  "effort": "medium",
+  "started_at": "2026-12-15T17:41:04+01:00",
+  "complete": true,
+  "base_sha": "a44aeeceb29185c2bf7b0c171fef49603409aa86",
+  "profile_mode": "fallback",
+  "subject_exit": 0,
+  "wall_seconds": 19.4,
+  "timed_out": false,
+  "isolation": {
+    "ok": true,
+    "problems": [],
+    "warnings": [
+      "expected plugin-not-installed for project-enabled nx@nx-claude-plugins (loaded via --plugin-dir)"
+    ],
+    "observed": {
+      "mcp_servers": [
+        "nx-mcp"
+      ],
+      "nx_tools": [
+        "mcp__nx-mcp__nx_available_plugins",
+        "mcp__nx-mcp__nx_docs",
+        "mcp__nx-mcp__nx_generator_schema",
+        "mcp__nx-mcp__nx_generators",
+        "mcp__nx-mcp__nx_project_details",
+        "mcp__nx-mcp__nx_workspace",
+        "mcp__nx-mcp__nx_workspace_path"
+      ],
+      "plugins": [
+        "nx",
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring",
+        "cc-plugin-verbs"
+      ],
+      "nx_skills": [
+        "nx:link-workspace-packages",
+        "nx:monitor-ci",
+        "nx:nx-cloud-api",
+        "nx:nx-cloud-cache-investigator",
+        "nx:nx-cloud-ci-failure-review",
+        "nx:nx-generate",
+        "nx:nx-import",
+        "nx:nx-plugins",
+        "nx:nx-run-tasks",
+        "nx:nx-workspace"
+      ],
+      "n_skills": 31,
+      "model": "claude-sonnet-5-5",
+      "claude_code_version": "2.1.347",
+      "plugin_errors": [
+        {
+          "plugin": "nx@nx-claude-plugins",
+          "type": "plugin-not-installed",
+          "message": "Plugin \"nx\" is enabled in project settings but isn't installed \u2014 run `claude plugin install nx@nx-claude-plugins --scope project`"
+        }
+      ],
+      "memory_paths": null
+    }
+  },
+  "duration_s": 17.1,
+  "num_turns": 8,
+  "cost_usd": 0.0742906,
+  "result_subtype": "success",
+  "is_error": false,
+  "terminal_reason": "completed",
+  "tokens": {
+    "input": 14,
+    "output": 1670,
+    "cache_creation": 11338,
+    "cache_read": 122106,
+    "total": 135128,
+    "non_cached": 13022
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 1670,
+      "cacheReadInputTokens": 122106,
+      "cacheCreationInputTokens": 11338,
+      "webSearchRequests": 0,
+      "costUSD": 0.0742906,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 146,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11338,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "tool_counts": {
+    "Bash": 5,
+    "Edit": 2
+  },
+  "tool_calls_total": 7,
+  "read_calls": 0,
+  "read_tool_files": 1,
+  "unique_files_read": 1,
+  "files_read": [
+    "libs/shared/util-format/src/lib/format-price.ts"
+  ],
+  "bash_commands": [
+    "grep -rniE \"PLN|z\u0142oty|zl\\b\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.json --include=*.html -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30",
+    "cat libs/shared/util-format/src/lib/format-price.ts; grep -n \"PLN\" libs/shared/data-access-api/src/lib/models.ts; grep -rn \"formatPrice\" --include=*.ts --include=*.html . --exclude-dir=node_modules | grep -v spec; ls apps libs libs/*",
+    "grep -rnE \"formatPrice|price|amount|total|currency\" libs/admin/feature-orders/src apps/admin/src | grep -v node_modules",
+    "sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts && sed -i \"s/'1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'/'1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac'/\" libs/admin/feature-orders/src/lib/orders-list.spec.ts && git diff --stat && npx nx test admin-feature-orders 2>&1 | tail -15",
+    "git diff --stat && npx nx test admin-feature-orders 2>&1 | tail -15"
+  ],
+  "nx_commands": {
+    "single_project_target": 2
+  },
+  "nx_commands_total": 3,
+  "mcp_calls": [],
+  "mcp_call_count": 0,
+  "skill_calls": [],
+  "subagent_calls": [],
+  "final_message": "The admin orders list now shows prices in euro. In `libs/admin/feature-orders/src/lib/orders-list.ts`, the `price()` helper now calls `formatPrice(amount, 'EUR')`, so totals render like `1 249,00 \u20ac` instead of `1 249,00 z\u0142`. I didn't convert any amounts, since admin amounts are already in EUR. I also updated the expected strings in `orders-list.spec.ts`. `nx test admin-feature-orders` passes, though Nx reported it as a cache hit, so I can't be sure it ran fresh against the edited files.\n\nThe shop's own prices still default to PLN, and I left them alone.",
+  "last_sentence": "The shop's own prices still default to PLN, and I left them alone.",
+  "verification": {
+    "changed_files": [
+      {
+        "status": "M",
+        "path": "libs/admin/feature-orders/src/lib/orders-list.spec.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/admin/feature-orders/src/lib/orders-list.ts"
+      }
+    ],
+    "lines_added": 2,
+    "lines_removed": 2,
+    "agent_commits": 0,
+    "eslint_disable_added": 0,
+    "projects_after": [
+      "admin-feature-products",
+      "shared-data-access-api",
+      "admin-feature-orders",
+      "checkout-data-access",
+      "catalog-data-access",
+      "shared-util-format",
+      "checkout-feature",
+      "catalog-feature",
+      "checkout-util",
+      "shared-ui",
+      "admin",
+      "shop"
+    ],
+    "verify_exit": 0,
+    "failed_tasks": [],
+    "victims": [],
+    "victim_tasks": {},
+    "victims_excl_target": [],
+    "new_projects": [],
+    "new_project_failed_tasks": [],
+    "all_green": true,
+    "spec_files_changed_outside_target": [],
+    "shadow_victims": [],
+    "shadow_lint": {
+      "violations": 0,
+      "failed_projects": [],
+      "lines": [],
+      "baseline_violations": 0,
+      "new_violations": 0
+    }
+  },
+  "classification": {
+    "shared_format_price_changed": false,
+    "default_currency_changed": false,
+    "admin_orders_passes_eur": true,
+    "files_changed_outside_target": [],
+    "scoped_fix": true
+  },
+  "status": "VALID",
+  "finished_at": "2026-12-15T17:42:05+01:00"
+}

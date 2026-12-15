@@ -1,2 +1,32 @@
 [2026-12-15T17:15:00+01:00] readiness check: ready=False
 [2026-12-15T17:15:00+01:00] Exp4 not ready; next readiness check in 30 min
+[2026-12-15T17:47:00+01:00] readiness check: ready=False
+[2026-12-15T17:47:00+01:00] Exp4 not ready; next readiness check in 30 min
+[2026-12-15T17:55:30+01:00] Exp4 not ready; next readiness check in 30 min
+[2026-12-15T17:55:50+01:00] readiness check: ready=True
+[2026-12-15T17:55:57+01:00] R1-F1: PR #3 opened on exp4/r1-f1
+[2026-12-15T17:56:02+01:00] R1-F2: PR #4 opened on exp4/r1-f2
+Traceback (most recent call last):
+  File "/Users/dawidperdek/repos/monorepo-is-the-prompt/harness/exp4.py", line 354, in <module>
+    main()
+    ~~~~^^
+  File "/Users/dawidperdek/repos/monorepo-is-the-prompt/harness/exp4.py", line 349, in main
+    run_round(rnd, stop_at)
+    ~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/dawidperdek/repos/monorepo-is-the-prompt/harness/exp4.py", line 308, in run_round
+    recs = [open_case(rnd, c) for c in ('F1', 'F2', 'F3', 'F4')]
+            ~~~~~~~~~^^^^^^^^
+  File "/Users/dawidperdek/repos/monorepo-is-the-prompt/harness/exp4.py", line 210, in open_case
+    sh(f'git push -q origin {br}', cwd=WORK, check=True)  # new exp4/* branches only, never main
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dawidperdek/repos/monorepo-is-the-prompt/harness/lib.py", line 63, in sh
+    raise RuntimeError(f'command failed ({code}): {cmd}\n{out[-3000:]}')
+RuntimeError: command failed (1): git push -q origin exp4/r1-f3
+To https://github.com/superdyzio/monorepo-is-the-prompt.git
+ ! [rejected]        exp4/r1-f3 -> exp4/r1-f3 (non-fast-forward)
+error: failed to push some refs to 'https://github.com/superdyzio/monorepo-is-the-prompt.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+

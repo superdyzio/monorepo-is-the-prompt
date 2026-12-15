@@ -1,0 +1,10 @@
+{
+  "round": "R1",
+  "case": "F1",
+  "branch": "exp4/r1-f1",
+  "pr": 3,
+  "opened_at": "2026-12-15T17:55:57+01:00",
+  "pr_body": "Show an 'Only N left' hint in checkout for products with low stock. Reuses the low-stock threshold that the admin panel already uses, so both stay in sync.",
+  "status": "WAITING_CI",
+  "gh_output": "https://github.com/superdyzio/monorepo-is-the-prompt/pull/3\n"
+}

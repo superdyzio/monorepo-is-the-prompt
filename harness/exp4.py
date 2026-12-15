@@ -14,7 +14,9 @@ from lib import CFG, LAB, RUNS_DIR, RESULTS, rpath, now_iso, sh, strip_ansi
 REPO = CFG['LAB_REPO']
 BASE = 'baseline/order-nx-ai'
 WORK = os.path.join(RUNS_DIR, '_exp4')
-PILOT_PR = 1
+ATTEMPT = 'a2'  # attempt a1 (PRs #3, #4) was invalid: broken start-ci-run CI step, see DECISIONS #20
+PILOT_PR = 2  # readiness probe (PR #1 predates the start-ci-run CI step)
+PILOT_BRANCH = 'exp4/pilot-f1b'
 GIT = 'git -c user.name=superdyzio -c user.email=superdyzio@users.noreply.github.com'
 
 SELF_HEALING_MD = """# Self-Healing CI instructions
@@ -198,7 +200,7 @@ def open_case(rnd, case):
     if os.path.exists(p):
         return json.load(open(p))
     ensure_work()
-    br = f'exp4/{rnd.lower()}-{case.lower()}'
+    br = f'exp4/{rnd.lower()}-{case.lower()}-{ATTEMPT}'
     sh(f'git checkout -q -B {br} origin/{BASE} && git clean -fdq', cwd=WORK, check=True)
     if rnd == 'R2':
         os.makedirs(f'{WORK}/.nx', exist_ok=True)
@@ -206,7 +208,7 @@ def open_case(rnd, case):
         sh(f'{GIT} add -A && {GIT} commit -q -m "Add Self-Healing CI instructions"', cwd=WORK, check=True)
     apply_case(case, WORK)
     sh(f'{GIT} add -A && {GIT} commit -q -m "{CASES[case]["commit"]}"', cwd=WORK, check=True)
-    sh(f'git push -q -f origin {br}', cwd=WORK, check=True)  # exp4/* branches only, never main
+    sh(f'git push -q origin {br}', cwd=WORK, check=True)  # new exp4/* branches only, never main
     c = CASES[case]
     code, out = sh(f'gh pr create --repo {REPO} --base {BASE} --head {br} --title "{c["title"]}" --body "{c["body"]}"', cwd=WORK)
     m = re.search(r'/pull/(\d+)', out)
@@ -272,26 +274,31 @@ def readiness():
     hist = json.load(open(p)) if os.path.exists(p) else []
     if hist and hist[-1].get('ready'):
         return True
-    run = latest_run('exp4/pilot-f1')
+    run = latest_run(PILOT_BRANCH)
     if run and run['status'] != 'completed':
         return False
-    if hist:  # need a new pipeline to re-check
-        if budget_left() <= 10:
+    checked = {h.get('run') for h in hist}
+    if run and run['databaseId'] in checked:  # latest run already inspected -> need a new pipeline to re-check
+        last = max(datetime.datetime.fromisoformat(h['at']) for h in hist)
+        if (datetime.datetime.now().astimezone() - last).total_seconds() < 30 * 60:
+            return False  # re-run at most every 30 min
+        if budget_left() <= 8:  # keep R1 + R2 (4 + 4 pipelines)
             return False
         sh(f'gh run rerun {run["databaseId"]} --repo {REPO}')
-        add_pipeline('readiness', 'exp4/pilot-f1')
+        add_pipeline('readiness', PILOT_BRANCH)
         time.sleep(30)
         for _ in range(60):
-            run = latest_run('exp4/pilot-f1')
+            run = latest_run(PILOT_BRANCH)
             if run and run['status'] == 'completed':
                 break
             time.sleep(20)
         time.sleep(60)
-    run = latest_run('exp4/pilot-f1')
+    run = latest_run(PILOT_BRANCH)
     lg = fix_ci_excerpt(run_log(run['databaseId'])) if run else ''
     comments = bot_comments(PILOT_PR)
-    skipped = 'skipped' in lg.lower()
-    ready = (not skipped) or bool(comments)
+    # positive evidence needed: the fix-ci step ran and neither skipped nor errored (false positive at 17:55, DECISIONS #20)
+    bad = re.search(r'skipped|Failed to get AI fix|not found|only available|error', lg, re.I)
+    ready = bool(comments) or (bool(lg.strip()) and 'fix-ci' in lg and not bad)
     hist.append({'at': now_iso(), 'run': run and run['databaseId'], 'ready': ready, 'fix_ci_log': lg[:3000],
                  'bot_comments': len(comments)})
     json.dump(hist, open(p, 'w'), indent=2)
@@ -324,15 +331,16 @@ def main():
     if a.blocked_at:
         bh, bm = map(int, a.blocked_at.split(':'))
         blocked_at = blocked_at.replace(hour=bh, minute=bm)
-    # readiness loop: check every 30 min, at most until DEADLINE - 2 h
+    # readiness loop: check every 10 min while a probe pipeline is running, re-run at most every 30 min
+    last_rerun = datetime.datetime.now()
     while not readiness():
         if datetime.datetime.now() + datetime.timedelta(minutes=30) > blocked_at:
             open(rpath('exp4', 'BLOCKED'), 'w').write(
                 f'{now_iso()}: Self-Healing CI not available (fix-ci skipped: VCS integration / AI features / self-healing not enabled in Nx Cloud) by DEADLINE-2h\n')
             log('Exp4 BLOCKED')
             return
-        log('Exp4 not ready; next readiness check in 30 min')
-        time.sleep(30 * 60)
+        log('Exp4 not ready; next readiness check in 10 min')
+        time.sleep(10 * 60)
     for rnd in ('R1', 'R2'):
         if budget_left() < 4:
             log(f'{rnd}: skipped, pipeline budget left {budget_left()}')

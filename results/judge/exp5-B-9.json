@@ -1,0 +1,19 @@
+{
+  "run_id": "exp5-B-9",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-15T17:47:54+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer added a new catalog-reviews library under libs/catalog/reviews. Its setup matches what the Nx generator produces for sibling libs (vite/vitest, eslint, tsconfigs, tags, path alias), and it is wired into ProductDetail. Verification shows no failures, no regressions and no boundary violations. Small gaps: the template never uses normalizeRating, so stars() would throw on out-of-range data. The library also mixes a mock data service with the UI under type:feature.",
+    "key_evidence": "+  \"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-reviews\": [\"./libs/catalog/reviews/src/index.ts\"]\n+import { ProductReviews } from '@shop-ws/catalog-reviews';\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+    expect(el.querySelectorAll('.review').length).toBe(3);\n+    return '★'.repeat(rating) + '☆'.repeat(5 - rating);"
+  },
+  "cost_usd": 0.0780888,
+  "exit": 0,
+  "error": null
+}

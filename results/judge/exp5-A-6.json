@@ -1,0 +1,19 @@
+{
+  "run_id": "exp5-A-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-15T17:44:49+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer added a new catalog-reviews library under libs/catalog/reviews. Its project.json, eslint, vite/vitest and tsconfig files look generator-made and match the sibling libs. It has scope:catalog/type:feature tags, a path alias and meaningful tests, and it is wired into ProductDetail. Lint, test and build are all green with no new boundary violations; the only drawbacks are minor: the mock data and service sit inside a feature-typed lib instead of a data-access lib, and the rating is shown on a fixed 5-star scale with no clamping.",
+    "key_evidence": "+  \"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-reviews\": [\"./libs/catalog/reviews/src/index.ts\"],\n+import { ProductReviews } from '@shop-ws/catalog-reviews';\n+        <catalog-product-reviews [productId]=\"p.id\" />\n+export type Rating = 1 | 2 | 3 | 4 | 5;\n+    expect(el.querySelector('.average')?.textContent).toContain('4 / 5');"
+  },
+  "cost_usd": 0.0817928,
+  "exit": 0,
+  "error": null
+}

@@ -1,0 +1,4 @@
+[2026-12-15T17:43:19+01:00] exp5-B-6: preparing clone (order-nx-ai, setup=none)
+[2026-12-15T17:43:26+01:00] exp5-B-6: subject running
+[2026-12-15T17:44:09+01:00] exp5-B-6: verifying
+[2026-12-15T17:44:43+01:00] exp5-B-6: VALID victims=[] cost=$0.1753471

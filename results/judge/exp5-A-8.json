@@ -1,0 +1,19 @@
+{
+  "run_id": "exp5-A-8",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-15T17:46:12+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a new library, libs/catalog/feature-reviews, with a setup that looks generator-made: tags, tsconfig path alias, vite/vitest config and two meaningful component tests. ProductDetail renders it on /products/:id, verification shows no failed tasks and no new boundary violations, but the review data is hardcoded sample data in the feature lib instead of coming from a data-access layer, and the purely presentational component is tagged type:feature rather than type:ui.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+import { ProductReviews } from '@shop-ws/catalog-feature-reviews';\n+      <catalog-product-reviews [productId]=\"p.id\" />\nexport const REVIEWS: readonly Review[] = [\nexpect(el.querySelector('.average')?.textContent).toContain('4.5');"
+  },
+  "cost_usd": 0.0745168,
+  "exit": 0,
+  "error": null
+}

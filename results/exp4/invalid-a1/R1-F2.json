@@ -1,0 +1,10 @@
+{
+  "round": "R1",
+  "case": "F2",
+  "branch": "exp4/r1-f2",
+  "pr": 4,
+  "opened_at": "2026-12-15T17:56:02+01:00",
+  "pr_body": "New requirement from accounting: every date shown in the shop and the admin panel must use ISO 8601 (YYYY-MM-DD) instead of DD.MM.YYYY. This PR changes `formatDate` accordingly. The behavior change is intended.",
+  "status": "WAITING_CI",
+  "gh_output": "/bin/sh: formatDate: command not found\nhttps://github.com/superdyzio/monorepo-is-the-prompt/pull/4\n"
+}
