@@ -59,7 +59,7 @@
   "EXP4B_TIME_TO_GREEN": "n/a",
   "EXP4B_CI_RUNS": "n/a",
   "EXP4B_USED_FIX": "n/a",
-  "EXP4_HEADLINE": "Blocked: self-healing never ran without Nx Cloud VCS integration",
+  "EXP4_HEADLINE": "0 self-healing proposals in 6 CI pipelines: VCS integration missing",
   "EXP5_A_GENERATOR": "0 of 10",
   "EXP5_A_CONSISTENCY": "0.91",
   "EXP5_A_GREEN": "10 of 10",
@@ -67,12 +67,12 @@
   "EXP5_B_CONSISTENCY": "0.91",
   "EXP5_B_GREEN": "8 of 10",
   "EXP5_HEADLINE": "Generator 10/10 with Nx AI, 0/10 without — equally consistent",
-  "SURPRISE_1": "0 Nx MCP tool calls in 50 runs with the server connected",
+  "SURPRISE_1": "Nx MCP connected in 50 runs, tools deferred: 0 calls",
   "SURPRISE_2": "No map, no harm: Sonnet scoped the EUR change right 10/10 times",
   "SURPRISE_3": "Generator users put the reviews lib in 5 places; freehand agents in 2",
   "CONTRA_1": "Clean small task: no-map agent as correct as Nx AI (10/10 vs 10/10)",
-  "CONTRA_2": "Nx context cost 1.8× tokens on Exp1 with zero correctness gain",
+  "CONTRA_2": "Nx AI on Exp1: 1.6× cost, 1.8× tokens, same correctness",
   "RULE_1": "Encode boundaries as tags + lint rules; agents read them",
-  "RULE_2": "Fix the mess first: agents copy existing shortcuts",
-  "RULE_3": "One line \"run nx affected\" buys verification cheaply"
+  "RULE_2": "Agents take whatever shortcut your rules allow",
+  "RULE_3": "One CLAUDE.md line gets \"nx affected\" run every time"
 }

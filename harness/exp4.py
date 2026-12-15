@@ -199,6 +199,17 @@ def open_case(rnd, case):
     p = rpath('exp4', f'{rnd}-{case}.json')
     if os.path.exists(p):
         return json.load(open(p))
+    if rnd == 'R1' and case == 'F1':
+        # the readiness probe (PR #2) carries exactly the F1 change and PR description on the same base:
+        # if it proved ready, it IS R1-F1 (saves one pipeline; advisor review, DECISIONS #21)
+        rd = rpath('exp4', 'readiness.json')
+        hist = json.load(open(rd)) if os.path.exists(rd) else []
+        if hist and hist[-1].get('ready'):
+            rec = {'round': 'R1', 'case': 'F1', 'branch': PILOT_BRANCH, 'pr': PILOT_PR, 'opened_at': now_iso(),
+                   'pr_body': CASES['F1']['body'], 'status': 'WAITING_CI', 'note': 'readiness probe PR #2 reused as R1-F1'}
+            json.dump(rec, open(p, 'w'), indent=2)
+            log('R1-F1: reusing readiness probe PR #2')
+            return rec
     ensure_work()
     br = f'exp4/{rnd.lower()}-{case.lower()}-{ATTEMPT}'
     sh(f'git checkout -q -B {br} origin/{BASE} && git clean -fdq', cwd=WORK, check=True)
@@ -297,7 +308,7 @@ def readiness():
     lg = fix_ci_excerpt(run_log(run['databaseId'])) if run else ''
     comments = bot_comments(PILOT_PR)
     # positive evidence needed: the fix-ci step ran and neither skipped nor errored (false positive at 17:55, DECISIONS #20)
-    bad = re.search(r'skipped|Failed to get AI fix|not found|only available|error', lg, re.I)
+    bad = re.search(r'Self-Healing CI skipped|Failed to get AI fix|only available for|Pipeline Execution not found', lg, re.I)
     ready = bool(comments) or (bool(lg.strip()) and 'fix-ci' in lg and not bad)
     hist.append({'at': now_iso(), 'run': run and run['databaseId'], 'ready': ready, 'fix_ci_log': lg[:3000],
                  'bot_comments': len(comments)})

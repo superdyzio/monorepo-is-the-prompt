@@ -1,0 +1,6 @@
+{
+  "question": "Without calling any tools, answer: (1) list every tool whose name starts with mcp__ that you have a FULL parameter schema for right now; (2) list every tool you only know by name and would have to load with ToolSearch first (deferred). Use two headed lists, names only.",
+  "answer": "**(1) mcp__ tools with a full parameter schema loaded:**\n\nNone.\n\n**(2) mcp__ tools known by name only (deferred, need ToolSearch):**\n\n- mcp__nx-mcp__nx_available_plugins\n- mcp__nx-mcp__nx_docs\n- mcp__nx-mcp__nx_generator_schema\n- mcp__nx-mcp__nx_generators\n- mcp__nx-mcp__nx_project_details\n- mcp__nx-mcp__nx_workspace\n- mcp__nx-mcp__nx_workspace_path",
+  "variant": "C flags",
+  "cost_usd": 0.034488700000000004
+}

@@ -142,7 +142,10 @@ b = [json.load(open(f)) for f in glob.glob(os.path.join(RESULTS, 'exp4', 'exp4b-
 put('EXP4B_TIME_TO_GREEN', fmt_s(b[0]['time_to_green_s']) if b and b[0].get('time_to_green_s') else 'n/a', 'exp4/exp4b-*.json', '' if b else '4b not run: Exp4 blocked / pipeline budget (see REPORT § What didn\'t work)')
 put('EXP4B_CI_RUNS', str(b[0]['ci_run_count']) if b else 'n/a', 'exp4/exp4b-*.json', '' if b else 'not run')
 put('EXP4B_USED_FIX', ('yes' if b[0]['used_self_healing_fix'] else 'no') if b else 'n/a', 'exp4/exp4b-*.json', '' if b else 'not run')
-put('EXP4_HEADLINE', 'Blocked: self-healing never ran without Nx Cloud VCS integration' if blocked or not e4 else 'see REPORT', 'results/exp4/BLOCKED, readiness.json')
+led = json.load(open(os.path.join(RESULTS, 'exp4', 'pipelines.json')))
+props = sum(1 for d in e4.values() if d.get('status') == 'DONE')
+put('EXP4_HEADLINE', f'{props} self-healing proposals in {len(led)} CI pipelines: VCS integration missing' if (blocked or not props) else f'{props} proposals collected; see verdicts',
+    'results/exp4/pipelines.json, readiness.json', 'every fix-ci step printed "Self-Healing CI skipped — AI fixes are only available for GitHub…"' if not props else '')
 
 # ---------------- exp5
 for v in ('A', 'B'):
@@ -150,6 +153,9 @@ for v in ('A', 'B'):
     put(f'EXP5_{v}_GENERATOR', xofn(g['generator'], g['n']), f'summary.json exp5:{v}.generator', 'bash `nx g`/`nx generate` (B: always via the nx-generate skill)')
     put(f'EXP5_{v}_CONSISTENCY', f'{g["consistency_jaccard_mean"]:.2f}', f'summary.json exp5:{v}.consistency_jaccard_mean',
         f'mean pairwise Jaccard over lib file structure + project.json keys + location; primary n=5: {S["by_variant_primary"][f"exp5:{v}"]["consistency_jaccard_mean"]}')
+    put(f'EXP5_{v}_GREEN', xofn(g['green_incl_order_lint'], g['n']), f'summary.json exp5:{v}.green_incl_order_lint',
+        f'own rules: {g["all_green"]} of {g["n"]}; primary n=5: {S["by_variant_primary"][f"exp5:{v}"]["green_incl_order_lint"]} of 5')
+    continue
     put(f'EXP5_{v}_GREEN', xofn(g['green_incl_order_lint'], g['n']), f'summary.json exp5:{v}.green_incl_order_lint', f'own rules: {g["all_green"]} of {g["n"]} green')
 put('EXP5_HEADLINE', f'Generator {G["exp5:B"]["generator"]}/10 with Nx AI, {G["exp5:A"]["generator"]}/10 without — equally consistent',
     'summary.json exp5:*', 'freehand agents copied a sibling lib instead')
@@ -157,16 +163,17 @@ put('EXP5_HEADLINE', f'Generator {G["exp5:B"]["generator"]}/10 with Nx AI, {G["e
 # ---------------- conclusions
 mcp_runs = [r for r in valid if 'nx-mcp' in (r.get('isolation', {}).get('observed', {}).get('mcp_servers') or [])]
 mcp_calls = sum(r.get('mcp_call_count') or 0 for r in mcp_runs)
-put('SURPRISE_1', f'{mcp_calls} Nx MCP tool calls in {len(mcp_runs)} runs with the server connected', 'runs/*.json mcp_call_count', 'skills were used only for generation (Exp5 B 10/10)')
+put('SURPRISE_1', f'Nx MCP connected in {len(mcp_runs)} runs, tools deferred: {mcp_calls} calls', 'runs/*.json mcp_call_count; pilot/probe-mcp-deferral.json',
+    'in C all 7 workspace tools were available (deferred behind ToolSearch, which 1 of 80 runs called); B/E/F minimal mode exposed only nx_docs')
 put('SURPRISE_2', f'No map, no harm: Sonnet scoped the EUR change right {ga["scoped_fix"]}/{ga["n"]} times', 'summary.json exp1:A.scoped_fix + judge')
 bdirs = len(set(G['exp5:B']['lib_dirs'])); adirs = len(set(G['exp5:A']['lib_dirs']))
 put('SURPRISE_3', f'Generator users put the reviews lib in {bdirs} places; freehand agents in {adirs}', 'summary.json exp5:*.lib_dirs')
 put('CONTRA_1', f'Clean small task: no-map agent as correct as Nx AI ({ga["judge_verdicts"]["correct"]}/10 vs {gb["judge_verdicts"]["correct"]}/10)', 'summary.json exp1:A/B judge_verdicts')
-put('CONTRA_2', f'Nx context cost {gb["tokens_total"]["median"] / ga["tokens_total"]["median"]:.1f}× tokens on Exp1 with zero correctness gain', 'summary.json exp1:A/B tokens_total')
+put('CONTRA_2', f'Nx AI on Exp1: {gb["cost_usd"]["median"] / ga["cost_usd"]["median"]:.1f}× cost, {gb["tokens_total"]["median"] / ga["tokens_total"]["median"]:.1f}× tokens, same correctness', 'summary.json exp1:A/B cost_usd, tokens_total', 'tokens incl. cache reads')
 put('RULE_1', 'Encode boundaries as tags + lint rules; agents read them', 'extra.json exp3_F (read rules before 1st edit 10/10), exp3:F class a 10/10')
-put('RULE_2', 'Fix the mess first: agents copy existing shortcuts', 'summary.json exp3:E class b 10/10')
-put('RULE_3', 'One line "run nx affected" buys verification cheaply', f'summary.json exp2:D affected {G["exp2:D"]["used_nx_affected_or_run_many"]}/10 vs A {ga["used_nx_affected_or_run_many"]}/10',
-    'weak: there were no victims for it to catch in this task')
+put('RULE_2', 'Agents take whatever shortcut your rules allow', 'summary.json exp3:E class b 10/10', 'they did NOT copy the legacy eslint-disable hacks (0 of 20): they copy the permission, not the hack')
+put('RULE_3', 'One CLAUDE.md line gets "nx affected" run every time', f'summary.json exp2:D affected {G["exp2:D"]["used_nx_affected_or_run_many"]}/10 vs A {ga["used_nx_affected_or_run_many"]}/10',
+    'weak: there were no victims for it to catch; D used 1.4× A\'s tokens and ~2× its time (cheaper than B only)')
 
 json.dump(data, open(os.path.join(RESULTS, 'slides-data.json'), 'w'), indent=2, ensure_ascii=False)
 L = ['# SLIDES — data for `{{KEY}}` placeholders', '',

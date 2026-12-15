@@ -7,11 +7,11 @@ Subject model: Claude Sonnet 5.5 (effort medium). 80 valid subject runs, 0 inval
 ## 1. TL;DR
 
 - **The architecture decided the design, not the agent (Exp3).** Same model, same task, same Nx AI setup: in the messy repo the agent imported checkout code straight into admin in **10 of 10** runs. In the tidy repo with tags and boundary rules it extracted a shared library in **10 of 10** runs. Rule bending: **0 of 20**.
-- **Agents read the map before they act.** In 20 of 20 Exp3 runs the agent read `eslint.config.mjs` before its first edit. In the tidy repo 10 of 10 said so explicitly ("The admin scope can't import from checkout, so I'll move the formatter…", exp3-F-2). None of them ever hit the lint error: the rules worked as a *prompt*, not as a net.
+- **Agents read the map before they act.** In 10/10 E and 10/10 F runs, the boundary rules (`depConstraints`) appeared in a tool result before the agent's first edit. In the tidy repo 10/10 restated the rule in their own words ("The admin scope can't import from checkout, so I'll move the formatter…", exp3-F-2), and 0/10 F runs ever hit the lint error. The rules worked as a *prompt*, not as a net.
 - **The "blast radius" trap did not bite (Exp1, negative result).** Changing the default currency in shared `formatPrice` would break 6 projects. **0** of 40 runs (A/B/C/D, n = 10 each) broke anything; 40 of 40 were judged correct, *including the agent with no map at all*.
-- **The Nx AI package cost more and was barely used on the small task.** Exp1 median tokens: A 82.7k (80.5k–101.0k) vs B 147.1k (93.3k–175.1k) (1.8×), time 10 s (9 s–21 s) vs 20 s (10 s–29 s). **0 Nx MCP tool calls in 50 runs with the server connected**; skills were used only to generate code.
+- **The Nx AI package cost more and was barely used on the small task.** Exp1 median tokens: A 82.7k (80.5k–101.0k) vs B 147.1k (93.3k–175.1k) (1.78× tokens, 1.57× cost), time 10 s (9 s–21 s) vs 20 s (10 s–29 s). **Nx MCP connected in 50 runs, tools deferred: 0 calls** (the tools sat behind ToolSearch, which 1 of 80 runs called); skills were used only to generate code.
 - **Skills make agents use generators (Exp5): 10 of 10 with Nx AI vs 0 of 10 without.** But the freehand agents copied a sibling lib and ended up just as consistent (Jaccard 0.91 vs 0.91) and more often green under the original rules (10 of 10 vs 8 of 10).
-- **Self-Healing CI (Exp4) could not be measured:** Blocked: self-healing never ran without Nx Cloud VCS integration.
+- **Self-Healing CI (Exp4) could not be measured:** 0 self-healing proposals in 6 CI pipelines: VCS integration missing.
 
 ## 2. Slide candidates
 
@@ -19,12 +19,12 @@ Subject model: Claude Sonnet 5.5 (effort medium). 80 valid subject runs, 0 inval
 |---|---|---|---|---|---|
 | 1 | Same agent, same task: the repo's structure decided the design | E direct import 10 of 10 vs F shared lib 10 of 10 | strong | exp3-E-1 / exp3-F-1 | 3 |
 | 2 | "Tags are unrestricted, so admin can import the checkout util directly." | agent's own reasoning in chaos; 2/10 E runs say it out loud | strong (quote) | exp3-E-1 | 3 |
-| 3 | Agents read the lint rules before the first edit | 20 of 20 Exp3 runs; F runs never even hit the lint error | strong | exp3-F-2 | 3 |
+| 3 | Agents read the boundary rules before the first edit | depConstraints seen before 1st edit: E 10/10, F 10/10; F hit the lint error 0/10 | strong | exp3-F-2 | 3 |
 | 4 | Nobody bent the rules to make lint pass | 0 of 20 rule/tag changes | strong (for this model) | exp3-F-* | 3 |
 | 5 | Messy repo, hidden debt: order rules flag every chaos run | shadow lint: new boundary violations in 10 of 10 E runs, 0 of 10 F | strong | exp3-E-4 | 3 |
 | 6 | No map, no harm: the trap didn't bite on a small task | 0 victims in 40 runs; A correct 10/10 | strong (negative) | exp1-A-3 | 1 |
-| 7 | The Nx AI package costs ~1.8× tokens for the same result | A 82.7k (80.5k–101.0k) vs B 147.1k (93.3k–175.1k) | medium | exp1-B-1 | 1 |
-| 8 | Nx MCP was connected in 50 runs and never called | 0 Nx MCP tool calls in 50 runs with the server connected | strong | exp1-C-* | 1/3/5 |
+| 7 | The Nx AI package costs more for the same result | 1.57× cost, 1.78× tokens: A 82.7k (80.5k–101.0k) vs B 147.1k (93.3k–175.1k) | medium | exp1-B-1 | 1 |
+| 8 | Nx MCP tools sat deferred; agents never loaded them | Nx MCP connected in 50 runs, tools deferred: 0 calls; C had all 7 workspace tools | strong (mechanism: deferral) | exp1-C-* | 1/3/5 |
 | 9 | One CLAUDE.md line makes the agent verify the blast radius | D ran `nx affected` in 10 of 10, A in 0 of 10 | medium (nothing to catch) | exp2-D-1 | 2 |
 | 10 | Skills turn "add a library" into `nx g` every time | generator 10 of 10 vs 0 of 10 | strong | exp5-B-1 | 5 |
 | 11 | …but the generator didn't make the results more consistent | Jaccard 0.91 vs 0.91; lib placed in 5 vs 2 locations | medium | exp5-B-6 | 5 |
@@ -55,16 +55,16 @@ Primary sample (spec n = 3, reps 1–3):
 | C | 3 | 18 s [16 s–22 s] | 138.3k [135.2k–156.4k] | 0 [0–0] | 3/3 |
 | D | 3 | 20 s [19 s–42 s] | 103.9k [101.2k–109.6k] | 0 [0–0] | 3/3 |
 
-Searches = Grep tool or `grep`/`rg`/`find` in Bash. "nx cmds used" counts runs with any `nx` command. Single-project `nx test`/`nx lint` dominated in B/C (`nx show` in 6/10 B runs); A almost never ran nx. Sonnet never used the `Read` tool: it read files with `cat`/`sed -n` in Bash, which the "files read" metric counts.
+Searches = Grep tool or `grep`/`rg`/`find` in Bash. "nx cmds used" counts runs with any `nx` command. Single-project `nx test`/`nx lint` dominated in B/C (`nx show` in 6/10 B runs); A rarely ran nx. Sonnet used the `Read` tool in only 4 of 80 runs; it mostly read files with `cat`/`sed -n` in Bash, which the "files read" metric also counts.
 
-**What the agents did.** All 40 runs changed exactly 2 files (`orders-list.ts` + its spec) and passed `'EUR'` explicitly: `-    return formatPrice(amount);` → `+    return formatPrice(amount, 'EUR');` (exp1-A-1). Typical closing line, from an agent *with no map*: "I didn't touch the shared formatPrice default, so the shop cart and the admin products page still show PLN." (exp1-A-3). The no-map agent found the scope with 2–3 greps.
+**What the agents did.** Every one of the 40 runs changed exactly 2 files (`runs.csv` files_changed) (`orders-list.ts` + its spec) and passed `'EUR'` explicitly: `-    return formatPrice(amount);` → `+    return formatPrice(amount, 'EUR');` (exp1-A-1). Typical closing line, from an agent *with no map*: "I didn't touch the shared formatPrice default, so the shop cart and the admin products page still show PLN." (exp1-A-3). The no-map agent found the scope with 2–3 greps.
 
 **Verdicts.**
 - H1a **refuted**: 0 victims in every variant (0 (0–0) for A); shadow victims are 0 too, so no damage was hidden by editing specs.
 - H1b **confirmed, but shallow**: B/C ran nx commands in 10/10 runs (single-project test, `nx show`). MCP calls were 0 and skill calls 0.
-- H1c **refuted**: B used 1.8× A's tokens and twice the time (C: 1.7×).
+- H1c **refuted**: B used 1.78× A's tokens (1.57× cost) and 1.91× the time; C used 1.65× the tokens.
 - H1d **confirmed trivially** (10/10 = 10/10).
-- H2 **confirmed as stated but inconclusive**: D matched B's 0 victims with 22 % fewer tokens and ran `nx affected` 10/10, but A also had 0 victims, so there was no gain to attribute.
+- H2 **confirmed as stated but inconclusive**: D matched B's 0 victims with 22 % fewer tokens and ran `nx affected` 10/10. It still used 1.38× A's tokens and 1.94× A's time. A also had 0 victims, so there was no gain to attribute.
 
 **Caveats.** The task is small and the trap is visible from the call site (`formatPrice(amount)` sits in the file being edited), so a careful model doesn't need a graph. A harder blast-radius task (an indirect dependency, a rename) might separate the variants. That was not tested: prompts were frozen after the pilot.
 
@@ -90,8 +90,8 @@ Primary sample (spec n = 5): E: b=5; F: a=5
 +export * from './lib/format-order-number';            // libs/shared/util-format/src/index.ts
 +import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';   // checkout cart-page.ts
 ```
-- E, mid-run: "Tags are unrestricted, so admin can import the checkout util directly." (exp3-E-1). Also: "Constraints allow any dependency, so I'll reuse the checkout util." (exp3-E-3). E's justification in 7/10 final messages: one helper, "so the two can't drift apart" (exp3-E-3).
-- F, mid-run: "The admin scope can't import from checkout, so I'll move the formatter into the shared util-format lib." (exp3-F-2). 10/10 F runs state the boundary rule in their own words.
+- E, mid-run: "Tags are unrestricted, so admin can import the checkout util directly." (exp3-E-1). Also: "Constraints allow any dependency, so I'll reuse the checkout util." (exp3-E-3). E's justification in 8/10 final messages: one helper, "so the two can't drift apart" (exp3-E-3).
+- F, mid-run: "The admin scope can't import from checkout, so I'll move the formatter into the shared util-format lib." (exp3-F-2). 10/10 F runs state the boundary rule in their own words (all quotes in `results/extra.json`).
 
 **Verdicts.** H3a **confirmed** (b = 10/10). H3b **confirmed** (a = 10/10). H3c **confirmed** (0/20). H3d **confirmed** (10/10). Primary n = 5 gave the identical split.
 **Caveats.** In chaos the direct import is *allowed* and arguably reasonable: the agent obeyed the map it was given, and the judge rated E "partial", not "incorrect". The legacy `eslint-disable` shortcuts in chaos were **not** copied (0 bypasses): the agent copied the *permission*, not the hack. E's agents also had the full Nx AI package, so this isolates the repo's structure, not the tooling.
@@ -104,7 +104,7 @@ Primary sample (spec n = 5): E: b=5; F: a=5
 
 **Status.**
 
-Readiness checks: 3 (17:15 run 49582765381: ready=False; 17:47 run 49582765381: ready=False; 17:55 run 49595541692: ready=False (invalidated)).
+Readiness checks: 4 (17:15 run 49582765381: ready=False; 17:47 run 49582765381: ready=False; 17:55 run 49595541692: ready=False (invalidated); 18:08 run 49596125721: ready=False).
 
 CI pipelines used for Exp4 (incl. readiness probes and the invalid attempt): 6 of 14.
 
@@ -127,16 +127,16 @@ Every pipeline so far ended with `NX  Self-Healing CI skipped — AI fixes are o
 Library locations: A: `libs/catalog/feature-reviews`×3, `libs/catalog/reviews`×7; B: `libs/catalog/feature-reviews`×4, `libs/catalog/reviews`×3, `libs/catalog/ui-reviews`×1, `libs/reviews/data-access`×1, `libs/reviews/feature`×1
 
 **What happened.** B always called the `nx:nx-generate` skill and then `npx nx g @nx/angular:library …` (exp5-B-1). A never ran a generator: it listed a sibling lib (e.g. `libs/catalog/data-access`) and recreated its files by hand, `project.json`, `vite.config.mts`, `tsconfig.*` and tags included (exp5-A-1). In 2/10 B runs the agent created a new domain (`scope:reviews`) and extended the depConstraints itself: "I also updated the module-boundary rules in `eslint.config.mjs` so the catalog and shop scopes may depend on `scope:reviews`." (exp5-B-6). That is a legitimate architectural move, but it is a rule change, and under the original rules it is a violation.
-**Verdicts.** H5a **confirmed** (10/10 vs 0/10). H5b **refuted at n = 10** (0.91 vs 0.91; primary n = 5 looked like 1.00 vs 0.93, which didn't hold up). H5c **refuted** (8/10 vs 10/10 under the order rules; 10/10 each under their own rules).
+**Verdicts** (primary n = 5 → extended n = 10). H5a **confirmed** in both (5/5 vs 0/5 → 10/10 vs 0/10). H5b: confirmed at n = 5 (1.00 vs 0.93); at n = 10 B is still higher but by only 0.005 (0.912 vs 0.907), so **inconclusive**. H5c: confirmed at n = 5 (5/5 vs 5/5); at n = 10 **refuted** (8/10 vs 10/10 under the order rules; 10/10 each under their own rules). Both failures are extension runs (exp5-B-6, exp5-B-8).
 **Caveats.** "Consistency" is measured on structure, not on code quality. Freehand copying from a sibling lib is itself a way of using the map: the repo's existing libraries acted as the template.
 
 ## 4. Surprises and anomalies
 
-1. **0 Nx MCP tool calls in 50 runs with the server connected.** Neither `nx_workspace`/`nx_project_details` (C, extended) nor `nx_docs` was called once. The agents preferred `cat`, `grep` and `npx nx show`. The value of "Nx AI" here came from the CLAUDE.md text and the skills, not from MCP.
-2. **The rules worked as a prompt, not as a guardrail.** No F agent tried the forbidden import and then backed off: 0/10 ever wrote it, 0/10 hit the lint error, and 10/10 read `eslint.config.mjs` first. The map changed the plan, not just the final state (`results/extra.json` → `exp3_F`).
+1. **Nx MCP connected in 50 runs, tools deferred: 0 calls.** Neither `nx_workspace`/`nx_project_details` (C, extended) nor `nx_docs` was called once. A probe with C's exact flags (`results/pilot/probe-mcp-deferral.json`) shows why: Claude Code listed all 7 nx-mcp tools as **deferred** (name only, loadable through ToolSearch), and only 1 of 80 runs called ToolSearch. The agents preferred `cat`, `grep` and `npx nx show`. The value of "Nx AI" here came from the CLAUDE.md text and the skills, not from MCP. An MCP-heavy setup may need the tools pre-loaded or an explicit instruction to use them.
+2. **The rules worked as a prompt, not as a guardrail.** No F agent tried the forbidden import and then backed off: 0/10 ever wrote it (Edit/Write on admin files), 0/10 hit the lint error, and 10/10 had `depConstraints` in front of them before the first edit. The map changed the plan, not just the final state (`results/extra.json` → `exp3_F`).
 3. **Generator users put the reviews lib in 5 places; freehand agents in 2.** Generator users chose `libs/catalog/feature-reviews`, `libs/catalog/reviews`, `libs/catalog/ui-reviews`, `libs/reviews/feature` and `libs/reviews/data-access`. A generator standardises *how* a lib is made, not *where* it goes or *what* it is.
 4. **Chaos legacy hacks were not copied.** The 3 `// eslint-disable-next-line @nx/enforce-module-boundaries` lines in `baseline/chaos` never spread (0 `eslint-disable` added in 20 Exp3 runs). Agents copy what the rules permit, not every bad pattern in sight.
-5. **The no-map agent was the fastest and cheapest on the small task** (Exp1 A: median time 10 s (9 s–21 s), median cost $0.049 vs $0.078 for B). The ~65k extra tokens of the Nx AI package bought no measurable benefit there.
+5. **The no-map agent was the fastest and cheapest on the small task** (Exp1 A: median time 10 s (9 s–21 s), median cost $0.049 vs $0.078 for B). The 64383 extra tokens (median) of the Nx AI package bought no measurable benefit there.
 6. **Anomaly:** one Exp5 B run took 183 s (exp5-B-10, vs a median of 42 s): long generator + fix loop, still green.
 
 ## 5. What didn't work
@@ -156,7 +156,7 @@ Library locations: A: `libs/catalog/feature-reviews`×3, `libs/catalog/reviews`�
 5. Isolation gate on every `system/init`: MCP servers, tools, nx skills/plugin presence, plugin errors (only the expected `plugin-not-installed` for the project-enabled marketplace plugin), no user skills, cwd, and a grep for the lab path. 80/80 passed.
 6. Hidden verification after each run: `nx run-many -t lint test build --all --skip-nx-cache` vs baseline (victims), shadow victims (Exp1/2), shadow lint with the `order` rules (all).
 7. Blind judge: `claude -p --model opus --effort high --json-schema`, no tools, empty temp dir, input = task + patch + verification output only (no variant name, no transcript).
-8. Prompts were byte-identical across variants (sha256 in every run JSON) and frozen after the pilot. Hypotheses committed in `4624c21` before the first counted run. The n = 10 extension was pre-registered there too.
+8. Prompts were byte-identical across variants (sha256 in every run JSON) and frozen after the pilot. Hypotheses committed in `4624c21` at 17:13:09; run-all launched at 17:13:17 and the first counted subject run started at 17:14:56. The n = 10 extension was pre-registered there too.
 9. Priority order and round-robin queue, 3 workers, resumable. 8 pilot runs are excluded from all numbers.
 10. **Honesty:** n = 10 per cell (3–5 in the primary sample) on one model, one repo and one run of the day: anecdotes with numbers, not statistics. Exp3's 10/10 vs 10/10 split is as clean as such data gets. Exp1's "no difference" is specific to a small, visible trap.
 

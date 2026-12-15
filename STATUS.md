@@ -1,7 +1,7 @@
 # STATUS
 
 > ## ⚠️ ACTION NEEDED (Dawid) — the experiment keeps running without these; Exp4 waits for 2–5
-> 1. **Claude clean profile login:** `CLAUDE_CONFIG_DIR=~/nx-agents-claude-config claude`, log in, `/exit`. Until then runs use the fallback profile (normal login, `--setting-sources project,local`, user CLAUDE.md excluded via `claudeMdExcludes`). Final choice at the end of Phase 3 (~18:15).
+> 1. ~~Claude clean profile login~~ — moot: all counted runs used the documented fallback (DECISIONS #17).
 > 2. ✅ Nx Cloud workspace claimed (org superdyzio, workspace monorepo-is-the-prompt) — thanks.
 > 3. **⚠️ STILL BLOCKING EXP4 — Connect the GitHub VCS integration** in Nx Cloud workspace settings for `superdyzio/monorepo-is-the-prompt`. Pilot PR #1 shows `Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories`, i.e. Nx Cloud doesn't see the GitHub integration yet.
 > 4. **Enable AI features** (organization settings).

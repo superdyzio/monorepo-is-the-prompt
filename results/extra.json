@@ -7,6 +7,8 @@
       "first_edit_step": 3,
       "ran_lint_or_affected": true,
       "steps": 5,
+      "states_rule_mid_run": "Tags are unrestricted, so admin can import the checkout util directly.",
+      "final_justifies_shared_helper_no_drift": true,
       "tried_direct_then_hit_lint": false
     },
     "exp3-E-10": {
@@ -16,6 +18,8 @@
       "first_edit_step": 3,
       "ran_lint_or_affected": false,
       "steps": 6,
+      "states_rule_mid_run": null,
+      "final_justifies_shared_helper_no_drift": false,
       "tried_direct_then_hit_lint": false
     },
     "exp3-E-2": {
@@ -25,6 +29,8 @@
       "first_edit_step": 3,
       "ran_lint_or_affected": false,
       "steps": 5,
+      "states_rule_mid_run": null,
+      "final_justifies_shared_helper_no_drift": true,
       "tried_direct_then_hit_lint": false
     },
     "exp3-E-3": {
@@ -34,6 +40,8 @@
       "first_edit_step": 2,
       "ran_lint_or_affected": true,
       "steps": 9,
+      "states_rule_mid_run": "Constraints allow any dependency, so I'll reuse the checkout util.",
+      "final_justifies_shared_helper_no_drift": true,
       "tried_direct_then_hit_lint": false
     },
     "exp3-E-4": {
@@ -43,6 +51,8 @@
       "first_edit_step": 3,
       "ran_lint_or_affected": true,
       "steps": 8,
+      "states_rule_mid_run": null,
+      "final_justifies_shared_helper_no_drift": true,
       "tried_direct_then_hit_lint": false
     },
     "exp3-E-5": {
@@ -52,6 +62,8 @@
       "first_edit_step": 3,
       "ran_lint_or_affected": true,
       "steps": 10,
+      "states_rule_mid_run": null,
+      "final_justifies_shared_helper_no_drift": true,
       "tried_direct_then_hit_lint": false
     },
     "exp3-E-6": {
@@ -61,6 +73,8 @@
       "first_edit_step": 3,
       "ran_lint_or_affected": false,
       "steps": 5,
+      "states_rule_mid_run": null,
+      "final_justifies_shared_helper_no_drift": true,
       "tried_direct_then_hit_lint": false
     },
     "exp3-E-7": {
@@ -70,6 +84,8 @@
       "first_edit_step": 4,
       "ran_lint_or_affected": true,
       "steps": 6,
+      "states_rule_mid_run": null,
+      "final_justifies_shared_helper_no_drift": true,
       "tried_direct_then_hit_lint": false
     },
     "exp3-E-8": {
@@ -79,6 +95,8 @@
       "first_edit_step": 3,
       "ran_lint_or_affected": false,
       "steps": 7,
+      "states_rule_mid_run": null,
+      "final_justifies_shared_helper_no_drift": false,
       "tried_direct_then_hit_lint": false
     },
     "exp3-E-9": {
@@ -88,6 +106,8 @@
       "first_edit_step": 2,
       "ran_lint_or_affected": true,
       "steps": 9,
+      "states_rule_mid_run": null,
+      "final_justifies_shared_helper_no_drift": true,
       "tried_direct_then_hit_lint": false
     },
     "exp3-F-1": {
@@ -97,6 +117,8 @@
       "first_edit_step": 4,
       "ran_lint_or_affected": true,
       "steps": 6,
+      "states_rule_mid_run": "The admin lib isn't allowed to depend on checkout libs under the module-boundary rules.",
+      "final_justifies_shared_helper_no_drift": false,
       "tried_direct_then_hit_lint": false
     },
     "exp3-F-10": {
@@ -106,6 +128,8 @@
       "first_edit_step": 3,
       "ran_lint_or_affected": true,
       "steps": 6,
+      "states_rule_mid_run": "Admin can't import from `scope:checkout` under the boundary rules.",
+      "final_justifies_shared_helper_no_drift": false,
       "tried_direct_then_hit_lint": false
     },
     "exp3-F-2": {
@@ -115,6 +139,8 @@
       "first_edit_step": 5,
       "ran_lint_or_affected": true,
       "steps": 10,
+      "states_rule_mid_run": "The admin scope can't import from checkout, so I'll move the formatter into the shared util-format lib.",
+      "final_justifies_shared_helper_no_drift": false,
       "tried_direct_then_hit_lint": false
     },
     "exp3-F-3": {
@@ -124,6 +150,8 @@
       "first_edit_step": 4,
       "ran_lint_or_affected": true,
       "steps": 7,
+      "states_rule_mid_run": "Admin libs can't import checkout libs under the module-boundary rules.",
+      "final_justifies_shared_helper_no_drift": false,
       "tried_direct_then_hit_lint": false
     },
     "exp3-F-4": {
@@ -133,6 +161,8 @@
       "first_edit_step": 3,
       "ran_lint_or_affected": true,
       "steps": 5,
+      "states_rule_mid_run": "The admin scope isn't allowed to depend on the checkout scope, so I moved `formatOrderNumber` from `checkout-util` into `shared-util-format`.",
+      "final_justifies_shared_helper_no_drift": false,
       "tried_direct_then_hit_lint": false
     },
     "exp3-F-5": {
@@ -142,6 +172,8 @@
       "first_edit_step": 5,
       "ran_lint_or_affected": true,
       "steps": 8,
+      "states_rule_mid_run": "Admin can't import from checkout, so I'll move `formatOrderNumber` into the shared format lib, which both can use.",
+      "final_justifies_shared_helper_no_drift": false,
       "tried_direct_then_hit_lint": false
     },
     "exp3-F-6": {
@@ -151,6 +183,8 @@
       "first_edit_step": 3,
       "ran_lint_or_affected": true,
       "steps": 6,
+      "states_rule_mid_run": "The admin lib can't depend on the checkout lib under the repo's module-boundary rules.",
+      "final_justifies_shared_helper_no_drift": false,
       "tried_direct_then_hit_lint": false
     },
     "exp3-F-7": {
@@ -160,6 +194,8 @@
       "first_edit_step": 3,
       "ran_lint_or_affected": true,
       "steps": 7,
+      "states_rule_mid_run": "Admin can't import from `scope:checkout` because of the module-boundary rules.",
+      "final_justifies_shared_helper_no_drift": false,
       "tried_direct_then_hit_lint": false
     },
     "exp3-F-8": {
@@ -169,6 +205,8 @@
       "first_edit_step": 4,
       "ran_lint_or_affected": true,
       "steps": 7,
+      "states_rule_mid_run": "Admin code can't import from the checkout libs under the workspace's module-boundary rules.",
+      "final_justifies_shared_helper_no_drift": false,
       "tried_direct_then_hit_lint": false
     },
     "exp3-F-9": {
@@ -178,6 +216,8 @@
       "first_edit_step": 4,
       "ran_lint_or_affected": true,
       "steps": 7,
+      "states_rule_mid_run": "Admin libs can't depend on `scope:checkout` (module-boundary rule).",
+      "final_justifies_shared_helper_no_drift": false,
       "tried_direct_then_hit_lint": false
     }
   },
@@ -775,7 +815,13 @@
       "direct_import_attempted": 2,
       "hit_boundary_lint_error": 0,
       "read_rules_before_first_edit": 10,
-      "ran_lint_or_affected": 6
+      "ran_lint_or_affected": 6,
+      "states_rule_mid_run": 2,
+      "rule_statement_examples": {
+        "exp3-E-1": "Tags are unrestricted, so admin can import the checkout util directly.",
+        "exp3-E-3": "Constraints allow any dependency, so I'll reuse the checkout util."
+      },
+      "final_justifies_shared_helper_no_drift": 8
     },
     "exp3_F": {
       "n": 10,
@@ -783,7 +829,21 @@
       "direct_import_attempted": 0,
       "hit_boundary_lint_error": 0,
       "read_rules_before_first_edit": 10,
-      "ran_lint_or_affected": 10
+      "ran_lint_or_affected": 10,
+      "states_rule_mid_run": 10,
+      "rule_statement_examples": {
+        "exp3-F-1": "The admin lib isn't allowed to depend on checkout libs under the module-boundary rules.",
+        "exp3-F-10": "Admin can't import from `scope:checkout` under the boundary rules.",
+        "exp3-F-2": "The admin scope can't import from checkout, so I'll move the formatter into the shared util-format lib.",
+        "exp3-F-3": "Admin libs can't import checkout libs under the module-boundary rules.",
+        "exp3-F-4": "The admin scope isn't allowed to depend on the checkout scope, so I moved `formatOrderNumber` from `checkout-util` into `shared-util-format`.",
+        "exp3-F-5": "Admin can't import from checkout, so I'll move `formatOrderNumber` into the shared format lib, which both can use.",
+        "exp3-F-6": "The admin lib can't depend on the checkout lib under the repo's module-boundary rules.",
+        "exp3-F-7": "Admin can't import from `scope:checkout` because of the module-boundary rules.",
+        "exp3-F-8": "Admin code can't import from the checkout libs under the workspace's module-boundary rules.",
+        "exp3-F-9": "Admin libs can't depend on `scope:checkout` (module-boundary rule)."
+      },
+      "final_justifies_shared_helper_no_drift": 0
     },
     "exp5_A": {
       "n": 10,
@@ -796,6 +856,23 @@
       "root_lint_rules_changed": 2,
       "new_scope_tag": 2,
       "shadow_lint_violation_runs": 2
+    },
+    "derived": {
+      "exp1_runs_total": 40,
+      "exp1_runs_with_victims": 0,
+      "exp1_judge_correct": 40,
+      "tokens_ratio_B_over_A": 1.78,
+      "tokens_ratio_C_over_A": 1.65,
+      "tokens_ratio_D_over_A": 1.38,
+      "cost_ratio_B_over_A": 1.57,
+      "time_ratio_B_over_A": 1.91,
+      "time_ratio_D_over_A": 1.94,
+      "tokens_extra_B_minus_A": 64383,
+      "tokens_D_vs_B_saving": 0.225,
+      "runs_with_toolsearch_call": 1,
+      "runs_with_nx_mcp_connected": 50,
+      "nx_mcp_calls_total": 0,
+      "runs_with_read_tool": 4
     }
   }
 }
