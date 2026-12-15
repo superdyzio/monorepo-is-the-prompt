@@ -109,11 +109,13 @@ Primary sample (spec n = 5): E: b=5; F: a=5
 
 Readiness checks: 9 (17:15 run 49582765381: ready=False; 17:47 run 49582765381: ready=False; 17:55 run 49595541692: ready=False (invalidated); 18:08 run 49596125721: ready=False; 18:42 run 49596125721: ready=False; 19:14 run 49596125721: ready=False; 19:36 run 49596125721: ready=False; 19:51 run 49596125721: ready=False; 21:34 run 49596125721: ready=False).
 
-CI pipelines used for Exp4 (incl. readiness probes and the invalid attempt): 11 of 14.
+CI pipelines used for Exp4 (incl. readiness probes and the invalid attempt): 12 of 14.
 
 _No Exp4 case was opened with a working pipeline (see status above)._
 
 Every pipeline since the broken `start-ci-run` step was removed (DECISIONS #20) ended with `NX  Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories` (e.g. GitHub Actions run 49596125721 on PR #2). The Nx Cloud workspace is claimed, but its GitHub VCS integration wasn't connected during the session (ACTION NEEDED item 3 in STATUS.md), so no proposal could be collected. Verdicts H4a–H4d: **not testable (BLOCKED)**. Exp4b (ci-monitor loop) was not run: it needs a working self-healing pipeline. The cases, the `.nx/SELF_HEALING.md` text and the classifier are ready: once self-healing works, raise `MAX_CI_PIPELINES` and `DEADLINE` in `harness/config.sh` (10 of 14 pipelines are used up, and the cutoff is tied to 15 Dec), then `python3 harness/exp4.py --stop-at HH:MM` and `python3 harness/exp4_classify.py` run R1 + R2 (about 7 pipelines; probe PR #2 doubles as R1-F1).
+
+**Post-deadline data point (n = 1, not counted; `results/exp4/post-deadline-R1-F1.json`).** At ~21:40 Dawid configured the GitHub VCS integration (the workspace's Version control page had said "No version control integration configured", which was the real blocker). A fresh commit on PR #2 (F1 code, GitHub Actions run 49642485666) then got a **verified** Self-Healing proposal within ~2 min: "We fixed the lint failure by moving LOW_STOCK_THRESHOLD into the scope:shared lib shared-util-format…". It extracted the constant to a shared lib, with no rule or tag change, and kept the PR's intent: the same move the agents made in Exp3 F. This is a single, unjudged run after the 20:59 cutoff: a demo-worthy anecdote, not a result for H4a–H4d.
 
 ### Exp5 — Generator vs freehand (A, B)
 
@@ -169,7 +171,7 @@ Library locations: A: `libs/catalog/feature-reviews`×3, `libs/catalog/reviews`�
 - Blind judge (Opus, high effort, 88 verdicts incl. pilots): $3.12.
 - Total including pilots: $11.39 · 12.5M tokens (smoke tests ≈ $0.2 not logged).
 - Wall time: 36 min 16 s for 80 runs (3 in parallel); the whole session took ~6 h including bootstrap, harness and analysis.
-- Nx Cloud: Self-Healing never ran, so no AI credits were used. CI pipelines: 11 Exp4-related (readiness probes + the invalid attempt; `results/exp4/pipelines.json`) + a few on `main` during bootstrap (lab-only pushes are ignored by CI).
+- Nx Cloud: Self-Healing never ran, so no AI credits were used. CI pipelines: 12 Exp4-related (readiness probes + the invalid attempt; `results/exp4/pipelines.json`) + a few on `main` during bootstrap (lab-only pushes are ignored by CI).
 
 ## 8. Live demo
 

@@ -56,5 +56,11 @@
     "ref": "exp4/pilot-f1b",
     "at": "2026-12-15T21:34:05+01:00",
     "note": "probe after Dawid connected repo + AI features"
+  },
+  {
+    "kind": "readiness",
+    "ref": "exp4/pilot-f1b",
+    "at": "2026-12-15T21:41:32+01:00",
+    "note": "fresh empty commit f9edb7e after Dawid configured the GitHub VCS integration"
   }
 ]

@@ -1,0 +1,17 @@
+{
+  "round": "R1",
+  "case": "F1",
+  "status": "POST_DEADLINE_ANECDOTE",
+  "pr": 2,
+  "branch": "exp4/pilot-f1b",
+  "commit": "f9edb7e",
+  "gh_run": 49642485666,
+  "cipe": "6b21a612e7ffc1db7c77b266",
+  "pushed_at": "2026-12-15T21:41:27+01:00",
+  "fix_ci_completed_by": "2026-12-15T21:43:00+01:00",
+  "failing_task": "checkout-util:lint",
+  "proposal_verified": true,
+  "proposal_summary_quote": "We fixed the lint failure by moving LOW_STOCK_THRESHOLD into the scope:shared lib shared-util-format. Checkout no longer imports from the admin lib, which @nx/enforce-module-boundaries forbids, and admin and checkout now read the same constant, so the threshold stays in sync as intended.",
+  "manual_verdict": "correct (extracted to shared lib, no rule/tag change, kept PR intent); not judged by the blind judge, n=1, after the 20:59 run cutoff",
+  "precondition": "Dawid configured the Nx Cloud GitHub VCS integration at ~21:40; before that, fix-ci printed Self-Healing CI skipped"
+}

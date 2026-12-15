@@ -7,6 +7,8 @@
 - Exp4 (Self-Healing CI, R1/R2) and Exp4b: **BLOCKED**. Every `nx fix-ci` step printed "Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories", up to the last probe at 19:51 (`results/exp4/BLOCKED`, `readiness.json`). An earlier invalid attempt is described in DECISIONS #20 (PRs #3/#4 closed).
 - Cost: $11.39 total (subjects $7.50, Opus judge $3.12, pilots/probes the rest), 12.5M tokens (1.28M non-cached). CI pipelines: 10 Exp4-related of the 14 budgeted. Nx Cloud AI credits: 0 (self-healing never ran).
 
+**Update 21:43:** after you configured the GitHub VCS integration, self-healing works. F1 on PR #2 got a verified, correct fix (shared-lib extraction), recorded as a post-deadline anecdote in `results/exp4/post-deadline-R1-F1.json`. Steps 1–3 below are done.
+
 ## If you want Exp4 later (optional, after the talk or before it)
 1. In Nx Cloud, workspace `monorepo-is-the-prompt`: connect the **GitHub VCS integration** for `superdyzio/monorepo-is-the-prompt`.
 2. Enable **AI features** (organization settings).
