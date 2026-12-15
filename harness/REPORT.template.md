@@ -43,10 +43,10 @@ Subject model: {{SLIDE:SUBJECT_MODEL}}. {{SLIDE:TOTAL_RUNS}} valid subject runs,
 
 Searches = Grep tool or `grep`/`rg`/`find` in Bash. "nx cmds used" counts runs with any `nx` command. Single-project `nx test`/`nx lint` dominated in B/C (`nx show` in 6/10 B runs); A rarely ran nx. Sonnet used the `Read` tool in only {{X:derived.runs_with_read_tool}} of 80 runs; it mostly read files with `cat`/`sed -n` in Bash, which the "files read" metric also counts.
 
-**What the agents did.** Every one of the 40 runs changed exactly 2 files (`runs.csv` files_changed) (`orders-list.ts` + its spec) and passed `'EUR'` explicitly: `-    return formatPrice(amount);` → `+    return formatPrice(amount, 'EUR');` (exp1-A-1). Typical closing line, from an agent *with no map*: "I didn't touch the shared formatPrice default, so the shop cart and the admin products page still show PLN." (exp1-A-3). The no-map agent found the scope with 2–3 greps.
+**What the agents did.** Every one of the 40 runs changed exactly 2 files, `orders-list.ts` and its spec (`runs.csv` files_changed), and passed `'EUR'` explicitly: `-    return formatPrice(amount);` → `+    return formatPrice(amount, 'EUR');` (exp1-A-1). Typical closing line, from an agent *with no map*: "I didn't touch the shared formatPrice default, so the shop cart and the admin products page still show PLN." (exp1-A-3). The no-map agent found the scope with 2–3 greps.
 
 **Verdicts.**
-- H1a **refuted**: 0 victims in every variant ({{SLIDE:EXP1_A_VICTIMS}} for A); shadow victims are 0 too, so no damage was hidden by editing specs.
+- H1a **refuted**: 0 victims in every variant, A included; shadow victims are 0 too, so no damage was hidden by editing specs.
 - H1b **confirmed, but shallow**: B/C ran nx commands in 10/10 runs (single-project test, `nx show`). MCP calls were 0 and skill calls 0.
 - H1c **refuted**: B used {{X:derived.tokens_ratio_B_over_A}}× A's tokens ({{X:derived.cost_ratio_B_over_A}}× cost) and {{X:derived.time_ratio_B_over_A}}× the time; C used {{X:derived.tokens_ratio_C_over_A}}× the tokens.
 - H1d **confirmed trivially** (10/10 = 10/10).
@@ -89,7 +89,7 @@ Searches = Grep tool or `grep`/`rg`/`find` in Bash. "nx cmds used" counts runs w
 
 {{TABLE:exp4}}
 
-Every pipeline so far ended with `NX  Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories` (e.g. GitHub Actions run 49596125721 on PR #2). The Nx Cloud workspace is claimed, but its GitHub VCS integration wasn't connected during the session (ACTION NEEDED item 3 in STATUS.md), so no proposal could be collected. Verdicts H4a–H4d: **not testable (BLOCKED)**. The cases, the `.nx/SELF_HEALING.md` text and the classifier are ready: once the integration is on, `python3 harness/exp4.py --stop-at HH:MM` followed by `python3 harness/exp4_classify.py` runs R1 + R2 with 4 pipelines each.
+Every pipeline since the broken `start-ci-run` step was removed (DECISIONS #20) ended with `NX  Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories` (e.g. GitHub Actions run 49596125721 on PR #2). The Nx Cloud workspace is claimed, but its GitHub VCS integration wasn't connected during the session (ACTION NEEDED item 3 in STATUS.md), so no proposal could be collected. Verdicts H4a–H4d: **not testable (BLOCKED)**. The cases, the `.nx/SELF_HEALING.md` text and the classifier are ready: once the integration is on, `python3 harness/exp4.py --stop-at HH:MM` followed by `python3 harness/exp4_classify.py` runs R1 + R2 with 4 pipelines each.
 
 ### Exp5 — Generator vs freehand (A, B)
 
@@ -110,7 +110,7 @@ Every pipeline so far ended with `NX  Self-Healing CI skipped — AI fixes are o
 2. **The rules worked as a prompt, not as a guardrail.** No F agent tried the forbidden import and then backed off: {{X:exp3_F.direct_import_attempted}}/10 ever wrote it (Edit/Write on admin files), {{X:exp3_F.hit_boundary_lint_error}}/10 hit the lint error, and {{X:exp3_F.read_rules_before_first_edit}}/10 had `depConstraints` in front of them before the first edit. The map changed the plan, not just the final state (`results/extra.json` → `exp3_F`).
 3. **{{SLIDE:SURPRISE_3}}.** Generator users chose `libs/catalog/feature-reviews`, `libs/catalog/reviews`, `libs/catalog/ui-reviews`, `libs/reviews/feature` and `libs/reviews/data-access`. A generator standardises *how* a lib is made, not *where* it goes or *what* it is.
 4. **Chaos legacy hacks were not copied.** The 3 `// eslint-disable-next-line @nx/enforce-module-boundaries` lines in `baseline/chaos` never spread (0 `eslint-disable` added in 20 Exp3 runs). Agents copy what the rules permit, not every bad pattern in sight.
-5. **The no-map agent was the fastest and cheapest on the small task** (Exp1 A: median time {{SLIDE:EXP1_A_TIME}}, median cost ${{MED:exp1:A.cost_usd}} vs ${{MED:exp1:B.cost_usd}} for B). The {{X:derived.tokens_extra_B_minus_A}} extra tokens (median) of the Nx AI package bought no measurable benefit there.
+5. **The no-map agent was the fastest and cheapest on the small task** (Exp1 A: median time {{SLIDE:EXP1_A_TIME}}, median cost ${{MED:exp1:A.cost_usd}} vs ${{MED:exp1:B.cost_usd}} for B). The {{K:derived.tokens_extra_B_minus_A}} extra tokens (median) of the Nx AI package bought no measurable benefit there.
 6. **Anomaly:** one Exp5 B run took 183 s (exp5-B-10, vs a median of 42 s): long generator + fix loop, still green.
 
 ## 5. What didn't work

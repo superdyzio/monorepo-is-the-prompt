@@ -107,6 +107,7 @@ def main():
         for part in path.split('.'):
             cur = cur[part]
         return cur
+    t = re.sub(r'\{\{K:([\w.]+)\}\}', lambda mm: f'{xget(mm.group(1)) / 1000:.1f}k', t)
     t = re.sub(r'\{\{PCT:([\w.]+)\}\}', lambda mm: f'{xget(mm.group(1)) * 100:.0f} %', t)
     t = re.sub(r'\{\{X:([\w.]+)\}\}', lambda mm: (lambda v: f'{v:g}' if isinstance(v, float) else str(v))(xget(mm.group(1))), t)
     t = re.sub(r'\{\{MED:([\w:]+)\.(\w+)\}\}', lambda mm: f"{G[mm.group(1)][mm.group(2)]['median']:.3f}", t)
