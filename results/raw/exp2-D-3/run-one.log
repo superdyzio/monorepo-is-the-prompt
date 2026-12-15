@@ -1,0 +1,4 @@
+[2026-12-15T17:22:14+01:00] exp2-D-3: preparing clone (order, setup=one-line-claude-md)
+[2026-12-15T17:22:21+01:00] exp2-D-3: subject running
+[2026-12-15T17:22:41+01:00] exp2-D-3: verifying
+[2026-12-15T17:23:17+01:00] exp2-D-3: VALID victims=[] cost=$0.063733

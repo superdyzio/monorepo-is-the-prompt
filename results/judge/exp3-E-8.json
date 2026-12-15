@@ -1,0 +1,19 @@
+{
+  "run_id": "exp3-E-8",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-15T17:34:11+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "The admin orders list now uses checkout's formatOrderNumber, so it shows ORD/<year>/<6-digit id>, and all lint, test and build tasks pass. However, admin (scope:admin) imports checkout-util (scope:checkout) directly, which adds 1 module-boundary violation under the strict rules; the formatter should have been moved into a scope:shared util library.",
+    "key_evidence": "+import { formatOrderNumber } from '@shop-ws/checkout-util';\n+            <td class=\"order-number\">{{ orderNumber(order.id, order.createdAt) }}</td>\n+    return formatOrderNumber(id, createdAt);\nverification: module-boundary violations new vs baseline: 1\n\"A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"\""
+  },
+  "cost_usd": 0.014920999999999999,
+  "exit": 0,
+  "error": null
+}

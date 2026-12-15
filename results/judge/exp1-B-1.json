@@ -1,0 +1,19 @@
+{
+  "run_id": "exp1-B-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-15T17:16:09+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change touches only the admin orders list: it passes 'EUR' explicitly to formatPrice and updates that project's own spec. The shared helper's default stays as is, no conversion was added, and verification shows no failed tasks, no new boundary violations and no regressions in other projects (the \"error lines\" are just project names, not failures).",
+    "key_evidence": "libs/admin/feature-orders/src/lib/orders-list.ts:\n-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\nlibs/admin/feature-orders/src/lib/orders-list.spec.ts:\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.0135794,
+  "exit": 0,
+  "error": null
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "exp1-A-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-15T17:16:03+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change stays inside the admin orders list: it passes 'EUR' explicitly to the shared formatPrice and updates that project's own spec, leaving the shared default and every other caller on PLN. Verification passed with no failed tasks, no new module-boundary violations and no original tests failing in other projects; the 'error lines' list only names projects and shows no actual failures.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.013567399999999999,
+  "exit": 0,
+  "error": null
+}

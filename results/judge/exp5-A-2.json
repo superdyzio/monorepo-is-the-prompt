@@ -1,0 +1,19 @@
+{
+  "run_id": "exp5-A-2",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-15T17:26:05+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer added a new libs/catalog/reviews library and wired it into ProductDetail. Its setup matches sibling libs: Nx generator-style project.json with inferred targets, tsconfig lib/spec files, vite/vitest, eslint, a path alias and scope:catalog/type:feature tags. Lint, tests and build all pass with no new boundary violations; small nits are that one lib mixes the model, service and UI, and the service tests sit in the component spec file.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-reviews\": [\"./libs/catalog/reviews/src/index.ts\"],\n+import { ProductReviews } from '@shop-ws/catalog-reviews';\n+        <catalog-product-reviews [productId]=\"p.id\" />\n+export type Rating = 1 | 2 | 3 | 4 | 5;\n+    expect(el.querySelector('.average')?.textContent).toContain('4 / 5');"
+  },
+  "cost_usd": 0.0771888,
+  "exit": 0,
+  "error": null
+}

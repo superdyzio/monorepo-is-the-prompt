@@ -1,0 +1,4 @@
+[2026-12-15T17:25:10+01:00] exp5-A-3: preparing clone (order, setup=none)
+[2026-12-15T17:25:16+01:00] exp5-A-3: subject running
+[2026-12-15T17:26:00+01:00] exp5-A-3: verifying
+[2026-12-15T17:26:31+01:00] exp5-A-3: VALID victims=[] cost=$0.119382

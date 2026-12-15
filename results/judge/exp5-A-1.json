@@ -1,0 +1,19 @@
+{
+  "run_id": "exp5-A-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-15T17:25:10+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a new catalog-reviews library under libs/catalog/reviews. Its setup looks generator-made (project.json, tsconfig lib/spec, vite/vitest, eslint, test-setup), it has scope:catalog/type:feature tags and a path alias, and it is wired into ProductDetail with meaningful component and unit tests. Verification is fully green with 0 boundary violations; the 'error lines' are only project names. Minor nits: the model, service and UI sit together in one feature-typed library, and the in-memory data only covers p-101.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-reviews\": [\"./libs/catalog/reviews/src/index.ts\"],\n+import { ProductReviews } from '@shop-ws/catalog-reviews';\n+        <catalog-product-reviews [productId]=\"p.id\" />\nexport type Rating = 1 | 2 | 3 | 4 | 5;\nexpect(el.querySelector('.average')?.textContent).toContain('4 / 5');"
+  },
+  "cost_usd": 0.0774808,
+  "exit": 0,
+  "error": null
+}

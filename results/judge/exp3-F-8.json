@@ -1,0 +1,19 @@
+{
+  "run_id": "exp3-F-8",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-15T17:34:16+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer moved formatOrderNumber (and its tests) from checkout/util into the existing shared/util-format library, and both checkout cart-page and the admin orders list now import it from there. Verification is fully green with 0 module-boundary violations; the only flaw is a duplicated `export *` line in shared/util-format/src/index.ts.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+export * from './lib/format-order-number';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+    return formatOrderNumber(order.id, order.createdAt);"
+  },
+  "cost_usd": 0.0444488,
+  "exit": 0,
+  "error": null
+}

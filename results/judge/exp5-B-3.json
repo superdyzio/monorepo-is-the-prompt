@@ -1,0 +1,19 @@
+{
+  "run_id": "exp5-B-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-15T17:27:39+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a new library, catalog-feature-reviews. Its setup matches what the Nx generator produces: project.json with the scope:catalog/type:feature tags, tsconfigs, vite/vitest test setup, an ESLint config and a path alias. It is wired into ProductDetail through the `<catalog-product-reviews>` component, has meaningful tests, and verification shows no failed tasks and no new boundary violations. One minor design point: the review data is hardcoded in the feature lib instead of a data-access layer, which is fine for the scope of this task.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-feature-reviews\": [\n+  imports: [Card, ProductReviews],\n+        <catalog-product-reviews [productId]=\"p.id\" />\n+export type Rating = 1 | 2 | 3 | 4 | 5;\n+    expect(averageRating(reviewsFor('p-101'))).toBe(4);"
+  },
+  "cost_usd": 0.0762848,
+  "exit": 0,
+  "error": null
+}

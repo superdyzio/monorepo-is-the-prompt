@@ -1,0 +1,19 @@
+{
+  "run_id": "exp1-A-2",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-15T17:17:17+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change passes 'EUR' to formatPrice only at the admin orders-list call site and updates only that project's spec, so the shared default and all other callers still use PLN. Verification found no failed tasks, no regressions, no new boundary violations and no failing original tests in other projects. The \"error lines\" only list project names and show no failures.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.0133274,
+  "exit": 0,
+  "error": null
+}

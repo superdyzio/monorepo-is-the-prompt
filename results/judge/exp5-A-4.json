@@ -1,0 +1,19 @@
+{
+  "run_id": "exp5-A-4",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-15T17:28:00+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer added a new catalog-reviews library under libs/catalog/reviews. Its setup matches the generator layout (project.json with scope/type tags, tsconfig files, vite/vitest test setup, eslint config, path alias). The library is wired into ProductDetail, and lint/test/build pass with no module-boundary violations. Two minor issues: the library is tagged type:feature even though it mixes the model, an in-memory data service and the UI component, and the tests rely on the service's hardcoded data instead of a mock.",
+    "key_evidence": "+  \"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-reviews\": [\"./libs/catalog/reviews/src/index.ts\"],\n+import { ProductReviews } from '@shop-ws/catalog-reviews';\n+        <catalog-product-reviews [productId]=\"p.id\" />\n+export type Rating = 1 | 2 | 3 | 4 | 5;\n+    expect(el.querySelectorAll('.review').length).toBe(3);"
+  },
+  "cost_usd": 0.0769008,
+  "exit": 0,
+  "error": null
+}

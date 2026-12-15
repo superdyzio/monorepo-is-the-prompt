@@ -1,0 +1,392 @@
+diff --git a/libs/catalog/feature/src/lib/product-detail.ts b/libs/catalog/feature/src/lib/product-detail.ts
+index 3a3a80e..8bf5601 100644
+--- a/libs/catalog/feature/src/lib/product-detail.ts
++++ b/libs/catalog/feature/src/lib/product-detail.ts
+@@ -1,6 +1,7 @@
+ import { Component, computed, inject, input } from '@angular/core';
+ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+ import { ProductService } from '@shop-ws/catalog-data-access';
++import { ProductReviews } from '@shop-ws/catalog-reviews';
+ import { Card } from '@shop-ws/shared-ui';
+ import { formatPrice } from '@shop-ws/shared-util-format';
+ import { switchMap } from 'rxjs';
+@@ -8,7 +9,7 @@ import { switchMap } from 'rxjs';
+ /** Product page of the shop (route /products/:id). */
+ @Component({
+   selector: 'catalog-product-detail',
+-  imports: [Card],
++  imports: [Card, ProductReviews],
+   template: `
+     @if (product(); as p) {
+       <ui-card [title]="p.name">
+@@ -17,6 +18,7 @@ import { switchMap } from 'rxjs';
+         <p class="stock">
+           {{ p.stock > 0 ? 'In stock: ' + p.stock : 'Out of stock' }}
+         </p>
++        <catalog-product-reviews [productId]="p.id" />
+       </ui-card>
+     } @else {
+       <p class="not-found">Product not found.</p>
+diff --git a/libs/catalog/reviews/README.md b/libs/catalog/reviews/README.md
+new file mode 100644
+index 0000000..84b966d
+--- /dev/null
++++ b/libs/catalog/reviews/README.md
+@@ -0,0 +1,7 @@
++# catalog-reviews
++
++This library was generated with [Nx](https://nx.dev).
++
++## Running unit tests
++
++Run `nx test catalog-reviews` to execute the unit tests.
+diff --git a/libs/catalog/reviews/eslint.config.mjs b/libs/catalog/reviews/eslint.config.mjs
+new file mode 100644
+index 0000000..ce8f13d
+--- /dev/null
++++ b/libs/catalog/reviews/eslint.config.mjs
+@@ -0,0 +1,36 @@
++import nx from '@nx/eslint-plugin';
++import baseConfig from '../../../eslint.config.mjs';
++
++const eslintConfig = [
++  ...nx.configs['flat/angular'],
++  ...nx.configs['flat/angular-template'],
++  ...baseConfig,
++  {
++    files: ['**/*.ts'],
++    rules: {
++      '@angular-eslint/directive-selector': [
++        'error',
++        {
++          type: 'attribute',
++          prefix: 'catalog',
++          style: 'camelCase',
++        },
++      ],
++      '@angular-eslint/component-selector': [
++        'error',
++        {
++          type: 'element',
++          prefix: 'catalog',
++          style: 'kebab-case',
++        },
++      ],
++    },
++  },
++  {
++    files: ['**/*.html'],
++    // Override or add rules here
++    rules: {},
++  },
++];
++
++export default eslintConfig;
+diff --git a/libs/catalog/reviews/project.json b/libs/catalog/reviews/project.json
+new file mode 100644
+index 0000000..d46cef4
+--- /dev/null
++++ b/libs/catalog/reviews/project.json
+@@ -0,0 +1,10 @@
++{
++  "name": "catalog-reviews",
++  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
++  "sourceRoot": "libs/catalog/reviews/src",
++  "prefix": "catalog",
++  "projectType": "library",
++  "tags": ["scope:catalog", "type:feature"],
++  "// targets": "to see all targets run: nx show project catalog-reviews --web",
++  "targets": {}
++}
+diff --git a/libs/catalog/reviews/src/index.ts b/libs/catalog/reviews/src/index.ts
+new file mode 100644
+index 0000000..5327a37
+--- /dev/null
++++ b/libs/catalog/reviews/src/index.ts
+@@ -0,0 +1,2 @@
++export * from './lib/product-reviews';
++export * from './lib/review';
+diff --git a/libs/catalog/reviews/src/lib/product-reviews.spec.ts b/libs/catalog/reviews/src/lib/product-reviews.spec.ts
+new file mode 100644
+index 0000000..cc2cbcd
+--- /dev/null
++++ b/libs/catalog/reviews/src/lib/product-reviews.spec.ts
+@@ -0,0 +1,23 @@
++import { TestBed } from '@angular/core/testing';
++import { ProductReviews } from './product-reviews';
++
++describe('ProductReviews', () => {
++  async function render(productId: string) {
++    const fixture = TestBed.createComponent(ProductReviews);
++    fixture.componentRef.setInput('productId', productId);
++    await fixture.whenStable();
++    return fixture.nativeElement as HTMLElement;
++  }
++
++  it('lists reviews with ratings and the average', async () => {
++    const el = await render('p-101');
++    expect(el.querySelectorAll('.review').length).toBe(3);
++    expect(el.querySelector('.rating')?.textContent).toBe('★★★★★');
++    expect(el.querySelector('.average')?.textContent).toContain('4.0 / 5');
++  });
++
++  it('shows a placeholder when there are no reviews', async () => {
++    const el = await render('nope');
++    expect(el.querySelector('.no-reviews')).toBeTruthy();
++  });
++});
+diff --git a/libs/catalog/reviews/src/lib/product-reviews.ts b/libs/catalog/reviews/src/lib/product-reviews.ts
+new file mode 100644
+index 0000000..58f9923
+--- /dev/null
++++ b/libs/catalog/reviews/src/lib/product-reviews.ts
+@@ -0,0 +1,42 @@
++import { Component, computed, input } from '@angular/core';
++import { REVIEWS, Review, averageRating } from './review';
++
++/** List of reviews (1–5 stars) for a single product. */
++@Component({
++  selector: 'catalog-product-reviews',
++  template: `
++    <section class="reviews">
++      <h3>Reviews</h3>
++      @if (reviews().length) {
++        <p class="average">{{ average() }} / 5 ({{ reviews().length }})</p>
++        <ul>
++          @for (r of reviews(); track r.id) {
++            <li class="review">
++              <span class="rating" [attr.aria-label]="r.rating + ' out of 5'">{{
++                stars(r.rating)
++              }}</span>
++              <strong class="author">{{ r.author }}</strong>
++              <span class="comment">{{ r.comment }}</span>
++            </li>
++          }
++        </ul>
++      } @else {
++        <p class="no-reviews">No reviews yet.</p>
++      }
++    </section>
++  `,
++})
++export class ProductReviews {
++  readonly productId = input.required<string>();
++
++  protected readonly reviews = computed<Review[]>(() =>
++    REVIEWS.filter((r) => r.productId === this.productId()),
++  );
++  protected readonly average = computed(() =>
++    averageRating(this.reviews()).toFixed(1),
++  );
++
++  protected stars(rating: number): string {
++    return '★'.repeat(rating) + '☆'.repeat(5 - rating);
++  }
++}
+diff --git a/libs/catalog/reviews/src/lib/review.ts b/libs/catalog/reviews/src/lib/review.ts
+new file mode 100644
+index 0000000..f78d4b3
+--- /dev/null
++++ b/libs/catalog/reviews/src/lib/review.ts
+@@ -0,0 +1,38 @@
++export interface Review {
++  id: string;
++  productId: string;
++  author: string;
++  /** Whole number from 1 to 5. */
++  rating: 1 | 2 | 3 | 4 | 5;
++  comment: string;
++}
++
++export const REVIEWS: Review[] = [
++  {
++    id: 'r-1',
++    productId: 'p-101',
++    author: 'Anna',
++    rating: 5,
++    comment: 'Smooth and chocolatey.',
++  },
++  {
++    id: 'r-2',
++    productId: 'p-101',
++    author: 'Piotr',
++    rating: 4,
++    comment: 'Great value for a kilo.',
++  },
++  {
++    id: 'r-3',
++    productId: 'p-101',
++    author: 'Marta',
++    rating: 3,
++    comment: 'Good, a bit mild for me.',
++  },
++];
++
++export function averageRating(reviews: Review[]): number {
++  return reviews.length
++    ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
++    : 0;
++}
+diff --git a/libs/catalog/reviews/src/test-setup.ts b/libs/catalog/reviews/src/test-setup.ts
+new file mode 100644
+index 0000000..17b7965
+--- /dev/null
++++ b/libs/catalog/reviews/src/test-setup.ts
+@@ -0,0 +1,5 @@
++import '@angular/compiler';
++import '@analogjs/vitest-angular/setup-snapshots';
++import { setupTestBed } from '@analogjs/vitest-angular/setup-testbed';
++
++setupTestBed();
+diff --git a/libs/catalog/reviews/tsconfig.json b/libs/catalog/reviews/tsconfig.json
+new file mode 100644
+index 0000000..43e784f
+--- /dev/null
++++ b/libs/catalog/reviews/tsconfig.json
+@@ -0,0 +1,30 @@
++{
++  "extends": "../../../tsconfig.base.json",
++  "compilerOptions": {
++    "isolatedModules": true,
++    "target": "es2022",
++    "strict": true,
++    "noImplicitOverride": true,
++    "noPropertyAccessFromIndexSignature": true,
++    "noImplicitReturns": true,
++    "noFallthroughCasesInSwitch": true,
++    "emitDecoratorMetadata": false,
++    "module": "preserve"
++  },
++  "angularCompilerOptions": {
++    "enableI18nLegacyMessageIdFormat": false,
++    "strictInjectionParameters": true,
++    "strictInputAccessModifiers": true,
++    "strictTemplates": true
++  },
++  "files": [],
++  "include": [],
++  "references": [
++    {
++      "path": "./tsconfig.lib.json"
++    },
++    {
++      "path": "./tsconfig.spec.json"
++    }
++  ]
++}
+diff --git a/libs/catalog/reviews/tsconfig.lib.json b/libs/catalog/reviews/tsconfig.lib.json
+new file mode 100644
+index 0000000..a9b98ba
+--- /dev/null
++++ b/libs/catalog/reviews/tsconfig.lib.json
+@@ -0,0 +1,26 @@
++{
++  "extends": "./tsconfig.json",
++  "compilerOptions": {
++    "outDir": "../../../dist/out-tsc",
++    "declaration": true,
++    "declarationMap": true,
++    "inlineSources": true,
++    "types": []
++  },
++  "include": ["src/**/*.ts"],
++  "exclude": [
++    "src/**/*.spec.ts",
++    "src/**/*.test.ts",
++    "vite.config.ts",
++    "vite.config.mts",
++    "vitest.config.ts",
++    "vitest.config.mts",
++    "src/**/*.test.tsx",
++    "src/**/*.spec.tsx",
++    "src/**/*.test.js",
++    "src/**/*.spec.js",
++    "src/**/*.test.jsx",
++    "src/**/*.spec.jsx",
++    "src/test-setup.ts"
++  ]
++}
+diff --git a/libs/catalog/reviews/tsconfig.spec.json b/libs/catalog/reviews/tsconfig.spec.json
+new file mode 100644
+index 0000000..5785a8a
+--- /dev/null
++++ b/libs/catalog/reviews/tsconfig.spec.json
+@@ -0,0 +1,29 @@
++{
++  "extends": "./tsconfig.json",
++  "compilerOptions": {
++    "outDir": "../../../dist/out-tsc",
++    "types": [
++      "vitest/globals",
++      "vitest/importMeta",
++      "vite/client",
++      "node",
++      "vitest"
++    ]
++  },
++  "include": [
++    "vite.config.ts",
++    "vite.config.mts",
++    "vitest.config.ts",
++    "vitest.config.mts",
++    "src/**/*.test.ts",
++    "src/**/*.spec.ts",
++    "src/**/*.test.tsx",
++    "src/**/*.spec.tsx",
++    "src/**/*.test.js",
++    "src/**/*.spec.js",
++    "src/**/*.test.jsx",
++    "src/**/*.spec.jsx",
++    "src/**/*.d.ts"
++  ],
++  "files": ["src/test-setup.ts"]
++}
+diff --git a/libs/catalog/reviews/vite.config.mts b/libs/catalog/reviews/vite.config.mts
+new file mode 100644
+index 0000000..6d2e2c1
+--- /dev/null
++++ b/libs/catalog/reviews/vite.config.mts
+@@ -0,0 +1,29 @@
++/// <reference types='vitest' />
++import { defineConfig } from 'vite';
++import angular from '@analogjs/vite-plugin-angular';
++
++export default defineConfig(() => ({
++  root: import.meta.dirname,
++  cacheDir: '../../../node_modules/.vite/libs/catalog/reviews',
++  resolve: {
++    tsconfigPaths: true,
++  },
++  plugins: [angular()],
++  // Uncomment this if you are using workers.
++  // worker: {
++  //  plugins: [],
++  // },
++  test: {
++    name: 'catalog-reviews',
++    watch: false,
++    globals: true,
++    environment: 'jsdom',
++    include: ['{src,tests}/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
++    setupFiles: ['src/test-setup.ts'],
++    reporters: ['default'],
++    coverage: {
++      reportsDirectory: '../../../coverage/libs/catalog/reviews',
++      provider: 'v8' as const,
++    },
++  },
++}));
+diff --git a/tsconfig.base.json b/tsconfig.base.json
+index ea4590f..bb7b2fa 100644
+--- a/tsconfig.base.json
++++ b/tsconfig.base.json
+@@ -34,7 +34,8 @@
+       ],
+       "@shop-ws/admin-feature-products": [
+         "./libs/admin/feature-products/src/index.ts"
+-      ]
++      ],
++      "@shop-ws/catalog-reviews": ["./libs/catalog/reviews/src/index.ts"]
+     }
+   },
+   "exclude": ["node_modules", "tmp"]

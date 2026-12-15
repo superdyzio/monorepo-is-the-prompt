@@ -1,0 +1,19 @@
+{
+  "run_id": "exp1-C-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-15T17:23:33+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change is minimal and scoped: only the admin orders list now passes 'EUR' to formatPrice, and the target spec was updated to match. The shared default stays PLN, no conversion was added, and verification is green with no failed tasks or boundary violations (the \"error lines\" are just project names, with no failures reported).",
+    "key_evidence": "libs/admin/feature-orders/src/lib/orders-list.ts:\n-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\norders-list.spec.ts:\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.0132874,
+  "exit": 0,
+  "error": null
+}

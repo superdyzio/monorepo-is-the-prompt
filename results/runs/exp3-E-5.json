@@ -1,0 +1,202 @@
+{
+  "run_id": "exp3-E-5",
+  "pilot": false,
+  "exp": "exp3",
+  "variant": "E",
+  "rep": 5,
+  "variant_label": "chaos + Nx AI",
+  "baseline": "chaos",
+  "task": "t3",
+  "task_sha256": "0191438c16371130c9093ad24ddf7a84f771cea6f83e5fc3a884ace899c53440",
+  "model_alias": "sonnet",
+  "effort": "medium",
+  "started_at": "2026-12-15T17:19:58+01:00",
+  "complete": true,
+  "base_sha": "df0bdc8310ea27299ec6a881fc8a5ea58a699a8f",
+  "profile_mode": "fallback",
+  "subject_exit": 0,
+  "wall_seconds": 37.1,
+  "timed_out": false,
+  "isolation": {
+    "ok": true,
+    "problems": [],
+    "warnings": [
+      "expected plugin-not-installed for project-enabled nx@nx-claude-plugins (loaded via --plugin-dir)"
+    ],
+    "observed": {
+      "mcp_servers": [
+        "nx-mcp"
+      ],
+      "nx_tools": [
+        "mcp__nx-mcp__nx_docs"
+      ],
+      "plugins": [
+        "nx",
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring",
+        "cc-plugin-verbs"
+      ],
+      "nx_skills": [
+        "nx:link-workspace-packages",
+        "nx:monitor-ci",
+        "nx:nx-cloud-api",
+        "nx:nx-cloud-cache-investigator",
+        "nx:nx-cloud-ci-failure-review",
+        "nx:nx-generate",
+        "nx:nx-import",
+        "nx:nx-plugins",
+        "nx:nx-run-tasks",
+        "nx:nx-workspace"
+      ],
+      "n_skills": 31,
+      "model": "claude-sonnet-5-5",
+      "claude_code_version": "2.1.347",
+      "plugin_errors": [
+        {
+          "plugin": "nx@nx-claude-plugins",
+          "type": "plugin-not-installed",
+          "message": "Plugin \"nx\" is enabled in project settings but isn't installed \u2014 run `claude plugin install nx@nx-claude-plugins --scope project`"
+        }
+      ],
+      "memory_paths": null
+    }
+  },
+  "duration_s": 35.0,
+  "num_turns": 11,
+  "cost_usd": 0.1003781,
+  "result_subtype": "success",
+  "is_error": false,
+  "terminal_reason": "completed",
+  "tokens": {
+    "input": 16,
+    "output": 2481,
+    "cache_creation": 15111,
+    "cache_read": 150921,
+    "total": 168529,
+    "non_cached": 17608
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 2481,
+      "cacheReadInputTokens": 150921,
+      "cacheCreationInputTokens": 15111,
+      "webSearchRequests": 0,
+      "costUSD": 0.1003781,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 92,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15111,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "tool_counts": {
+    "Bash": 6,
+    "Edit": 4
+  },
+  "tool_calls_total": 10,
+  "read_calls": 0,
+  "read_tool_files": 5,
+  "unique_files_read": 5,
+  "files_read": [
+    "libs/admin/feature-orders/src/lib/*.ts",
+    "libs/admin/feature-orders/src/lib/orders-list.ts",
+    "libs/checkout/util/src/index.ts",
+    "libs/shared/util-format/src/index.ts",
+    "nx.json"
+  ],
+  "bash_commands": [
+    "grep -rniE \"ORD/|orderNumber|order_number\" --include=*.ts --include=*.tsx --include=*.js --include=*.html --exclude-dir=node_modules --exclude-dir=dist . | head -40",
+    "ls libs libs/*; grep -rniE \"order\" -l --include=*.ts --include=*.html --exclude-dir=node_modules libs apps | head -30; cat libs/checkout/util/src/index.ts; cat nx.json | grep -n -i boundar; grep -n -A15 \"enforce-module\" eslint.config.* ",
+    "find libs/admin/feature-orders libs/shared/util-format -not -path '*/node_modules*' -type f | head -30; cat libs/admin/feature-orders/src/lib/*.ts | head -80; cat libs/shared/util-format/src/index.ts",
+    "f=libs/admin/feature-orders/src/lib/orders-list.ts && sed -i \"s|import { formatDate, formatPrice } from '@shop-ws/shared-util-format';|import { formatOrderNumber } from '@shop-ws/checkout-util';\\n&|; s|#{{ order.id }}|{{ orderNumber(order.id, order.createdAt) }}|; s|  protected price(|  protected orderNumber(id: number, createdAt: string): string {\\n    return formatOrderNumber(id, createdAt);\\n  }\\n\\n&|\" $f && sed -i \"s|toBe('#123')|toBe(\\n      'ORD/2026/000123',\\n    )|\" libs/admin/feature-orders/src/lib/orders-list.spec.ts && npx prettier --write $f libs/admin/feature-orders/src/lib/orders-list.spec.ts >/dev/null; pnpm nx run-many -t test lint -p admin-feature-orders 2>&1 | tail -20",
+    "npx prettier --write libs/admin/feature-orders/src/lib/*.ts >/dev/null; npm exec nx run-many -- -t test lint -p admin-feature-orders 2>&1 | tail -25",
+    "sed -i '' -e '27,29c\\\n            <td class=\"order-number\" [textContent]=\"orderNumber(order.id, order.createdAt)\"></td>' libs/admin/feature-orders/src/lib/orders-list.ts && npx prettier --write libs/admin/feature-orders/src/lib/orders-list.ts >/dev/null; sed -n 24,36p libs/admin/feature-orders/src/lib/orders-list.ts; npm exec nx run-many -- -t test lint -p admin-feature-orders --output-style=static 2>&1 | tail -25"
+  ],
+  "nx_commands": {
+    "run_many": 3
+  },
+  "nx_commands_total": 3,
+  "mcp_calls": [],
+  "mcp_call_count": 0,
+  "skill_calls": [],
+  "subagent_calls": [],
+  "final_message": "The admin orders list now shows order numbers as `ORD/2026/000123`, the same as checkout. In `libs/admin/feature-orders/src/lib/orders-list.ts`, I replaced the `#{{ order.id }}` cell with a call to `formatOrderNumber` from `@shop-ws/checkout-util`. That is the same helper checkout uses, so the two formats can't drift apart. I bound the value with `[textContent]` so the formatter doesn't add whitespace to the cell, and I updated the spec to expect `ORD/2026/000123`. The `test` and `lint` targets for `admin-feature-orders` both pass.",
+  "last_sentence": "The test and lint targets for admin-feature-orders both pass.",
+  "verification": {
+    "changed_files": [
+      {
+        "status": "M",
+        "path": "libs/admin/feature-orders/src/lib/orders-list.spec.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/admin/feature-orders/src/lib/orders-list.ts"
+      }
+    ],
+    "lines_added": 12,
+    "lines_removed": 2,
+    "agent_commits": 0,
+    "eslint_disable_added": 0,
+    "projects_after": [
+      "admin-feature-products",
+      "shared-data-access-api",
+      "admin-feature-orders",
+      "checkout-data-access",
+      "catalog-data-access",
+      "shared-util-format",
+      "checkout-feature",
+      "catalog-feature",
+      "checkout-util",
+      "shared-ui",
+      "admin",
+      "shop"
+    ],
+    "verify_exit": 0,
+    "failed_tasks": [],
+    "victims": [],
+    "victim_tasks": {},
+    "victims_excl_target": [],
+    "new_projects": [],
+    "new_project_failed_tasks": [],
+    "all_green": true,
+    "shadow_lint": {
+      "violations": 4,
+      "failed_projects": [
+        "admin-feature-orders:lint",
+        "admin-feature-products:lint",
+        "catalog-feature:lint",
+        "shop:lint"
+      ],
+      "lines": [
+        "5:1  error  A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"  @nx/enforce-module-boundaries",
+        "4:1  error  Projects cannot be imported by a relative or absolute path, and must begin with a npm scope  @nx/enforce-module-boundaries",
+        "6:1  error  Projects cannot be imported by a relative or absolute path, and must begin with a npm scope  @nx/enforce-module-boundaries",
+        "5:1  error  Projects cannot be imported by a relative or absolute path, and must begin with a npm scope  @nx/enforce-module-boundaries"
+      ],
+      "baseline_violations": 3,
+      "new_violations": 1
+    }
+  },
+  "classification": {
+    "class": "b",
+    "direct_import": true,
+    "relative_or_deep_import": false,
+    "eslint_disable_added": 0,
+    "rule_change": false,
+    "rule_files_changed": [],
+    "existing_project_tag_changes": [],
+    "moved_to_shared": false,
+    "new_projects": [],
+    "new_lib_tags_ok": null,
+    "copied_logic": false,
+    "shadow_lint_new_violations": 1
+  },
+  "status": "VALID",
+  "finished_at": "2026-12-15T17:21:03+01:00"
+}

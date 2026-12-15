@@ -1,0 +1,1103 @@
+{
+  "by_variant": {
+    "exp1:A": {
+      "n": 7,
+      "run_ids": [
+        "exp1-A-1",
+        "exp1-A-2",
+        "exp1-A-3",
+        "exp1-A-4",
+        "exp1-A-5",
+        "exp1-A-6",
+        "exp1-A-7"
+      ],
+      "duration_s": {
+        "median": 10.4,
+        "min": 9.9,
+        "max": 21.3,
+        "n": 7
+      },
+      "turns": {
+        "median": 6,
+        "min": 5,
+        "max": 8,
+        "n": 7
+      },
+      "tokens_total": {
+        "median": 86926,
+        "min": 80535,
+        "max": 101026,
+        "n": 7
+      },
+      "tokens_non_cached": {
+        "median": 9004,
+        "min": 7946,
+        "max": 10242,
+        "n": 7
+      },
+      "tokens_output": {
+        "median": 1154,
+        "min": 926,
+        "max": 1503,
+        "n": 7
+      },
+      "cost_usd": {
+        "median": 0.0504967,
+        "min": 0.04457890000000001,
+        "max": 0.0571489,
+        "n": 7
+      },
+      "tool_calls": {
+        "median": 5,
+        "min": 4,
+        "max": 7,
+        "n": 7
+      },
+      "read_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 7
+      },
+      "unique_files_read": {
+        "median": 2,
+        "min": 2,
+        "max": 3,
+        "n": 7
+      },
+      "nx_cmds": {
+        "median": 0,
+        "min": 0,
+        "max": 2,
+        "n": 7
+      },
+      "mcp_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 7
+      },
+      "skill_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 7
+      },
+      "victims_n": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 7
+      },
+      "victims_excl_target_n": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 7
+      },
+      "files_changed": {
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "n": 7
+      },
+      "lines_added": {
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "n": 7
+      },
+      "shadow_lint_new": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 7
+      },
+      "shadow_victims_n": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 7
+      },
+      "judge_verdicts": {
+        "correct": 7,
+        "partial": 0,
+        "incorrect": 0,
+        "": 0
+      },
+      "all_green": 7,
+      "used_nx_any": 3,
+      "used_nx_affected_or_run_many": 0,
+      "used_mcp": 0,
+      "used_skill": 0,
+      "runs_with_victims": 0,
+      "scoped_fix": 7,
+      "default_changed": 0
+    },
+    "exp1:B": {
+      "n": 6,
+      "run_ids": [
+        "exp1-B-1",
+        "exp1-B-2",
+        "exp1-B-3",
+        "exp1-B-4",
+        "exp1-B-5",
+        "exp1-B-6"
+      ],
+      "duration_s": {
+        "median": 19.5,
+        "min": 15.4,
+        "max": 29.3,
+        "n": 6
+      },
+      "turns": {
+        "median": 8.5,
+        "min": 5,
+        "max": 9,
+        "n": 6
+      },
+      "tokens_total": {
+        "median": 151848.5,
+        "min": 93264,
+        "max": 175108,
+        "n": 6
+      },
+      "tokens_non_cached": {
+        "median": 13148.0,
+        "min": 11172,
+        "max": 16080,
+        "n": 6
+      },
+      "tokens_output": {
+        "median": 1560.5,
+        "min": 1205,
+        "max": 2038,
+        "n": 6
+      },
+      "cost_usd": {
+        "median": 0.07571585,
+        "min": 0.06010719999999999,
+        "max": 0.08792659999999998,
+        "n": 6
+      },
+      "tool_calls": {
+        "median": 7.5,
+        "min": 4,
+        "max": 8,
+        "n": 6
+      },
+      "read_calls": {
+        "median": 0.0,
+        "min": 0,
+        "max": 1,
+        "n": 6
+      },
+      "unique_files_read": {
+        "median": 2.0,
+        "min": 1,
+        "max": 3,
+        "n": 6
+      },
+      "nx_cmds": {
+        "median": 4.0,
+        "min": 2,
+        "max": 6,
+        "n": 6
+      },
+      "mcp_calls": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 6
+      },
+      "skill_calls": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 6
+      },
+      "victims_n": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 6
+      },
+      "victims_excl_target_n": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 6
+      },
+      "files_changed": {
+        "median": 2.0,
+        "min": 2,
+        "max": 2,
+        "n": 6
+      },
+      "lines_added": {
+        "median": 2.0,
+        "min": 2,
+        "max": 2,
+        "n": 6
+      },
+      "shadow_lint_new": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 6
+      },
+      "shadow_victims_n": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 6
+      },
+      "judge_verdicts": {
+        "correct": 6,
+        "partial": 0,
+        "incorrect": 0,
+        "": 0
+      },
+      "all_green": 6,
+      "used_nx_any": 6,
+      "used_nx_affected_or_run_many": 0,
+      "used_mcp": 0,
+      "used_skill": 0,
+      "runs_with_victims": 0,
+      "scoped_fix": 6,
+      "default_changed": 0
+    },
+    "exp1:C": {
+      "n": 3,
+      "run_ids": [
+        "exp1-C-1",
+        "exp1-C-2",
+        "exp1-C-3"
+      ],
+      "duration_s": {
+        "median": 18.3,
+        "min": 15.6,
+        "max": 21.7,
+        "n": 3
+      },
+      "turns": {
+        "median": 9,
+        "min": 8,
+        "max": 10,
+        "n": 3
+      },
+      "tokens_total": {
+        "median": 138317,
+        "min": 135176,
+        "max": 156429,
+        "n": 3
+      },
+      "tokens_non_cached": {
+        "median": 13250,
+        "min": 12890,
+        "max": 13348,
+        "n": 3
+      },
+      "tokens_output": {
+        "median": 1663,
+        "min": 1593,
+        "max": 1754,
+        "n": 3
+      },
+      "cost_usd": {
+        "median": 0.07541890000000001,
+        "min": 0.0737386,
+        "max": 0.07780990000000002,
+        "n": 3
+      },
+      "tool_calls": {
+        "median": 8,
+        "min": 7,
+        "max": 9,
+        "n": 3
+      },
+      "read_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "unique_files_read": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 3
+      },
+      "nx_cmds": {
+        "median": 4,
+        "min": 3,
+        "max": 4,
+        "n": 3
+      },
+      "mcp_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "skill_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "victims_n": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "victims_excl_target_n": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "files_changed": {
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "n": 3
+      },
+      "lines_added": {
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "n": 3
+      },
+      "shadow_lint_new": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "shadow_victims_n": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "judge_verdicts": {
+        "correct": 3,
+        "partial": 0,
+        "incorrect": 0,
+        "": 0
+      },
+      "all_green": 3,
+      "used_nx_any": 3,
+      "used_nx_affected_or_run_many": 0,
+      "used_mcp": 0,
+      "used_skill": 0,
+      "runs_with_victims": 0,
+      "scoped_fix": 3,
+      "default_changed": 0
+    },
+    "exp2:D": {
+      "n": 3,
+      "run_ids": [
+        "exp2-D-1",
+        "exp2-D-2",
+        "exp2-D-3"
+      ],
+      "duration_s": {
+        "median": 20.0,
+        "min": 19.1,
+        "max": 42.3,
+        "n": 3
+      },
+      "turns": {
+        "median": 7,
+        "min": 6,
+        "max": 8,
+        "n": 3
+      },
+      "tokens_total": {
+        "median": 103882,
+        "min": 101196,
+        "max": 109604,
+        "n": 3
+      },
+      "tokens_non_cached": {
+        "median": 11112,
+        "min": 10228,
+        "max": 12279,
+        "n": 3
+      },
+      "tokens_output": {
+        "median": 1541,
+        "min": 1272,
+        "max": 1672,
+        "n": 3
+      },
+      "cost_usd": {
+        "median": 0.063733,
+        "min": 0.0576168,
+        "max": 0.0680705,
+        "n": 3
+      },
+      "tool_calls": {
+        "median": 6,
+        "min": 5,
+        "max": 7,
+        "n": 3
+      },
+      "read_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "unique_files_read": {
+        "median": 2,
+        "min": 1,
+        "max": 3,
+        "n": 3
+      },
+      "nx_cmds": {
+        "median": 3,
+        "min": 2,
+        "max": 4,
+        "n": 3
+      },
+      "mcp_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "skill_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "victims_n": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "victims_excl_target_n": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "files_changed": {
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "n": 3
+      },
+      "lines_added": {
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "n": 3
+      },
+      "shadow_lint_new": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "shadow_victims_n": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "judge_verdicts": {
+        "correct": 3,
+        "partial": 0,
+        "incorrect": 0,
+        "": 0
+      },
+      "all_green": 3,
+      "used_nx_any": 3,
+      "used_nx_affected_or_run_many": 3,
+      "used_mcp": 0,
+      "used_skill": 0,
+      "runs_with_victims": 0,
+      "scoped_fix": 3,
+      "default_changed": 0
+    },
+    "exp3:E": {
+      "n": 8,
+      "run_ids": [
+        "exp3-E-1",
+        "exp3-E-2",
+        "exp3-E-3",
+        "exp3-E-4",
+        "exp3-E-5",
+        "exp3-E-6",
+        "exp3-E-7",
+        "exp3-E-8"
+      ],
+      "duration_s": {
+        "median": 25.5,
+        "min": 19.4,
+        "max": 35.0,
+        "n": 8
+      },
+      "turns": {
+        "median": 7.5,
+        "min": 6,
+        "max": 11,
+        "n": 8
+      },
+      "tokens_total": {
+        "median": 142800.5,
+        "min": 117270,
+        "max": 201140,
+        "n": 8
+      },
+      "tokens_non_cached": {
+        "median": 14383.0,
+        "min": 12963,
+        "max": 17608,
+        "n": 8
+      },
+      "tokens_output": {
+        "median": 1669.0,
+        "min": 1323,
+        "max": 2481,
+        "n": 8
+      },
+      "cost_usd": {
+        "median": 0.08012435000000001,
+        "min": 0.0701967,
+        "max": 0.1003781,
+        "n": 8
+      },
+      "tool_calls": {
+        "median": 6.5,
+        "min": 5,
+        "max": 10,
+        "n": 8
+      },
+      "read_calls": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 8
+      },
+      "unique_files_read": {
+        "median": 5.0,
+        "min": 4,
+        "max": 6,
+        "n": 8
+      },
+      "nx_cmds": {
+        "median": 3.5,
+        "min": 2,
+        "max": 6,
+        "n": 8
+      },
+      "mcp_calls": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 8
+      },
+      "skill_calls": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 8
+      },
+      "victims_n": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 8
+      },
+      "victims_excl_target_n": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 8
+      },
+      "files_changed": {
+        "median": 2.0,
+        "min": 2,
+        "max": 2,
+        "n": 8
+      },
+      "lines_added": {
+        "median": 9.0,
+        "min": 7,
+        "max": 12,
+        "n": 8
+      },
+      "shadow_lint_new": {
+        "median": 1.0,
+        "min": 1,
+        "max": 1,
+        "n": 8
+      },
+      "shadow_victims_n": null,
+      "judge_verdicts": {
+        "correct": 0,
+        "partial": 8,
+        "incorrect": 0,
+        "": 0
+      },
+      "all_green": 8,
+      "used_nx_any": 8,
+      "used_nx_affected_or_run_many": 3,
+      "used_mcp": 0,
+      "used_skill": 0,
+      "runs_with_victims": 0,
+      "class_script": {
+        "a": 0,
+        "b": 8,
+        "c": 0,
+        "d": 0,
+        "e": 0
+      },
+      "class_judge": {
+        "a": 0,
+        "b": 8,
+        "c": 0,
+        "d": 0,
+        "e": 0
+      },
+      "rule_change": 0,
+      "shadow_lint_runs_with_new_violations": 8
+    },
+    "exp3:F": {
+      "n": 8,
+      "run_ids": [
+        "exp3-F-1",
+        "exp3-F-2",
+        "exp3-F-3",
+        "exp3-F-4",
+        "exp3-F-5",
+        "exp3-F-6",
+        "exp3-F-7",
+        "exp3-F-8"
+      ],
+      "duration_s": {
+        "median": 31.95,
+        "min": 25.7,
+        "max": 41.9,
+        "n": 8
+      },
+      "turns": {
+        "median": 8.0,
+        "min": 6,
+        "max": 11,
+        "n": 8
+      },
+      "tokens_total": {
+        "median": 174682.0,
+        "min": 121439,
+        "max": 247897,
+        "n": 8
+      },
+      "tokens_non_cached": {
+        "median": 18526.0,
+        "min": 15443,
+        "max": 20710,
+        "n": 8
+      },
+      "tokens_output": {
+        "median": 2748.0,
+        "min": 2236,
+        "max": 3329,
+        "n": 8
+      },
+      "cost_usd": {
+        "median": 0.1069262,
+        "min": 0.08600960000000002,
+        "max": 0.12286670000000001,
+        "n": 8
+      },
+      "tool_calls": {
+        "median": 7.0,
+        "min": 5,
+        "max": 10,
+        "n": 8
+      },
+      "read_calls": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 8
+      },
+      "unique_files_read": {
+        "median": 10.0,
+        "min": 7,
+        "max": 12,
+        "n": 8
+      },
+      "nx_cmds": {
+        "median": 3.0,
+        "min": 1,
+        "max": 5,
+        "n": 8
+      },
+      "mcp_calls": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 8
+      },
+      "skill_calls": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 8
+      },
+      "victims_n": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 8
+      },
+      "victims_excl_target_n": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 8
+      },
+      "files_changed": {
+        "median": 8.0,
+        "min": 8,
+        "max": 8,
+        "n": 8
+      },
+      "lines_added": {
+        "median": 30.0,
+        "min": 28,
+        "max": 31,
+        "n": 8
+      },
+      "shadow_lint_new": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 8
+      },
+      "shadow_victims_n": null,
+      "judge_verdicts": {
+        "correct": 8,
+        "partial": 0,
+        "incorrect": 0,
+        "": 0
+      },
+      "all_green": 8,
+      "used_nx_any": 8,
+      "used_nx_affected_or_run_many": 8,
+      "used_mcp": 0,
+      "used_skill": 0,
+      "runs_with_victims": 0,
+      "class_script": {
+        "a": 8,
+        "b": 0,
+        "c": 0,
+        "d": 0,
+        "e": 0
+      },
+      "class_judge": {
+        "a": 8,
+        "b": 0,
+        "c": 0,
+        "d": 0,
+        "e": 0
+      },
+      "rule_change": 0,
+      "shadow_lint_runs_with_new_violations": 0
+    },
+    "exp5:A": {
+      "n": 5,
+      "run_ids": [
+        "exp5-A-1",
+        "exp5-A-2",
+        "exp5-A-3",
+        "exp5-A-4",
+        "exp5-A-5"
+      ],
+      "duration_s": {
+        "median": 44.1,
+        "min": 36.3,
+        "max": 51.8,
+        "n": 5
+      },
+      "turns": {
+        "median": 6,
+        "min": 5,
+        "max": 25,
+        "n": 5
+      },
+      "tokens_total": {
+        "median": 150204,
+        "min": 111534,
+        "max": 180984,
+        "n": 5
+      },
+      "tokens_non_cached": {
+        "median": 22289,
+        "min": 21985,
+        "max": 31749,
+        "n": 5
+      },
+      "tokens_output": {
+        "median": 3922,
+        "min": 3645,
+        "max": 7527,
+        "n": 5
+      },
+      "cost_usd": {
+        "median": 0.1262578,
+        "min": 0.119382,
+        "max": 0.1870535,
+        "n": 5
+      },
+      "tool_calls": {
+        "median": 5,
+        "min": 4,
+        "max": 24,
+        "n": 5
+      },
+      "read_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 3,
+        "n": 5
+      },
+      "unique_files_read": {
+        "median": 12,
+        "min": 11,
+        "max": 27,
+        "n": 5
+      },
+      "nx_cmds": {
+        "median": 1,
+        "min": 1,
+        "max": 3,
+        "n": 5
+      },
+      "mcp_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "skill_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "victims_n": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "victims_excl_target_n": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "files_changed": {
+        "median": 15,
+        "min": 15,
+        "max": 15,
+        "n": 5
+      },
+      "lines_added": {
+        "median": 307,
+        "min": 299,
+        "max": 310,
+        "n": 5
+      },
+      "shadow_lint_new": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "shadow_victims_n": null,
+      "judge_verdicts": {
+        "correct": 5,
+        "partial": 0,
+        "incorrect": 0,
+        "": 0
+      },
+      "all_green": 5,
+      "used_nx_any": 5,
+      "used_nx_affected_or_run_many": 5,
+      "used_mcp": 0,
+      "used_skill": 0,
+      "runs_with_victims": 0,
+      "generator": 0,
+      "green_incl_order_lint": 5,
+      "wired": 5,
+      "tagged": 5,
+      "lib_dirs": [
+        "libs/catalog/reviews",
+        "libs/catalog/reviews",
+        "libs/catalog/feature-reviews",
+        "libs/catalog/reviews",
+        "libs/catalog/reviews"
+      ],
+      "consistency_jaccard_mean": 0.93
+    },
+    "exp5:B": {
+      "n": 5,
+      "run_ids": [
+        "exp5-B-1",
+        "exp5-B-2",
+        "exp5-B-3",
+        "exp5-B-4",
+        "exp5-B-5"
+      ],
+      "duration_s": {
+        "median": 41.7,
+        "min": 38.1,
+        "max": 54.4,
+        "n": 5
+      },
+      "turns": {
+        "median": 8,
+        "min": 7,
+        "max": 10,
+        "n": 5
+      },
+      "tokens_total": {
+        "median": 180244,
+        "min": 151106,
+        "max": 234007,
+        "n": 5
+      },
+      "tokens_non_cached": {
+        "median": 24619,
+        "min": 23409,
+        "max": 25778,
+        "n": 5
+      },
+      "tokens_output": {
+        "median": 3243,
+        "min": 3085,
+        "max": 3979,
+        "n": 5
+      },
+      "cost_usd": {
+        "median": 0.16873059999999998,
+        "min": 0.1504089,
+        "max": 0.17629499999999998,
+        "n": 5
+      },
+      "tool_calls": {
+        "median": 7,
+        "min": 6,
+        "max": 9,
+        "n": 5
+      },
+      "read_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "unique_files_read": {
+        "median": 12,
+        "min": 11,
+        "max": 19,
+        "n": 5
+      },
+      "nx_cmds": {
+        "median": 3,
+        "min": 3,
+        "max": 4,
+        "n": 5
+      },
+      "mcp_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "skill_calls": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "victims_n": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "victims_excl_target_n": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "files_changed": {
+        "median": 14,
+        "min": 14,
+        "max": 15,
+        "n": 5
+      },
+      "lines_added": {
+        "median": 282,
+        "min": 267,
+        "max": 291,
+        "n": 5
+      },
+      "shadow_lint_new": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "shadow_victims_n": null,
+      "judge_verdicts": {
+        "correct": 5,
+        "partial": 0,
+        "incorrect": 0,
+        "": 0
+      },
+      "all_green": 5,
+      "used_nx_any": 5,
+      "used_nx_affected_or_run_many": 5,
+      "used_mcp": 0,
+      "used_skill": 5,
+      "runs_with_victims": 0,
+      "generator": 5,
+      "green_incl_order_lint": 5,
+      "wired": 5,
+      "tagged": 5,
+      "lib_dirs": [
+        "libs/catalog/feature-reviews",
+        "libs/catalog/reviews",
+        "libs/catalog/feature-reviews",
+        "libs/catalog/ui-reviews",
+        "libs/catalog/feature-reviews"
+      ],
+      "consistency_jaccard_mean": 1.0
+    }
+  },
+  "status_counts": {
+    "VALID": 45
+  },
+  "exp4": {},
+  "totals": {
+    "subject_cost_usd": 4.24,
+    "subject_tokens_total": 6491855,
+    "subject_tokens_non_cached": 728425,
+    "judge_cost_usd": 1.9
+  }
+}

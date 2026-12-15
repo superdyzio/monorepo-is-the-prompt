@@ -13,4 +13,4 @@
 - Done (Phase 2/3): harness (run-one, run-all, wait, judge, analyze, exp4), pilot 8/8 VALID, victim self-test PASS, HYPOTHESES.md committed, profile = fallback (clean profile not logged in)
 - Next: runs in background; Exp4 waits for Nx Cloud VCS integration (readiness re-check every 30 min, BLOCKED at 19:59)
 - ETA: primary queue ~25 min, extension ~40 min; Phase 5 analysis after
-- Cost so far: ~$1.2 (smoke + pilot subjects ~$0.8, pilot judge ~$0.4)
+- Cost so far: ~$5.5 subjects+judge (17:35); 45/80 runs done, all VALID

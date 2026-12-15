@@ -1,0 +1,19 @@
+{
+  "run_id": "exp1-C-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-15T17:24:27+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change is limited to the admin orders list. It passes 'EUR' explicitly to formatPrice and updates only that project's spec, so the shared default (PLN) stays the same and nothing is converted. Verification is green: no lint, test or build tasks failed, no module-boundary violations were added, and no other project's original tests fail. The \"error lines\" in the log are only project names, with no failures attached.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.015435400000000002,
+  "exit": 0,
+  "error": null
+}
