@@ -151,6 +151,10 @@ def main():
             w.writeheader()
             w.writerows(rows)
     S = summarize(runs)
+    # pre-registered primary subset: reps 1..N (spec sizes)
+    from lib import CFG, MATRIX
+    prim = [r for r in runs if r.get('rep', 99) <= CFG[MATRIX['experiments'][r['exp']]['n']]]
+    S['by_variant_primary'] = summarize(prim)['by_variant']
     json.dump(S, open(os.path.join(RESULTS, 'summary.json'), 'w'), indent=2, ensure_ascii=False)
     print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk in ('n', 'victims_n', 'judge_verdicts', 'class_script', 'generator', 'consistency_jaccard_mean')}
                       for k, v in S['by_variant'].items()}, indent=1))
