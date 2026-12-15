@@ -144,8 +144,8 @@ put('EXP4B_CI_RUNS', str(b[0]['ci_run_count']) if b else 'n/a', 'exp4/exp4b-*.js
 put('EXP4B_USED_FIX', ('yes' if b[0]['used_self_healing_fix'] else 'no') if b else 'n/a', 'exp4/exp4b-*.json', '' if b else 'not run')
 led = json.load(open(os.path.join(RESULTS, 'exp4', 'pipelines.json')))
 props = sum(1 for d in e4.values() if d.get('status') == 'DONE')
-put('EXP4_HEADLINE', f'{props} self-healing proposals in {len(led)} CI pipelines: VCS integration missing' if (blocked or not props) else f'{props} proposals collected; see verdicts',
-    'results/exp4/pipelines.json, readiness.json', 'every fix-ci step printed "Self-Healing CI skipped — AI fixes are only available for GitHub…"' if not props else '')
+put('EXP4_HEADLINE', f'{props} self-healing proposals in {len(led)} CI pipelines: Nx Cloud skipped self-healing' if (blocked or not props) else f'{props} proposals collected; see verdicts',
+    'results/exp4/pipelines.json, readiness.json', 'fix-ci printed "Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories"; likely cause: Nx Cloud GitHub VCS integration / AI features not enabled (not verifiable from CI)' if not props else '')
 
 # ---------------- exp5
 for v in ('A', 'B'):

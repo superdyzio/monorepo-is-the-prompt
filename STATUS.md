@@ -11,7 +11,8 @@
 1. In Nx Cloud, workspace `monorepo-is-the-prompt`: connect the **GitHub VCS integration** for `superdyzio/monorepo-is-the-prompt`.
 2. Enable **AI features** (organization settings).
 3. Enable **Self-Healing CI**, with GitHub PR comments ON and auto-apply OFF.
-4. Rerun the probe (`gh run rerun 49596125721`). Once its fix-ci step stops saying "skipped", run `rm results/exp4/BLOCKED && python3 harness/exp4.py --stop-at HH:MM`, then `python3 harness/exp4_classify.py`, then `cd harness && python3 analyze.py && python3 extra.py && python3 slides.py && python3 report.py`. That uses 4 pipelines per round. The probe PR #2 is reused as R1-F1.
+4. In `harness/config.sh`, raise `MAX_CI_PIPELINES` (10 of 14 are used; R1 + R2 need ~7 more) and move `DEADLINE` to the new day; otherwise exp4.py blocks immediately.
+5. Rerun the probe (`gh run rerun 49596125721`). Once its fix-ci step stops saying "skipped", run `rm results/exp4/BLOCKED && python3 harness/exp4.py --stop-at HH:MM`, then `python3 harness/exp4_classify.py`, then `cd harness && python3 analyze.py && python3 extra.py && python3 slides.py && python3 report.py`. The probe PR #2 is reused as R1-F1.
 
 ## Live demo
 `demo/live-exp3.sh --prepare` the evening before, then `demo/live-exp3.sh` on stage (REPORT § 8). The Claude Code login on this machine was reported to expire 17–20 Dec: re-login before the talk.
