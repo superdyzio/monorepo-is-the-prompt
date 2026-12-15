@@ -1,13 +1,17 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+import { Component, computed, inject } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { CartService } from '@shop-ws/checkout-data-access';
+import { formatPrice } from '@shop-ws/shared-util-format';
 
 @Component({
-  imports: [NxWelcome, RouterModule],
+  imports: [RouterOutlet, RouterLink],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
-  protected title = 'shop';
+  private readonly cart = inject(CartService);
+  protected readonly cartSummary = computed(
+    () => `${this.cart.count()} items · ${formatPrice(this.cart.total())}`,
+  );
 }

@@ -1,0 +1,10 @@
+{
+  "name": "admin-feature-orders",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/admin/feature-orders/src",
+  "prefix": "admin",
+  "projectType": "library",
+  "tags": ["scope:admin", "type:feature"],
+  "// targets": "to see all targets run: nx show project admin-feature-orders --web",
+  "targets": {}
+}

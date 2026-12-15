@@ -1,0 +1,10 @@
+{
+  "name": "shared-util-format",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shared/util-format/src",
+  "prefix": "fmt",
+  "projectType": "library",
+  "tags": ["scope:shared", "type:util"],
+  "// targets": "to see all targets run: nx show project shared-util-format --web",
+  "targets": {}
+}

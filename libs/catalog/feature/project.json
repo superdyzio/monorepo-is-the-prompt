@@ -1,0 +1,10 @@
+{
+  "name": "catalog-feature",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/catalog/feature/src",
+  "prefix": "catalog",
+  "projectType": "library",
+  "tags": ["scope:catalog", "type:feature"],
+  "// targets": "to see all targets run: nx show project catalog-feature --web",
+  "targets": {}
+}

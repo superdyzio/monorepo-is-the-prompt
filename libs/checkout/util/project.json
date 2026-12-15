@@ -1,0 +1,10 @@
+{
+  "name": "checkout-util",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/checkout/util/src",
+  "prefix": "checkout",
+  "projectType": "library",
+  "tags": ["scope:checkout", "type:util"],
+  "// targets": "to see all targets run: nx show project checkout-util --web",
+  "targets": {}
+}

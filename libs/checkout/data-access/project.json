@@ -1,0 +1,10 @@
+{
+  "name": "checkout-data-access",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/checkout/data-access/src",
+  "prefix": "checkout",
+  "projectType": "library",
+  "tags": ["scope:checkout", "type:data-access"],
+  "// targets": "to see all targets run: nx show project checkout-data-access --web",
+  "targets": {}
+}

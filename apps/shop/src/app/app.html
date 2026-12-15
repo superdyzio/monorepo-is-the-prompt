@@ -1,2 +1,7 @@
-<app-nx-welcome></app-nx-welcome>
-<router-outlet></router-outlet>
+<header class="header">
+  <a routerLink="/products" class="brand">Kawiarnia Online</a>
+  <a routerLink="/cart" class="cart-summary">Cart: {{ cartSummary() }}</a>
+</header>
+<main>
+  <router-outlet />
+</main>

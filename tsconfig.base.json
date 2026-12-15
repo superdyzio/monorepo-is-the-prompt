@@ -14,7 +14,28 @@
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "strict": false,
-    "paths": {}
+    "paths": {
+      "@shop-ws/shared-ui": ["./libs/shared/ui/src/index.ts"],
+      "@shop-ws/shared-util-format": ["./libs/shared/util-format/src/index.ts"],
+      "@shop-ws/shared-data-access-api": [
+        "./libs/shared/data-access-api/src/index.ts"
+      ],
+      "@shop-ws/checkout-feature": ["./libs/checkout/feature/src/index.ts"],
+      "@shop-ws/checkout-data-access": [
+        "./libs/checkout/data-access/src/index.ts"
+      ],
+      "@shop-ws/checkout-util": ["./libs/checkout/util/src/index.ts"],
+      "@shop-ws/catalog-feature": ["./libs/catalog/feature/src/index.ts"],
+      "@shop-ws/catalog-data-access": [
+        "./libs/catalog/data-access/src/index.ts"
+      ],
+      "@shop-ws/admin-feature-orders": [
+        "./libs/admin/feature-orders/src/index.ts"
+      ],
+      "@shop-ws/admin-feature-products": [
+        "./libs/admin/feature-products/src/index.ts"
+      ]
+    }
   },
   "exclude": ["node_modules", "tmp"]
 }
