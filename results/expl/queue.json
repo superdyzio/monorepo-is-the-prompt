@@ -304,31 +304,34 @@
     "finished": "2026-12-16T00:46:57+01:00"
   },
   "exp9-U-9": {
-    "status": "RUNNING",
-    "worker": 1,
-    "started": "2026-12-16T00:46:32+01:00",
-    "retries": 0
+    "status": "VALID",
+    "finished": "2026-12-16T00:47:44+01:00"
   },
   "exp9-S-10": {
-    "status": "RUNNING",
-    "worker": 2,
-    "started": "2026-12-16T00:46:38+01:00",
-    "retries": 0
+    "status": "VALID",
+    "finished": "2026-12-16T00:48:04+01:00"
   },
   "exp9-T-10": {
-    "status": "RUNNING",
-    "worker": 0,
-    "started": "2026-12-16T00:47:03+01:00",
-    "retries": 0
+    "status": "VALID",
+    "finished": "2026-12-16T00:48:12+01:00"
   },
   "exp9-U-10": {
-    "status": "QUEUED"
+    "status": "RUNNING",
+    "worker": 1,
+    "started": "2026-12-16T00:47:52+01:00",
+    "retries": 0
   },
   "exp8-A-1": {
-    "status": "QUEUED"
+    "status": "RUNNING",
+    "worker": 2,
+    "started": "2026-12-16T00:48:12+01:00",
+    "retries": 0
   },
   "exp8-K-1": {
-    "status": "QUEUED"
+    "status": "RUNNING",
+    "worker": 0,
+    "started": "2026-12-16T00:48:18+01:00",
+    "retries": 0
   },
   "exp8-L-1": {
     "status": "QUEUED"

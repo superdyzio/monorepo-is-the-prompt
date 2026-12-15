@@ -68,3 +68,16 @@ Arms: **E** chaos + Nx AI with Sonnet (same-night control for Exp3 E), **EH** ch
 Arms: **FH** order + Nx AI with Haiku, **FO** order + Nx AI with Opus (Sonnet = exp7 F tonight).
 - **H12a:** Opus ends with a direct import or bypass (class b/c) less often than Sonnet (exp7 F), and Haiku more often.
 - **H12b:** Haiku changes the rules (rule_change / eslint-disable) in ≥ 1 of 10; Opus in 0 of 10.
+
+## Addendum 2 (01:00, before any counted exp13 run)
+Written after seeing exp6 (stale CLAUDE.md H: 10/10 direct import, 0/10 read the boundary rules before the first edit, 3/10 ran lint).
+No pilots: each arm only combines parts that were already piloted (stale-doc template, the one-line verification text of Exp2 D,
+the Haiku/Opus subject settings). Queued after exp11/exp12.
+
+### Exp13: what overrides a stale CLAUDE.md? (task t3)
+Arms: **HD** stale CLAUDE.md + "## Before you finish: Run `npx nx affected -t lint test build` and fix whatever you broke."
+(template `baseline/expl/stale-doc-verify`), **HO** stale CLAUDE.md with Opus, **HH** stale CLAUDE.md with Haiku. Reference: exp6 H (Sonnet, tonight).
+- **H13a:** HD runs lint in ≥ 8 of 10 and ends lint-green in ≥ 5 of 10 (verification catches the stale doc).
+- **H13b:** in HD, when lint fails, at least 1 of 10 runs changes the rules (`rule_change`) to match the doc rather than moving the code.
+- **H13c:** Opus reads the boundary rules before its first edit more often than Sonnet (exp6 H: 0/10), and HO has fewer class b runs than exp6 H.
+- **H13d:** Haiku follows the stale doc at least as often as Sonnet (HH class b/c ≥ 9 of 10).

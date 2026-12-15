@@ -16,6 +16,9 @@
     "E":  {"label": "chaos + Nx AI, Sonnet",        "baseline": "chaos",                "mcp": "nx-minimal.json", "plugin": true,  "setup": "overlay-nx-ai"},
     "EH": {"label": "chaos + Nx AI, Haiku",         "baseline": "chaos",                "mcp": "nx-minimal.json", "plugin": true,  "setup": "overlay-nx-ai", "model": "haiku"},
     "FH": {"label": "order + Nx AI, Haiku",         "baseline": "order-nx-ai",          "mcp": "nx-minimal.json", "plugin": true,  "setup": "none",          "model": "haiku"},
+    "HD": {"label": "stale CLAUDE.md + run nx affected line", "baseline": "order-nx-ai-staledoc-verify", "mcp": "nx-minimal.json", "plugin": true, "setup": "none"},
+    "HO": {"label": "stale CLAUDE.md, Opus",        "baseline": "order-nx-ai-staledoc", "mcp": "nx-minimal.json", "plugin": true,  "setup": "none",          "model": "opus"},
+    "HH": {"label": "stale CLAUDE.md, Haiku",       "baseline": "order-nx-ai-staledoc", "mcp": "nx-minimal.json", "plugin": true,  "setup": "none",          "model": "haiku"},
     "FO": {"label": "order + Nx AI, Opus",          "baseline": "order-nx-ai",          "mcp": "nx-minimal.json", "plugin": true,  "setup": "none",          "model": "opus"}
   },
   "experiments": {
@@ -24,12 +27,14 @@
     "exp8": {"task": "t1", "variants": ["A", "K", "L", "M"], "n": "N_SCALE", "target_project": "admin-feature-orders", "classifier": "exp1", "judge_rubric": "t1"},
     "exp9": {"task": "t1", "variants": ["S", "T", "U"], "n": "N_EXPL", "target_project": "admin-feature-orders",   "classifier": "exp1", "judge_rubric": "t1trap"},
     "exp11": {"task": "t3", "variants": ["E", "EH", "FH"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"},
-    "exp12": {"task": "t7", "variants": ["FH", "FO"],      "n": "N_EXPL", "target_project": "admin-feature-products", "classifier": "exp7", "judge_rubric": "t7"}
+    "exp12": {"task": "t7", "variants": ["FH", "FO"],      "n": "N_EXPL", "target_project": "admin-feature-products", "classifier": "exp7", "judge_rubric": "t7"},
+    "exp13": {"task": "t3", "variants": ["HD", "HO", "HH"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"}
   },
   "priority": [
     ["exp6:F", "exp6:G", "exp6:H", "exp7:F", "exp7:P"],
     ["exp9:S", "exp9:T", "exp9:U"],
     ["exp8:A", "exp8:K", "exp8:L", "exp8:M"],
-    ["exp11:E", "exp11:EH", "exp11:FH", "exp12:FH", "exp12:FO"]
+    ["exp11:E", "exp11:EH", "exp11:FH", "exp12:FH", "exp12:FO"],
+    ["exp13:HD", "exp13:HO", "exp13:HH"]
   ]
 }
