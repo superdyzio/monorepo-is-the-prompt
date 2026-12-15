@@ -23,5 +23,10 @@
     "kind": "exp4-invalid",
     "ref": "exp4/r1-f2 (PR #4, broken CI step, closed)",
     "at": "2026-12-15T17:56:05+01:00"
+  },
+  {
+    "kind": "readiness",
+    "ref": "exp4/pilot-f1b merge of fixed baseline (PR #2)",
+    "at": "2026-12-15T17:57:48+01:00"
   }
 ]

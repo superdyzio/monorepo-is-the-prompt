@@ -30,3 +30,4 @@ hint: its remote counterpart. If you want to integrate the remote changes,
 hint: use 'git pull' before pushing again.
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 
+[2026-12-15T17:58:00+01:00] Exp4 not ready; next readiness check in 10 min

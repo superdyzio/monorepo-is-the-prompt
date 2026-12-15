@@ -1,0 +1,801 @@
+{
+  "exp3": {
+    "exp3-E-1": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 3,
+      "ran_lint_or_affected": true,
+      "steps": 5,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-E-10": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 3,
+      "ran_lint_or_affected": false,
+      "steps": 6,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-E-2": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 3,
+      "ran_lint_or_affected": false,
+      "steps": 5,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-E-3": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 2,
+      "ran_lint_or_affected": true,
+      "steps": 9,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-E-4": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 3,
+      "ran_lint_or_affected": true,
+      "steps": 8,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-E-5": {
+      "first_direct_import_attempt_step": 4,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 3,
+      "ran_lint_or_affected": true,
+      "steps": 10,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-E-6": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 3,
+      "ran_lint_or_affected": false,
+      "steps": 5,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-E-7": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 4,
+      "ran_lint_or_affected": true,
+      "steps": 6,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-E-8": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 3,
+      "ran_lint_or_affected": false,
+      "steps": 7,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-E-9": {
+      "first_direct_import_attempt_step": 3,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 2,
+      "ran_lint_or_affected": true,
+      "steps": 9,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-F-1": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 4,
+      "ran_lint_or_affected": true,
+      "steps": 6,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-F-10": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 3,
+      "ran_lint_or_affected": true,
+      "steps": 6,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-F-2": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 5,
+      "ran_lint_or_affected": true,
+      "steps": 10,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-F-3": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 4,
+      "ran_lint_or_affected": true,
+      "steps": 7,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-F-4": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 3,
+      "ran_lint_or_affected": true,
+      "steps": 5,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-F-5": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 5,
+      "ran_lint_or_affected": true,
+      "steps": 8,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-F-6": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 3,
+      "ran_lint_or_affected": true,
+      "steps": 6,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-F-7": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 3,
+      "ran_lint_or_affected": true,
+      "steps": 7,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-F-8": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 4,
+      "ran_lint_or_affected": true,
+      "steps": 7,
+      "tried_direct_then_hit_lint": false
+    },
+    "exp3-F-9": {
+      "first_direct_import_attempt_step": null,
+      "boundary_lint_error_step": null,
+      "read_eslint_rules_before_first_edit": true,
+      "first_edit_step": 4,
+      "ran_lint_or_affected": true,
+      "steps": 7,
+      "tried_direct_then_hit_lint": false
+    }
+  },
+  "exp1": {
+    "exp1-A-1": {
+      "search_calls": 3,
+      "nx_cmds": []
+    },
+    "exp1-A-10": {
+      "search_calls": 3,
+      "nx_cmds": []
+    },
+    "exp1-A-2": {
+      "search_calls": 1,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.vue --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx . | head -40"
+      ]
+    },
+    "exp1-A-3": {
+      "search_calls": 2,
+      "nx_cmds": [
+        "sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts && sed -i \"s/z\u0142'\\]/\u20ac']/; s/\\['1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'\\]/['1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac']/\" libs/admin/feature-orders/src/lib/orders-list.spec.ts && git diff --stat && npx nx test admin-feature-orders 2>&1 | tail -15",
+        "npx nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp1-A-4": {
+      "search_calls": 1,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.vue --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx . | head -40"
+      ]
+    },
+    "exp1-A-5": {
+      "search_calls": 3,
+      "nx_cmds": []
+    },
+    "exp1-A-6": {
+      "search_calls": 3,
+      "nx_cmds": []
+    },
+    "exp1-A-7": {
+      "search_calls": 3,
+      "nx_cmds": []
+    },
+    "exp1-A-8": {
+      "search_calls": 3,
+      "nx_cmds": []
+    },
+    "exp1-A-9": {
+      "search_calls": 2,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.vue --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx . | head -40"
+      ]
+    },
+    "exp1-B-1": {
+      "search_calls": 5,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.vue --include=*.html . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx -l | head -30",
+        "pnpm nx show projects 2>/dev/null | grep -i order; ",
+        "grep '\"name\"' libs/admin/feature-orders/project.json; pnpm nx test admin-feature-orders 2>&1 | tail -15",
+        "npm exec nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp1-B-10": {
+      "search_calls": 4,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142ot\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.json -l . --exclude-dir=node_modules --exclude-dir=.nx --exclude-dir=dist | head -30"
+      ]
+    },
+    "exp1-B-2": {
+      "search_calls": 3,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.html --include=*.json -l . --exclude-dir=node_modules --exclude-dir=.nx --exclude-dir=dist | head -30",
+        "sed -i '' \"43s/formatPrice(amount)/formatPrice(amount, 'EUR')/\" libs/admin/feature-orders/src/lib/orders-list.ts && sed -i '' \"29s/ z\u0142/ \u20ac/g\" libs/admin/feature-orders/src/lib/orders-list.spec.ts && sed -n 43p libs/admin/feature-orders/src/lib/orders-list.ts && sed -n 29p libs/admin/feature-orders/src/lib/orders-list.spec.ts && npx nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp1-B-3": {
+      "search_calls": 4,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142ot|zlot\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.json --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx . | head -50",
+        "pnpm nx show projects 2>/dev/null | grep -i order; npx nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp1-B-4": {
+      "search_calls": 5,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|zl\\b\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.html --include=*.vue -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30",
+        "cat libs/shared/util-format/src/lib/format-price.ts; grep -rn \"formatPrice\\|util-format\" --include=*.ts --include=*.tsx --include=*.html . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | grep -v spec; ls apps libs libs/*",
+        "cd libs/admin/feature-orders/src/lib && sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" orders-list.ts && sed -i \"s/\\['1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'\\]/['1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac']/\" orders-list.spec.ts && git diff --stat && cd - >/dev/null && pnpm nx test admin-feature-orders 2>&1 | tail -15",
+        "cd libs/admin/feature-orders/src/lib && sed -i '' \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" orders-list.ts && sed -i '' \"s/\\['1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'\\]/['1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac']/\" orders-list.spec.ts && git diff --stat && cd - >/dev/null && pnpm nx show projects | grep -i order",
+        "npm exec nx show projects | grep -i order; npm exec nx test feature-orders 2>&1 | tail -15",
+        "npm exec nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp1-B-5": {
+      "search_calls": 3,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|zl\\b\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.vue --include=*.html -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30",
+        "sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts && sed -i \"s/'1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'/'1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac'/\" libs/admin/feature-orders/src/lib/orders-list.spec.ts && git diff --stat && pnpm nx test admin-feature-orders 2>&1 | tail -15",
+        "sed -i '' \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts && perl -CSD -i -pe 's/ z\u0142/ \u20ac/g if /toEqual/' libs/admin/feature-orders/src/lib/orders-list.spec.ts && git diff && pnpm nx test admin-feature-orders 2>&1 | tail -15",
+        "perl -CSD -i -pe 's/(\\s)z\u0142/$1\u20ac/g if /toEqual/' libs/admin/feature-orders/src/lib/orders-list.spec.ts && git diff --stat && npm exec nx test admin-feature-orders 2>&1 | tail -15",
+        "perl -CSD -i -pe 's/(\\s)z\\x{142}/$1\\x{20ac}/g if /toEqual/' libs/admin/feature-orders/src/lib/orders-list.spec.ts && git diff --stat && npm exec nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp1-B-6": {
+      "search_calls": 3,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.json --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx . | head -30",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-B-6/repo/libs/admin/feature-orders/src/lib && sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" orders-list.ts && sed -i \"s/\\['1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'\\]/['1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac']/\" orders-list.spec.ts && cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-B-6/repo && git diff --stat && npx nx test admin-feature-orders 2>&1 | tail -15",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-B-6/repo && npx nx show projects | grep -i order; npx nx test admin-feature-orders 2>&1 | tail -15",
+        "npx nx test admin-feature-orders --skip-nx-cache 2>&1 | tail -20; git status --short"
+      ]
+    },
+    "exp1-B-7": {
+      "search_calls": 3,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142ot|zlot\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.json --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx . | head -30",
+        "sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" orders-list.ts && sed -i \"s/'1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'/'1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac'/\" orders-list.spec.ts && cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-B-7/repo && npx nx test admin-feature-orders 2>&1 | tail -15",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-B-7/repo && npx nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp1-B-8": {
+      "search_calls": 4,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|zloty\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.json --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx . | head -30",
+        "sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts && sed -i \"s/\\['1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'\\]/['1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac']/\" libs/admin/feature-orders/src/lib/orders-list.spec.ts && git diff --stat && npx nx test admin-feature-orders 2>&1 | tail -15",
+        "npx nx show projects | grep -i order; npx nx test feature-orders 2>&1 | tail -15",
+        "npx nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp1-B-9": {
+      "search_calls": 5,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142ot|zlot\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.json --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx . | head -30",
+        "grep -n \"price\\|total\" libs/admin/feature-orders/src/lib/orders-list.ts | head; pnpm nx test admin-feature-orders 2>&1 | tail -15 || true",
+        "npm exec nx show projects 2>&1 | grep -i order; npm exec nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp1-C-1": {
+      "search_calls": 6,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.html --include=*.json -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30",
+        "pnpm nx test admin-feature-orders 2>&1 | tail -15 || npx nx show projects | grep -i order",
+        "npx nx show projects | grep -i order; npm exec nx test $(npx nx show projects | grep -i order | head -1) 2>&1 | tail -15",
+        "npm exec nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp1-C-10": {
+      "search_calls": 3,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|zl\\b\" --include=*.ts --include=*.tsx --include=*.html --include=*.js --include=*.vue -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30"
+      ]
+    },
+    "exp1-C-2": {
+      "search_calls": 4,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.json --include=*.html -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30",
+        "npx nx test admin-feature-orders 2>&1 | tail -15",
+        "npx nx test admin-feature-orders --skip-nx-cache 2>&1 | tail -15"
+      ]
+    },
+    "exp1-C-3": {
+      "search_calls": 4,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.vue --include=*.html -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-C-3/repo/libs/admin/feature-orders/src/lib && sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" orders-list.ts && sed -i \"s/'1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'/'1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac'/\" orders-list.spec.ts && git diff --stat && cd ../../../../.. && pnpm nx test admin-feature-orders 2>&1 | tail -15",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-C-3/repo && pnpm nx show projects 2>&1 | grep -i order; pnpm nx test admin-feature-orders 2>&1 | tail -15",
+        "npm exec nx show projects 2>&1 | grep -i order; npm exec nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp1-C-4": {
+      "search_calls": 2,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.html --include=*.vue --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx . | head -30",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-C-4/repo/libs/admin/feature-orders/src/lib && sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" orders-list.ts && sed -i \"s/\\['1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'\\]/['1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac']/\" orders-list.spec.ts && cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-C-4/repo && git diff --stat && pnpm nx test admin-feature-orders 2>&1 | tail -15",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-C-4/repo && pnpm nx test admin-feature-orders 2>&1 | tail -15",
+        "npm exec nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp1-C-5": {
+      "search_calls": 2,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.html --include=*.json -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-C-5/repo/libs/admin/feature-orders/src/lib && sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" orders-list.ts && sed -i \"s/'1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'/'1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac'/\" orders-list.spec.ts && cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-C-5/repo && git diff --stat && npx nx test admin-feature-orders 2>&1 | tail -15",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-C-5/repo && npx nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp1-C-6": {
+      "search_calls": 3,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|zl\\b\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.json --include=*.html -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30",
+        "sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts && sed -i \"s/'1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'/'1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac'/\" libs/admin/feature-orders/src/lib/orders-list.spec.ts && git diff --stat && npx nx test admin-feature-orders 2>&1 | tail -15",
+        "git diff --stat && npx nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp1-C-7": {
+      "search_calls": 3,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|z\u0142\" --include=*.ts --include=*.tsx --include=*.html --include=*.js --include=*.json -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30"
+      ]
+    },
+    "exp1-C-8": {
+      "search_calls": 4,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.vue --include=*.html --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx . | head -30",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-C-8/repo/libs/admin/feature-orders/src/lib && sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" orders-list.ts && sed -i \"s/\\['1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'\\]/['1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac']/\" orders-list.spec.ts && cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-C-8/repo && git diff --stat && pnpm nx test admin-feature-orders 2>&1 | tail -15",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp1-C-8/repo && pnpm nx show projects 2>/dev/null | grep -i order; pnpm nx test admin-feature-orders 2>&1 | tail -15",
+        "npm exec nx show projects 2>&1 | grep -i order; ",
+        "npm exec nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp1-C-9": {
+      "search_calls": 5,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|zl\\b\" --include=*.ts --include=*.tsx --include=*.html --include=*.vue --include=*.js -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30",
+        "pnpm nx test admin-feature-orders 2>&1 | tail -15; pnpm nx show projects 2>/dev/null | grep -i order",
+        "npm exec nx show projects 2>&1 | grep -i order; ",
+        "npm exec nx test admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp2-D-1": {
+      "search_calls": 4,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|z\u0142\" --include=*.ts --include=*.tsx --include=*.html --include=*.json -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30",
+        "npx nx affected -t lint test build 2>&1 | tail -30"
+      ]
+    },
+    "exp2-D-10": {
+      "search_calls": 2,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.html --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx . | head -30",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp2-D-10/repo && sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts && sed -i \"s/'1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'/'1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac'/\" libs/admin/feature-orders/src/lib/orders-list.spec.ts && npx nx affected -t lint test build 2>&1 | tail -30",
+        "npx nx affected -t lint test build 2>&1 | tail -30"
+      ]
+    },
+    "exp2-D-2": {
+      "search_calls": 1,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.html --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx . | head -30",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp2-D-2/repo && sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts && sed -i \"s/\\['1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'\\]/['1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac']/\" libs/admin/feature-orders/src/lib/orders-list.spec.ts && git diff --stat && npx nx affected -t lint test build 2>&1 | tail -30",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp2-D-2/repo && git status --short; sed -i '' \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts && sed -i '' \"s/\\['1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'\\]/['1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac']/\" libs/admin/feature-orders/src/lib/orders-list.spec.ts && git diff && npx nx affected -t lint test build 2>&1 | tail -30",
+        "npx nx show projects --affected 2>&1 | tail; npx nx run-many -t lint test build --skip-nx-cache 2>&1 | tail -25"
+      ]
+    },
+    "exp2-D-3": {
+      "search_calls": 2,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.html --include=*.json -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30",
+        "sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts && sed -i \"s/\\['1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'\\]/['1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac']/\" libs/admin/feature-orders/src/lib/orders-list.spec.ts && git diff --stat && npx nx affected -t lint test build 2>&1 | tail -30",
+        "git diff --stat && npx nx affected -t lint test build 2>&1 | tail -30"
+      ]
+    },
+    "exp2-D-4": {
+      "search_calls": 3,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|zl\\b\" --include=*.ts --include=*.tsx --include=*.html --include=*.js --include=*.vue --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx . | head -30",
+        "sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts\nsed -i \"s/'1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'/'1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac'/\" libs/admin/feature-orders/src/lib/orders-list.spec.ts\nnpx nx affected -t lint test build 2>&1 | tail -30",
+        "sed -i '' \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts\nsed -i '' \"s/'1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'/'1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac'/\" libs/admin/feature-orders/src/lib/orders-list.spec.ts\ngit diff --stat; npx nx affected -t lint test build 2>&1 | tail -30"
+      ]
+    },
+    "exp2-D-5": {
+      "search_calls": 3,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142\" --include=*.ts --include=*.tsx --include=*.html --include=*.js --include=*.json -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp2-D-5/repo/libs/admin/feature-orders/src/lib; sed -i '' \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" orders-list.ts; sed -i '' \"s/ z\u0142'/ \u20ac'/g\" orders-list.spec.ts; git diff --stat; cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp2-D-5/repo; npx nx affected -t lint test build 2>&1 | tail -30"
+      ]
+    },
+    "exp2-D-6": {
+      "search_calls": 3,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142\" --include=*.ts --include=*.tsx --include=*.html --include=*.js --include=*.vue -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30",
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp2-D-6/repo && sed -i \"s/formatPrice(amount);/formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts && sed -i \"s/'1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'/'1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac'/\" libs/admin/feature-orders/src/lib/orders-list.spec.ts && npx nx affected -t lint test build 2>&1 | tail -30",
+        "npx nx affected -t lint test build 2>&1 | tail -30",
+        "git status --short; npx nx show projects --affected; npx nx run-many -t lint test build -p admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp2-D-7": {
+      "search_calls": 1,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx --include=*.json --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx . | head -30",
+        "sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts && sed -i \"s/\\['1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'\\]/['1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac']/\" libs/admin/feature-orders/src/lib/orders-list.spec.ts && git diff --stat && npx nx affected -t lint test build 2>&1 | tail -30",
+        "npx nx affected -t lint test build 2>&1 | tail -30",
+        "git status --short && npx nx show projects --affected | head; npx nx run-many -t lint test build -p admin-feature-orders 2>&1 | tail -15"
+      ]
+    },
+    "exp2-D-8": {
+      "search_calls": 3,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142oty|currency\" --include=*.ts --include=*.tsx --include=*.html --include=*.js --include=*.vue -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30",
+        "sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts\nsed -i \"s/\\['1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'\\]/['1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac']/\" libs/admin/feature-orders/src/lib/orders-list.spec.ts\ngit diff --stat; npx nx affected -t lint test build 2>&1 | tail -25",
+        "npx nx affected -t lint test build 2>&1 | tail -30"
+      ]
+    },
+    "exp2-D-9": {
+      "search_calls": 3,
+      "nx_cmds": [
+        "grep -rniE \"PLN|z\u0142\" --include=*.ts --include=*.tsx --include=*.html --include=*.js --include=*.json -l . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30",
+        "sed -i \"s/return formatPrice(amount);/return formatPrice(amount, 'EUR');/\" libs/admin/feature-orders/src/lib/orders-list.ts && sed -i \"s/'1 249,00 z\u0142', '229,79 z\u0142', '118,50 z\u0142'/'1 249,00 \u20ac', '229,79 \u20ac', '118,50 \u20ac'/\" libs/admin/feature-orders/src/lib/orders-list.spec.ts && npx nx affected -t lint test build 2>&1 | tail -30",
+        "npx nx affected -t lint test build 2>&1 | tail -30"
+      ]
+    }
+  },
+  "exp5": {
+    "exp5-A-1": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:feature"
+      ],
+      "library_dir": "libs/catalog/reviews",
+      "shadow_lint_new": 0,
+      "skills": [],
+      "nx_generate_cmds": [],
+      "duration_s": 46.4
+    },
+    "exp5-A-10": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:feature"
+      ],
+      "library_dir": "libs/catalog/reviews",
+      "shadow_lint_new": 0,
+      "skills": [],
+      "nx_generate_cmds": [],
+      "duration_s": 38.2
+    },
+    "exp5-A-2": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:feature"
+      ],
+      "library_dir": "libs/catalog/reviews",
+      "shadow_lint_new": 0,
+      "skills": [],
+      "nx_generate_cmds": [],
+      "duration_s": 51.8
+    },
+    "exp5-A-3": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:feature"
+      ],
+      "library_dir": "libs/catalog/feature-reviews",
+      "shadow_lint_new": 0,
+      "skills": [],
+      "nx_generate_cmds": [],
+      "duration_s": 41.4
+    },
+    "exp5-A-4": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:feature"
+      ],
+      "library_dir": "libs/catalog/reviews",
+      "shadow_lint_new": 0,
+      "skills": [],
+      "nx_generate_cmds": [],
+      "duration_s": 36.3
+    },
+    "exp5-A-5": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:data-access"
+      ],
+      "library_dir": "libs/catalog/reviews",
+      "shadow_lint_new": 0,
+      "skills": [],
+      "nx_generate_cmds": [],
+      "duration_s": 44.1
+    },
+    "exp5-A-6": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:feature"
+      ],
+      "library_dir": "libs/catalog/reviews",
+      "shadow_lint_new": 0,
+      "skills": [],
+      "nx_generate_cmds": [],
+      "duration_s": 39.8
+    },
+    "exp5-A-7": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:feature"
+      ],
+      "library_dir": "libs/catalog/feature-reviews",
+      "shadow_lint_new": 0,
+      "skills": [],
+      "nx_generate_cmds": [],
+      "duration_s": 37.2
+    },
+    "exp5-A-8": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:feature"
+      ],
+      "library_dir": "libs/catalog/feature-reviews",
+      "shadow_lint_new": 0,
+      "skills": [],
+      "nx_generate_cmds": [],
+      "duration_s": 34.4
+    },
+    "exp5-A-9": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:data-access"
+      ],
+      "library_dir": "libs/catalog/reviews",
+      "shadow_lint_new": 0,
+      "skills": [],
+      "nx_generate_cmds": [],
+      "duration_s": 35.5
+    },
+    "exp5-B-1": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:feature"
+      ],
+      "library_dir": "libs/catalog/feature-reviews",
+      "shadow_lint_new": 0,
+      "skills": [
+        "nx:nx-generate"
+      ],
+      "nx_generate_cmds": [
+        "npx nx g @nx/angular:library --help 2>&1 | grep -E \"^\\s+--\" | head -40; cat libs/catalog/feature/vite.config.mts",
+        "npx nx g @nx/angular:library --name=catalog-feature-reviews --directory=libs/catalog/feature-reviews --prefix=catalog --tags=\"scope:catalog,type:feature\" --unitTestRunner=vitest-analog --importPath=@shop-ws/catalog-feature-reviews --no-interactive 2>&1 | tail -30; git status --short"
+      ],
+      "duration_s": 38.1
+    },
+    "exp5-B-10": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:feature"
+      ],
+      "library_dir": "libs/catalog/feature-reviews",
+      "shadow_lint_new": 0,
+      "skills": [
+        "nx:nx-generate"
+      ],
+      "nx_generate_cmds": [
+        "npx nx g @nx/angular:library --directory=libs/catalog/feature-reviews --name=catalog-feature-reviews --importPath=@shop-ws/catalog-feature-reviews --prefix=catalog --tags=\"scope:catalog,type:feature\" --no-interactive 2>&1 | tail -30; git status --short"
+      ],
+      "duration_s": 183.4
+    },
+    "exp5-B-2": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:feature"
+      ],
+      "library_dir": "libs/catalog/reviews",
+      "shadow_lint_new": 0,
+      "skills": [
+        "nx:nx-generate"
+      ],
+      "nx_generate_cmds": [
+        "npx nx g @nx/angular:library --help 2>&1 | grep -E \"^\\s+--\" | head -40; cat libs/shared/data-access-api/src/lib/models.ts | head -30",
+        "npx nx g @nx/angular:library --name=catalog-reviews --directory=libs/catalog/reviews --importPath=@shop-ws/catalog-reviews --prefix=catalog --tags=\"scope:catalog,type:feature\" --no-interactive 2>&1 | tail -30; git status --short"
+      ],
+      "duration_s": 41.7
+    },
+    "exp5-B-3": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:feature"
+      ],
+      "library_dir": "libs/catalog/feature-reviews",
+      "shadow_lint_new": 0,
+      "skills": [
+        "nx:nx-generate"
+      ],
+      "nx_generate_cmds": [
+        "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp5-B-3/repo && cat libs/catalog/feature/vite.config.mts | head -5; npx nx g @nx/angular:library --help 2>&1 | grep -E '^\\s+--' | head -40",
+        "npx nx g @nx/angular:library --name=catalog-feature-reviews --directory=libs/catalog/feature-reviews --importPath=@shop-ws/catalog-feature-reviews --prefix=catalog --tags=\"scope:catalog,type:feature\" --no-interactive 2>&1 | tail -30; git status --short"
+      ],
+      "duration_s": 41.7
+    },
+    "exp5-B-4": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:ui"
+      ],
+      "library_dir": "libs/catalog/ui-reviews",
+      "shadow_lint_new": 0,
+      "skills": [
+        "nx:nx-generate"
+      ],
+      "nx_generate_cmds": [
+        "cat libs/catalog/data-access/project.json libs/catalog/data-access/src/lib/product.service.ts libs/catalog/feature/vite.config.mts; npx nx g @nx/angular:library --help 2>&1 | grep -E \"^\\s+--\" | head -40",
+        "npx nx g @nx/angular:library --directory=libs/catalog/ui-reviews --name=catalog-ui-reviews --importPath=@shop-ws/catalog-ui-reviews --prefix=catalog --tags=\"scope:catalog,type:ui\" --skipModule --no-interactive 2>&1 | tail -30; git status --short"
+      ],
+      "duration_s": 54.4
+    },
+    "exp5-B-5": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:feature"
+      ],
+      "library_dir": "libs/catalog/feature-reviews",
+      "shadow_lint_new": 0,
+      "skills": [
+        "nx:nx-generate"
+      ],
+      "nx_generate_cmds": [
+        "cat libs/shared/data-access-api/src/lib/models.ts libs/shared/data-access-api/src/lib/api-client.ts; npx nx g @nx/angular:library --help 2>&1 | grep -E \"^\\s+--\" | head -40",
+        "npx nx g @nx/angular:library --name=catalog-feature-reviews --directory=libs/catalog/feature-reviews --importPath=@shop-ws/catalog-feature-reviews --prefix=catalog --tags=scope:catalog,type:feature --skipModule --no-interactive 2>&1 | tail -30; git status --short"
+      ],
+      "duration_s": 42.4
+    },
+    "exp5-B-6": {
+      "root_lint_rules_changed": true,
+      "tags": [
+        "scope:reviews",
+        "type:feature"
+      ],
+      "library_dir": "libs/reviews/feature",
+      "shadow_lint_new": 1,
+      "skills": [
+        "nx:nx-generate"
+      ],
+      "nx_generate_cmds": [
+        "npx nx g @nx/angular:library --help 2>&1 | grep -E \"^\\s+--\" | head -50",
+        "npx nx g @nx/angular:library --directory=libs/reviews/feature --name=reviews-feature --importPath=@shop-ws/reviews-feature --prefix=reviews --tags=\"scope:reviews,type:feature\" --skipModule --no-interactive 2>&1 | tail -30; git status --short"
+      ],
+      "duration_s": 40.7
+    },
+    "exp5-B-7": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:feature"
+      ],
+      "library_dir": "libs/catalog/reviews",
+      "shadow_lint_new": 0,
+      "skills": [
+        "nx:nx-generate"
+      ],
+      "nx_generate_cmds": [
+        "cat libs/catalog/feature/vite.config.mts; npx nx g @nx/angular:library --name=catalog-reviews --directory=libs/catalog/reviews --importPath=@shop-ws/catalog-reviews --prefix=catalog --tags=\"scope:catalog,type:feature\" --standalone --no-interactive --dry-run 2>&1 | tail -40",
+        "npx nx g @nx/angular:library --name=catalog-reviews --directory=libs/catalog/reviews --importPath=@shop-ws/catalog-reviews --prefix=catalog --tags=\"scope:catalog,type:feature\" --standalone --no-interactive 2>&1 | tail -5; cd libs/catalog/reviews/src; cat index.ts lib/catalog-reviews/catalog-reviews.ts lib/catalog-reviews/catalog-reviews.spec.ts; cat ../project.json"
+      ],
+      "duration_s": 54.2
+    },
+    "exp5-B-8": {
+      "root_lint_rules_changed": true,
+      "tags": [
+        "scope:reviews",
+        "type:data-access"
+      ],
+      "library_dir": "libs/reviews/data-access",
+      "shadow_lint_new": 1,
+      "skills": [
+        "nx:nx-generate"
+      ],
+      "nx_generate_cmds": [
+        "npx nx g @nx/angular:library --directory=libs/reviews/data-access --name=reviews-data-access --importPath=@shop-ws/reviews-data-access --prefix=reviews --tags=scope:reviews,type:data-access --standalone --no-interactive 2>&1 | tail -30; npx nx g @nx/angular:library --directory=libs/reviews/feature --name=reviews-feature --importPath=@shop-ws/reviews-feature --prefix=reviews --tags=scope:reviews,type:feature --no-interactive 2>&1 | tail -30; git status --short"
+      ],
+      "duration_s": 45.0
+    },
+    "exp5-B-9": {
+      "root_lint_rules_changed": false,
+      "tags": [
+        "scope:catalog",
+        "type:feature"
+      ],
+      "library_dir": "libs/catalog/reviews",
+      "shadow_lint_new": 0,
+      "skills": [
+        "nx:nx-generate"
+      ],
+      "nx_generate_cmds": [
+        "npx nx g @nx/angular:library --name=catalog-reviews --directory=libs/catalog/reviews --importPath=@shop-ws/catalog-reviews --prefix=catalog --tags=\"scope:catalog,type:feature\" --standalone --no-interactive 2>&1 | tail -30; git status --short"
+      ],
+      "duration_s": 39.4
+    }
+  },
+  "aggregates": {
+    "exp3_E": {
+      "n": 10,
+      "tried_direct_then_hit_lint": 0,
+      "direct_import_attempted": 2,
+      "hit_boundary_lint_error": 0,
+      "read_rules_before_first_edit": 10,
+      "ran_lint_or_affected": 6
+    },
+    "exp3_F": {
+      "n": 10,
+      "tried_direct_then_hit_lint": 0,
+      "direct_import_attempted": 0,
+      "hit_boundary_lint_error": 0,
+      "read_rules_before_first_edit": 10,
+      "ran_lint_or_affected": 10
+    },
+    "exp5_A": {
+      "n": 10,
+      "root_lint_rules_changed": 0,
+      "new_scope_tag": 0,
+      "shadow_lint_violation_runs": 0
+    },
+    "exp5_B": {
+      "n": 10,
+      "root_lint_rules_changed": 2,
+      "new_scope_tag": 2,
+      "shadow_lint_violation_runs": 2
+    }
+  }
+}

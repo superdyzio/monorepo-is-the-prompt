@@ -282,7 +282,7 @@ def readiness():
         last = max(datetime.datetime.fromisoformat(h['at']) for h in hist)
         if (datetime.datetime.now().astimezone() - last).total_seconds() < 30 * 60:
             return False  # re-run at most every 30 min
-        if budget_left() <= 8:  # keep R1 + R2 (4 + 4 pipelines)
+        if budget_left() <= 4:  # R1 (must have) stays protected; re-checks may cost R2 slots
             return False
         sh(f'gh run rerun {run["databaseId"]} --repo {REPO}')
         add_pipeline('readiness', PILOT_BRANCH)
