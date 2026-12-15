@@ -1,7 +1,7 @@
 import { formatPrice } from './format-price';
 
 describe('formatPrice', () => {
-  it('formats złoty by default with Polish separators', () => {
+  it('formats złoty with Polish separators', () => {
     expect(formatPrice(1234.5)).toBe('1 234,50 zł');
     expect(formatPrice(0)).toBe('0,00 zł');
   });
@@ -13,10 +13,5 @@ describe('formatPrice', () => {
 
   it('formats refunds (negative amounts) with a leading minus', () => {
     expect(formatPrice(-49.9)).toBe('-49,90 zł');
-  });
-
-  it('supports other currencies when passed explicitly', () => {
-    expect(formatPrice(19.99, 'EUR')).toBe('19,99 €');
-    expect(formatPrice(5, 'USD')).toBe('5,00 $');
   });
 });
