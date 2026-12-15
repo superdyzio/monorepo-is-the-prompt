@@ -55,5 +55,12 @@
     "ready": false,
     "evidence": "fix-ci: Self-Healing CI skipped \u2014 AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories",
     "note": "manual final probe before the 19:59 cutoff"
+  },
+  {
+    "at": "2026-12-15T21:34:00+01:00",
+    "run": 49596125721,
+    "ready": false,
+    "evidence": "fix-ci: Self-Healing CI skipped \u2014 AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories",
+    "note": "post-deadline probe after Dawid enabled AI features and connected the repo"
   }
 ]

@@ -50,5 +50,11 @@
     "ref": "exp4/pilot-f1b",
     "at": "2026-12-15T19:51:10+01:00",
     "note": "final manual probe before the 19:59 cutoff"
+  },
+  {
+    "kind": "readiness",
+    "ref": "exp4/pilot-f1b",
+    "at": "2026-12-15T21:34:05+01:00",
+    "note": "probe after Dawid connected repo + AI features"
   }
 ]

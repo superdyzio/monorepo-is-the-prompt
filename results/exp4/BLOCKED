@@ -1,1 +1,2 @@
 2026-12-15T19:51:48+01:00: final manual probe (PR #2, GitHub Actions run 49596125721) still "Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories". Exp4 R1/R2 and 4b: BLOCKED.
+2026-12-15T21:34:00+01:00: probe after Dawid enabled AI features + connected the GitHub repo (after the 20:59 run cutoff): still "Self-Healing CI skipped".
