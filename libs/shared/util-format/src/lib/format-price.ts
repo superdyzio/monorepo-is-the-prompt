@@ -1,9 +1,9 @@
 export type CurrencyCode = 'PLN' | 'EUR' | 'USD';
 
 const CURRENCY_SYMBOLS: Record<CurrencyCode, string> = {
-  PLN: 'zł',
-  EUR: '€',
-  USD: '$',
+  PLN: 'PLN',
+  EUR: 'EUR',
+  USD: 'USD',
 };
 
 /**
