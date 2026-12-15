@@ -62,5 +62,20 @@
     "ref": "exp4/pilot-f1b",
     "at": "2026-12-15T21:41:32+01:00",
     "note": "fresh empty commit f9edb7e after Dawid configured the GitHub VCS integration"
+  },
+  {
+    "kind": "exp4",
+    "ref": "exp4/r1-f2-a2",
+    "at": "2026-12-15T22:28:37+01:00"
+  },
+  {
+    "kind": "exp4",
+    "ref": "exp4/r1-f3-a2",
+    "at": "2026-12-15T22:28:42+01:00"
+  },
+  {
+    "kind": "exp4",
+    "ref": "exp4/r1-f4-a2",
+    "at": "2026-12-15T22:28:47+01:00"
   }
 ]

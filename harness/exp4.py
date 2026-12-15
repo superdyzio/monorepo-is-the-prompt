@@ -190,7 +190,7 @@ def has_proposal(comments, fixlog):
         b = c['body'].lower()
         if '```diff' in b or 'suggested fix' in b or 'apply fix' in b or 'apply changes' in b or 'proposed fix' in b or 'diff --git' in b:
             return c
-    if re.search(r'(fix (is )?(available|ready|generated)|suggested a fix|view fix)', fixlog, re.I):
+    if re.search(r'(fix (is )?(available|ready|generated)|suggested a fix|view fix|Stored suggested fix)', fixlog, re.I):
         return {'source': 'fix-ci-log', 'body': fixlog, 'created_at': None}
     return None
 

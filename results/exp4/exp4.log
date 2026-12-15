@@ -44,3 +44,14 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 [2026-12-15T19:14:44+01:00] Exp4 not ready; next readiness check in 10 min
 [2026-12-15T19:24:45+01:00] Exp4 not ready; next readiness check in 10 min
 [2026-12-15T19:34:46+01:00] Exp4 BLOCKED
+[2026-12-15T22:27:40+01:00] R1: skipped, past stop-at
+[2026-12-15T22:27:40+01:00] R2: skipped, past stop-at
+[2026-12-15T22:28:32+01:00] R1-F1: reusing readiness probe PR #2
+[2026-12-15T22:28:37+01:00] R1-F2: PR #5 opened on exp4/r1-f2-a2
+[2026-12-15T22:28:42+01:00] R1-F3: PR #6 opened on exp4/r1-f3-a2
+[2026-12-15T22:28:47+01:00] R1-F4: PR #7 opened on exp4/r1-f4-a2
+[2026-12-15T22:31:13+01:00] R1-F1: DONE t=54.0
+[2026-12-15T22:31:13+01:00] R1-F2: DONE t=46.0
+[2026-12-15T22:31:13+01:00] R1-F3: DONE t=54.0
+[2026-12-15T22:31:13+01:00] R1-F4: DONE t=45.0
+[2026-12-15T22:31:13+01:00] R2: skipped, pipeline budget left 2

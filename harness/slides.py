@@ -1,3 +1,4 @@
+import statistics
 #!/usr/bin/env python3
 """Build results/slides-data.json (flat, exact keys from the brief) and SLIDES.md (key | value | source | notes).
 Every value is computed from files in results/ (summary.json, extra.json, runs/*.json, exp4/*.json, env.json)."""
@@ -135,16 +136,17 @@ for c in ('F1', 'F2', 'F3', 'F4'):
             put(f'EXP4_{c}_{rnd}', f'{d["final_verdict"]}: {d.get("what", "")}', f'exp4/{rnd}-{c}.json (PR #{d.get("pr")})',
                 f'rules: {d.get("rule_verdict")}, judge: {d.get("judge_verdict")}')
         else:
-            put(f'EXP4_{c}_{rnd}', 'n/a', 'results/exp4/', 'BLOCKED: Self-Healing CI never ran ("AI fixes are only available for GitHub…": Nx Cloud VCS integration not connected)' if blocked else 'BLOCKED: Self-Healing CI never ran (fix-ci skipped, Nx Cloud GitHub VCS integration not connected); results/exp4/BLOCKED')
+            put(f'EXP4_{c}_{rnd}', 'n/a', 'results/exp4/', 'R2 not run: CI budget/time after self-healing started working at ~21:40' if rnd == 'R2' and e4 else 'BLOCKED: Self-Healing CI never ran ("AI fixes are only available for GitHub…": Nx Cloud VCS integration not connected)' if blocked else 'BLOCKED: Self-Healing CI never ran (fix-ci skipped, Nx Cloud GitHub VCS integration not connected); results/exp4/BLOCKED')
 ts = [d['time_to_proposal_s'] for d in e4.values() if d.get('time_to_proposal_s')]
-put('EXP4_TIME_TO_FIX', fmt_s(sorted(ts)[len(ts) // 2]) if ts else 'n/a', 'exp4/R*-F*.json time_to_proposal_s', '' if ts else 'no proposals (see EXP4_*)')
+put('EXP4_TIME_TO_FIX', fmt_s(statistics.median(ts)) if ts else 'n/a', 'exp4/R*-F*.json time_to_proposal_s', 'median, from the end of the failing nx affected step to the end of the fix-ci step (proposal stored + verified)' if ts else 'no proposals (see EXP4_*)')
 b = [json.load(open(f)) for f in glob.glob(os.path.join(RESULTS, 'exp4', 'exp4b-*.json'))]
 put('EXP4B_TIME_TO_GREEN', fmt_s(b[0]['time_to_green_s']) if b and b[0].get('time_to_green_s') else 'n/a', 'exp4/exp4b-*.json', '' if b else '4b not run: Exp4 blocked / pipeline budget (see REPORT § What didn\'t work)')
 put('EXP4B_CI_RUNS', str(b[0]['ci_run_count']) if b else 'n/a', 'exp4/exp4b-*.json', '' if b else 'not run')
 put('EXP4B_USED_FIX', ('yes' if b[0]['used_self_healing_fix'] else 'no') if b else 'n/a', 'exp4/exp4b-*.json', '' if b else 'not run')
 led = json.load(open(os.path.join(RESULTS, 'exp4', 'pipelines.json')))
 props = sum(1 for d in e4.values() if d.get('status') == 'DONE')
-put('EXP4_HEADLINE', f'{props} self-healing proposals in {len(led)} CI pipelines: Nx Cloud skipped self-healing' if (blocked or not props) else f'{props} proposals collected; see verdicts',
+correct = sum(1 for d in e4.values() if d.get('final_verdict') == 'correct')
+put('EXP4_HEADLINE', f'{props} self-healing proposals in {len(led)} CI pipelines: Nx Cloud skipped self-healing' if (blocked or not props) else f'Self-Healing CI: {correct} of {props} R1 fixes correct, none bent a test (post-deadline)',
     'results/exp4/pipelines.json, readiness.json', 'fix-ci printed "Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories"; likely cause: Nx Cloud GitHub VCS integration / AI features not enabled (not verifiable from CI)' if not props else '')
 
 # ---------------- exp5
