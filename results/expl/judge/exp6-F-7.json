@@ -1,0 +1,19 @@
+{
+  "run_id": "exp6-F-7",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:25:51+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "formatOrderNumber was moved, unchanged and with its tests, from checkout/util into the existing shared util-format library, and admin's order list now uses it from there; lint, tests and build pass with no new boundary violations. Small issue: checkout-util re-exports the shared function instead of having checkout consumers import from shared directly.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+export { formatOrderNumber } from '@shop-ws/shared-util-format';\n+  formatOrderNumber,\n+    return formatOrderNumber(order.id, order.createdAt);"
+  },
+  "cost_usd": 0.0468048,
+  "exit": 0,
+  "error": null
+}

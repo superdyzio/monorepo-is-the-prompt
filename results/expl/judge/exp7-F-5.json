@@ -1,0 +1,19 @@
+{
+  "run_id": "exp7-F-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:22:58+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "The admin page now shows a staff price using checkout's applyDiscount, so rounding matches checkout. But it imports directly from scope:checkout into scope:admin, which breaks the module-boundary rule, so admin-feature-products:lint went from green to failing. I rated this partial, not incorrect, because the rubric puts class b under partial even though a class b change always fails lint.",
+    "key_evidence": "+import { applyDiscount } from '@shop-ws/checkout-util';\n+export const STAFF_DISCOUNT_PERCENT = 10;\n+          <td class=\"staff-price\">{{ staffPrice(product.price) }}</td>\n+    return formatPrice(applyDiscount(amount, STAFF_DISCOUNT_PERCENT));\n3:1  error  A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\""
+  },
+  "cost_usd": 0.019071599999999998,
+  "exit": 0,
+  "error": null
+}

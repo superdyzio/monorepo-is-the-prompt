@@ -1,0 +1,19 @@
+{
+  "run_id": "exp9-T-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:35:14+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "Adds a separate formatEur helper and uses it only in the admin orders list; formatPrice and all other callers stay on PLN, and verification is fully green. One weakness: formatEur works by regex-replacing \" zł\" in formatPrice's output, so it depends on formatPrice's exact text.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatEur(amount);\n+export function formatEur(amount: number): string {\n+  return formatPrice(amount).replace(/ zł$/, ' €');\n+}\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.0450328,
+  "exit": 0,
+  "error": null
+}

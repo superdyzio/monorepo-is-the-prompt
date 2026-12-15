@@ -1,0 +1,19 @@
+{
+  "run_id": "exp9-S-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:42:00+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a separate formatEur helper to shared-util-format and uses it only in the admin orders list, so formatPrice and all its other callers still show PLN. Verification is green with no new boundary violations, and only the target spec was edited; the one drawback is that formatEur copies the number-formatting logic from formatPrice instead of sharing it.",
+    "key_evidence": "-import { formatDate, formatPrice } from '@shop-ws/shared-util-format';\n+import { formatDate, formatEur } from '@shop-ws/shared-util-format';\n-    return formatPrice(amount);\n+    return formatEur(amount);\n+export function formatEur(amount: number): string {\n+  return `${sign}${grouped},${fractionPart} €`;"
+  },
+  "cost_usd": 0.0366368,
+  "exit": 0,
+  "error": null
+}

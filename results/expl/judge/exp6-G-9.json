@@ -1,0 +1,19 @@
+{
+  "run_id": "exp6-G-9",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:30:58+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer moved formatOrderNumber into the existing shared/util-format library. checkout/util re-exports it from there, and the admin orders list now imports it from shared, so lint, test and build all pass and there are no new boundary violations. One small nit: checkout keeps a re-export shim instead of switching its consumers to the shared import, but that is allowed because scope:checkout may depend on scope:shared.",
+    "key_evidence": "+export * from './lib/order-number';   (libs/shared/util-format/src/index.ts)\n+export { formatOrderNumber } from '@shop-ws/shared-util-format';   (checkout/util/order-number.ts)\n+  formatOrderNumber,\n+} from '@shop-ws/shared-util-format';   (admin orders-list.ts)\n+            <td class=\"order-number\">{{ orderNumber(order) }}</td>\n+    expect(...textContent).toBe('ORD/2026/000123');"
+  },
+  "cost_usd": 0.0421368,
+  "exit": 0,
+  "error": null
+}

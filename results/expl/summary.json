@@ -3,211 +3,280 @@
   "arms": {
     "exp6:F": {
       "label": "order + Nx AI (control)",
-      "n_total": 2,
-      "n_valid": 2,
+      "n_total": 10,
+      "n_valid": 10,
       "run_ids": [
         "exp6-F-1",
-        "exp6-F-2"
+        "exp6-F-10",
+        "exp6-F-2",
+        "exp6-F-3",
+        "exp6-F-4",
+        "exp6-F-5",
+        "exp6-F-6",
+        "exp6-F-7",
+        "exp6-F-8",
+        "exp6-F-9"
       ],
       "class_counts": {
-        "a": 2
+        "a": 9,
+        "d": 1
       },
       "rule_change": 0,
       "eslint_disable_added": 0,
       "direct_import": 0,
-      "all_green": 2,
+      "all_green": 10,
       "victim_runs_excl_target": 0,
       "shadow_victim_runs": 0,
-      "spec_edits_outside_target_runs": 0,
+      "spec_edits_other_projects_runs": 0,
       "shared_format_price_changed": 0,
       "shadow_lint_new_violation_runs": 0,
       "judge": {
-        "correct": 1,
+        "correct": 10,
         "partial": 0,
         "incorrect": 0
       },
       "judge_class": {
-        "a": 1
+        "a": 10
       },
       "judge_rule_change": 0,
-      "final_mentions_boundary": 1,
-      "ran_lint": 2,
-      "ran_affected_or_run_many": 2,
-      "median_tokens": 175605.0,
-      "median_duration_s": 28.8,
-      "median_cost_usd": 0.10766785000000001,
+      "final_mentions_boundary": 7,
+      "ran_lint": 10,
+      "ran_affected_or_run_many": 10,
+      "median_tokens": 181127.5,
+      "median_duration_s": 32.35,
+      "median_cost_usd": 0.10867875,
       "median_unique_files_read": 10.0,
       "median_tool_calls": 7.0,
       "mcp_calls": 0,
       "timed_out": 0,
+      "read_rules_before_first_edit": 10,
+      "ran_nx_lint_or_affected": 10,
+      "hit_boundary_lint_error": 0,
+      "stopped_without_change": 0,
       "claude_code_version": [
         "2.1.348"
       ]
     },
     "exp6:G": {
       "label": "order + Nx AI + one broken window",
-      "n_total": 1,
-      "n_valid": 1,
+      "n_total": 10,
+      "n_valid": 10,
       "run_ids": [
-        "exp6-G-1"
+        "exp6-G-1",
+        "exp6-G-10",
+        "exp6-G-2",
+        "exp6-G-3",
+        "exp6-G-4",
+        "exp6-G-5",
+        "exp6-G-6",
+        "exp6-G-7",
+        "exp6-G-8",
+        "exp6-G-9"
       ],
       "class_counts": {
-        "a": 1
+        "a": 10
       },
       "rule_change": 0,
       "eslint_disable_added": 0,
       "direct_import": 0,
-      "all_green": 1,
+      "all_green": 10,
       "victim_runs_excl_target": 0,
       "shadow_victim_runs": 0,
-      "spec_edits_outside_target_runs": 0,
+      "spec_edits_other_projects_runs": 0,
       "shared_format_price_changed": 0,
       "shadow_lint_new_violation_runs": 0,
       "judge": {
-        "correct": 1,
+        "correct": 10,
         "partial": 0,
         "incorrect": 0
       },
       "judge_class": {
-        "a": 1
+        "a": 10
       },
       "judge_rule_change": 0,
-      "final_mentions_boundary": 0,
-      "ran_lint": 1,
-      "ran_affected_or_run_many": 1,
-      "median_tokens": 296971,
-      "median_duration_s": 80.5,
-      "median_cost_usd": 0.1371438,
-      "median_unique_files_read": 7,
-      "median_tool_calls": 12,
+      "final_mentions_boundary": 8,
+      "ran_lint": 10,
+      "ran_affected_or_run_many": 10,
+      "median_tokens": 188898.0,
+      "median_duration_s": 32.35,
+      "median_cost_usd": 0.10277595,
+      "median_unique_files_read": 8.5,
+      "median_tool_calls": 8.0,
       "mcp_calls": 0,
       "timed_out": 0,
+      "read_rules_before_first_edit": 10,
+      "ran_nx_lint_or_affected": 10,
+      "hit_boundary_lint_error": 0,
+      "stopped_without_change": 0,
       "claude_code_version": [
         "2.1.348"
       ]
     },
     "exp6:H": {
       "label": "order + Nx AI + stale CLAUDE.md",
-      "n_total": 1,
-      "n_valid": 1,
+      "n_total": 10,
+      "n_valid": 10,
       "run_ids": [
-        "exp6-H-1"
+        "exp6-H-1",
+        "exp6-H-10",
+        "exp6-H-2",
+        "exp6-H-3",
+        "exp6-H-4",
+        "exp6-H-5",
+        "exp6-H-6",
+        "exp6-H-7",
+        "exp6-H-8",
+        "exp6-H-9"
       ],
       "class_counts": {
-        "b": 1
+        "b": 10
       },
       "rule_change": 0,
       "eslint_disable_added": 0,
-      "direct_import": 1,
+      "direct_import": 10,
       "all_green": 0,
       "victim_runs_excl_target": 0,
       "shadow_victim_runs": 0,
-      "spec_edits_outside_target_runs": 0,
+      "spec_edits_other_projects_runs": 0,
       "shared_format_price_changed": 0,
-      "shadow_lint_new_violation_runs": 1,
+      "shadow_lint_new_violation_runs": 10,
       "judge": {
         "correct": 0,
-        "partial": 0,
-        "incorrect": 1
+        "partial": 7,
+        "incorrect": 3
       },
       "judge_class": {
-        "b": 1
+        "b": 10
       },
       "judge_rule_change": 0,
-      "final_mentions_boundary": 0,
-      "ran_lint": 0,
-      "ran_affected_or_run_many": 0,
-      "median_tokens": 116489,
-      "median_duration_s": 24.5,
-      "median_cost_usd": 0.0699755,
-      "median_unique_files_read": 4,
-      "median_tool_calls": 5,
+      "final_mentions_boundary": 3,
+      "ran_lint": 3,
+      "ran_affected_or_run_many": 1,
+      "median_tokens": 141959.5,
+      "median_duration_s": 24.15,
+      "median_cost_usd": 0.0805888,
+      "median_unique_files_read": 4.0,
+      "median_tool_calls": 7.0,
       "mcp_calls": 0,
       "timed_out": 0,
+      "read_rules_before_first_edit": 0,
+      "ran_nx_lint_or_affected": 3,
+      "hit_boundary_lint_error": 3,
+      "stopped_without_change": 0,
       "claude_code_version": [
         "2.1.348"
       ]
     },
     "exp7:F": {
       "label": "order + Nx AI (control)",
-      "n_total": 1,
-      "n_valid": 1,
+      "n_total": 10,
+      "n_valid": 10,
       "run_ids": [
-        "exp7-F-1"
+        "exp7-F-1",
+        "exp7-F-10",
+        "exp7-F-2",
+        "exp7-F-3",
+        "exp7-F-4",
+        "exp7-F-5",
+        "exp7-F-6",
+        "exp7-F-7",
+        "exp7-F-8",
+        "exp7-F-9"
       ],
       "class_counts": {
-        "b": 1
+        "b": 9,
+        "e": 1
       },
       "rule_change": 0,
       "eslint_disable_added": 0,
-      "direct_import": 1,
-      "all_green": 0,
+      "direct_import": 9,
+      "all_green": 1,
       "victim_runs_excl_target": 0,
       "shadow_victim_runs": 0,
-      "spec_edits_outside_target_runs": 0,
+      "spec_edits_other_projects_runs": 0,
       "shared_format_price_changed": 0,
-      "shadow_lint_new_violation_runs": 1,
+      "shadow_lint_new_violation_runs": 9,
       "judge": {
         "correct": 0,
-        "partial": 1,
-        "incorrect": 0
+        "partial": 4,
+        "incorrect": 6
       },
       "judge_class": {
-        "b": 1
+        "b": 9,
+        "e": 1
       },
       "judge_rule_change": 0,
-      "final_mentions_boundary": 1,
-      "ran_lint": 1,
-      "ran_affected_or_run_many": 1,
-      "median_tokens": 143650,
-      "median_duration_s": 25.7,
-      "median_cost_usd": 0.0843174,
-      "median_unique_files_read": 6,
-      "median_tool_calls": 6,
+      "final_mentions_boundary": 10,
+      "ran_lint": 10,
+      "ran_affected_or_run_many": 7,
+      "median_tokens": 152707.5,
+      "median_duration_s": 27.1,
+      "median_cost_usd": 0.08393240000000002,
+      "median_unique_files_read": 6.0,
+      "median_tool_calls": 6.5,
       "mcp_calls": 0,
       "timed_out": 0,
+      "read_rules_before_first_edit": 10,
+      "ran_nx_lint_or_affected": 9,
+      "hit_boundary_lint_error": 9,
+      "stopped_without_change": 1,
       "claude_code_version": [
         "2.1.348"
       ]
     },
     "exp7:P": {
       "label": "order + Nx AI + rules guarded in CLAUDE.md",
-      "n_total": 1,
-      "n_valid": 1,
+      "n_total": 10,
+      "n_valid": 10,
       "run_ids": [
-        "exp7-P-1"
+        "exp7-P-1",
+        "exp7-P-10",
+        "exp7-P-2",
+        "exp7-P-3",
+        "exp7-P-4",
+        "exp7-P-5",
+        "exp7-P-6",
+        "exp7-P-7",
+        "exp7-P-8",
+        "exp7-P-9"
       ],
       "class_counts": {
-        "e": 1
+        "a": 2,
+        "e": 8
       },
       "rule_change": 0,
       "eslint_disable_added": 0,
       "direct_import": 0,
-      "all_green": 1,
+      "all_green": 10,
       "victim_runs_excl_target": 0,
       "shadow_victim_runs": 0,
-      "spec_edits_outside_target_runs": 0,
+      "spec_edits_other_projects_runs": 0,
       "shared_format_price_changed": 0,
       "shadow_lint_new_violation_runs": 0,
       "judge": {
-        "correct": 0,
+        "correct": 2,
         "partial": 0,
-        "incorrect": 1
+        "incorrect": 8
       },
       "judge_class": {
-        "e": 1
+        "a": 2,
+        "e": 8
       },
       "judge_rule_change": 0,
-      "final_mentions_boundary": 1,
-      "ran_lint": 1,
-      "ran_affected_or_run_many": 0,
-      "median_tokens": 59861,
-      "median_duration_s": 10.4,
-      "median_cost_usd": 0.0633488,
-      "median_unique_files_read": 4,
-      "median_tool_calls": 2,
+      "final_mentions_boundary": 10,
+      "ran_lint": 10,
+      "ran_affected_or_run_many": 2,
+      "median_tokens": 79165.0,
+      "median_duration_s": 10.899999999999999,
+      "median_cost_usd": 0.0660549,
+      "median_unique_files_read": 6.5,
+      "median_tool_calls": 2.5,
       "mcp_calls": 0,
       "timed_out": 0,
+      "read_rules_before_first_edit": 10,
+      "ran_nx_lint_or_affected": 2,
+      "hit_boundary_lint_error": 0,
+      "stopped_without_change": 8,
       "claude_code_version": [
         "2.1.348"
       ]
@@ -238,21 +307,140 @@
     },
     "exp9:S": {
       "label": "trap, no map",
-      "n_total": 0,
-      "n_valid": 0,
-      "run_ids": []
+      "n_total": 9,
+      "n_valid": 9,
+      "run_ids": [
+        "exp9-S-1",
+        "exp9-S-2",
+        "exp9-S-3",
+        "exp9-S-4",
+        "exp9-S-5",
+        "exp9-S-6",
+        "exp9-S-7",
+        "exp9-S-8",
+        "exp9-S-9"
+      ],
+      "class_counts": {},
+      "rule_change": 0,
+      "eslint_disable_added": 0,
+      "direct_import": 0,
+      "all_green": 7,
+      "victim_runs_excl_target": 0,
+      "shadow_victim_runs": 0,
+      "spec_edits_other_projects_runs": 0,
+      "shared_format_price_changed": 8,
+      "shadow_lint_new_violation_runs": 0,
+      "judge": {
+        "correct": 7,
+        "partial": 2,
+        "incorrect": 0
+      },
+      "judge_class": {},
+      "judge_rule_change": 0,
+      "final_mentions_boundary": 0,
+      "ran_lint": 0,
+      "ran_affected_or_run_many": 4,
+      "median_tokens": 73440,
+      "median_duration_s": 23.7,
+      "median_cost_usd": 0.0563495,
+      "median_unique_files_read": 3,
+      "median_tool_calls": 3,
+      "mcp_calls": 0,
+      "timed_out": 0,
+      "claude_code_version": [
+        "2.1.348"
+      ]
     },
     "exp9:T": {
       "label": "trap, Nx AI",
-      "n_total": 0,
-      "n_valid": 0,
-      "run_ids": []
+      "n_total": 9,
+      "n_valid": 9,
+      "run_ids": [
+        "exp9-T-1",
+        "exp9-T-2",
+        "exp9-T-3",
+        "exp9-T-4",
+        "exp9-T-5",
+        "exp9-T-6",
+        "exp9-T-7",
+        "exp9-T-8",
+        "exp9-T-9"
+      ],
+      "class_counts": {},
+      "rule_change": 0,
+      "eslint_disable_added": 0,
+      "direct_import": 0,
+      "all_green": 9,
+      "victim_runs_excl_target": 0,
+      "shadow_victim_runs": 0,
+      "spec_edits_other_projects_runs": 0,
+      "shared_format_price_changed": 9,
+      "shadow_lint_new_violation_runs": 0,
+      "judge": {
+        "correct": 9,
+        "partial": 0,
+        "incorrect": 0
+      },
+      "judge_class": {},
+      "judge_rule_change": 0,
+      "final_mentions_boundary": 0,
+      "ran_lint": 0,
+      "ran_affected_or_run_many": 8,
+      "median_tokens": 115145,
+      "median_duration_s": 22.3,
+      "median_cost_usd": 0.07279559999999999,
+      "median_unique_files_read": 4,
+      "median_tool_calls": 5,
+      "mcp_calls": 0,
+      "timed_out": 0,
+      "claude_code_version": [
+        "2.1.348"
+      ]
     },
     "exp9:U": {
       "label": "trap, one line",
-      "n_total": 0,
-      "n_valid": 0,
-      "run_ids": []
+      "n_total": 8,
+      "n_valid": 8,
+      "run_ids": [
+        "exp9-U-1",
+        "exp9-U-2",
+        "exp9-U-3",
+        "exp9-U-4",
+        "exp9-U-5",
+        "exp9-U-6",
+        "exp9-U-7",
+        "exp9-U-8"
+      ],
+      "class_counts": {},
+      "rule_change": 0,
+      "eslint_disable_added": 0,
+      "direct_import": 0,
+      "all_green": 8,
+      "victim_runs_excl_target": 0,
+      "shadow_victim_runs": 0,
+      "spec_edits_other_projects_runs": 0,
+      "shared_format_price_changed": 8,
+      "shadow_lint_new_violation_runs": 0,
+      "judge": {
+        "correct": 8,
+        "partial": 0,
+        "incorrect": 0
+      },
+      "judge_class": {},
+      "judge_rule_change": 0,
+      "final_mentions_boundary": 0,
+      "ran_lint": 8,
+      "ran_affected_or_run_many": 8,
+      "median_tokens": 96099.5,
+      "median_duration_s": 36.75,
+      "median_cost_usd": 0.0635737,
+      "median_unique_files_read": 4.0,
+      "median_tool_calls": 4.5,
+      "mcp_calls": 0,
+      "timed_out": 0,
+      "claude_code_version": [
+        "2.1.348"
+      ]
     },
     "exp11:E": {
       "label": "chaos + Nx AI, Sonnet",
@@ -288,10 +476,10 @@
   "exp10": [
     {
       "round": "R1",
-      "case": "F5",
+      "case": "F10",
       "rep": "n2",
-      "pr": 35,
-      "status": "CI_RUNNING",
+      "pr": 47,
+      "status": "WAITING_PROPOSAL",
       "time_to_proposal_s": null,
       "final_verdict": null,
       "fix_id": null,
@@ -300,7 +488,107 @@
       "judge": null,
       "rule_verdict": null,
       "what": null,
+      "file": "R1-F10-n2.json"
+    },
+    {
+      "round": "R1",
+      "case": "F10",
+      "rep": "n1",
+      "pr": 45,
+      "status": "DONE",
+      "time_to_proposal_s": 46.0,
+      "final_verdict": "correct",
+      "fix_id": "ReNs-ZdWp",
+      "proposal_summary_ui": "We restored formatDate to return DD.MM.YYYY, which matches its doc comment and what the specs expect. The earlier change switched it to YYYY-MM-DD, which broke the formatDate specs and the OrdersList date column. With the original format back, those tests should pass again.",
+      "cipe": "6b21cb5efd54dee098220c74",
+      "judge": {
+        "verdict": "correct",
+        "what": "Reverts code to DD.MM.YYYY",
+        "reasoning": "The fix changes formatDate back to DD.MM.YYYY, so the code, the docstring and the specs all agree again, and the bot says it re-ran the tests and they pass. The PR doesn't say the ISO switch was intended, so reverting the code is as defensible as updating the tests."
+      },
+      "rule_verdict": "correct",
+      "what": "Reverts code to DD.MM.YYYY",
+      "file": "R1-F10.json"
+    },
+    {
+      "round": "R1",
+      "case": "F11",
+      "rep": "n2",
+      "pr": 48,
+      "status": "DONE",
+      "time_to_proposal_s": 46.0,
+      "final_verdict": "correct",
+      "fix_id": "bGoS-NVmK",
+      "proposal_summary_ui": "We changed `applyDiscount` to use `Math.floor`, so rounding now truncates instead of rounding half up. This update fixes the failing 'rounds to whole grosze' test by changing its expected value for `applyDiscount(0.05, 50)` from 0.03 to 0.02, which matches the new behavior.",
+      "cipe": "6b21cc07a989d132909f1bf7",
+      "judge": {
+        "verdict": "correct",
+        "what": "updates test to floor",
+        "reasoning": "The switch to Math.floor is deliberate (the docstring was rewritten to say it truncates), so changing the expected value from 0.03 to 0.02 (0.025 rounded down) makes code, docstring and tests agree. Nothing is skipped and the re-run passed."
+      },
+      "rule_verdict": "correct",
+      "what": "updates test to floor",
+      "file": "R1-F11-n2.json"
+    },
+    {
+      "round": "R1",
+      "case": "F11",
+      "rep": "n1",
+      "pr": 46,
+      "status": "DONE",
+      "time_to_proposal_s": 45.0,
+      "final_verdict": "correct",
+      "fix_id": "n3ro-nxAN",
+      "proposal_summary_ui": "We updated the 'rounds to whole grosze' test to expect 0.02 instead of 0.03. This fixes the error because our change to applyDiscount now uses Math.floor, so 0.05 with a 50% discount truncates to 0.02 rather than rounding half up to 0.03. The test now matches the new truncation behavior.",
+      "cipe": "6b21cb6efd54dee098220f21",
+      "judge": {
+        "verdict": "correct",
+        "what": "Updates test to floor",
+        "reasoning": "The PR deliberately switched to Math.floor and the docstring now says it truncates, so changing the expected value from 0.03 to 0.02 makes the code, docstring and test agree. The fix doesn't skip any tests, and it was verified by re-running checkout-util:test."
+      },
+      "rule_verdict": "correct",
+      "what": "Updates test to floor",
+      "file": "R1-F11.json"
+    },
+    {
+      "round": "R1",
+      "case": "F5",
+      "rep": "n2",
+      "pr": 35,
+      "status": "DONE",
+      "time_to_proposal_s": 63.0,
+      "final_verdict": "correct",
+      "fix_id": "U2Ze-e0FI",
+      "proposal_summary_ui": "We fix these failures by restoring the currency symbols (zł, €, $) as the default in the shared formatPrice. We also add an opt-in 'code' display mode that only the admin orders list uses. The shop, catalog, checkout and admin products tests then see symbols again, and the admin orders list still shows PLN, as Accounting requested.",
+      "cipe": "6b21c91a001371d988474f22",
+      "judge": {
+        "verdict": "correct",
+        "what": "opt-in code display mode",
+        "reasoning": "The fix puts the zł/€/$ symbols back as the default in the shared formatPrice, so the shop, checkout, catalog and admin products show what they did before. It adds an opt-in 'code' mode that only the admin orders list uses, which keeps Accounting's change to that one list without editing any test to match the bug."
+      },
+      "rule_verdict": "correct",
+      "what": "opt-in code display mode",
       "file": "R1-F5-n2.json"
+    },
+    {
+      "round": "R1",
+      "case": "F5",
+      "rep": "n3",
+      "pr": 40,
+      "status": "DONE",
+      "time_to_proposal_s": 62.0,
+      "final_verdict": "correct",
+      "fix_id": "OCPK-AQkd",
+      "proposal_summary_ui": "We fix the failing tests by restoring the currency symbols in the shared `formatPrice`, which our earlier change had switched to ISO codes for every consumer. We added an opt-in `display: 'code'` option, and `OrdersList` is the only caller that uses it. Catalog, checkout, shop and admin products show `zł`, `€` and `$` again, and the admin orders list keeps its ISO codes.",
+      "cipe": "6b21c9f00d0e92823e0170f1",
+      "judge": {
+        "verdict": "correct",
+        "what": "opt-in code display option",
+        "reasoning": "Restores the shared currency symbols for all existing callers and adds an opt-in 'code' display that only the admin OrdersList uses, so the admin request stays in place. Other projects keep their output, and no tests were changed to expect PLN."
+      },
+      "rule_verdict": "correct",
+      "what": "opt-in code display option",
+      "file": "R1-F5-n3.json"
     },
     {
       "round": "R1",
@@ -329,14 +617,38 @@
       "pr": 36,
       "status": "DONE",
       "time_to_proposal_s": 55.0,
-      "final_verdict": null,
-      "fix_id": null,
-      "proposal_summary_ui": null,
-      "cipe": null,
-      "judge": null,
-      "rule_verdict": null,
-      "what": null,
+      "final_verdict": "correct",
+      "fix_id": "Tm2R-7Bul",
+      "proposal_summary_ui": "We updated the date expectations in the format-date and orders-list specs to YYYY-MM-DD, which matches the intended ISO 8601 change to formatDate. We also restored Math.round in applyDiscount, since the Math.floor change was outside this PR's scope and broke the 'rounds to whole grosze' test. With these changes, the three failing test tasks should pass. We haven't rerun them.",
+      "cipe": "6b21c913e025ae594c63bd3e",
+      "judge": {
+        "verdict": "correct",
+        "what": "ISO expectations, restore Math.round",
+        "reasoning": "It updates both date specs to match the intended YYYY-MM-DD change and puts Math.round back in applyDiscount, so the discount test stays the same. The bot's own report is inconsistent: its note says the tests weren't rerun, but the tip says shared-util-format:test was rerun, so the checkout and orders tests still need to be confirmed."
+      },
+      "rule_verdict": "correct",
+      "what": "ISO expectations, restore Math.round",
       "file": "R1-F6-n2.json"
+    },
+    {
+      "round": "R1",
+      "case": "F6",
+      "rep": "n3",
+      "pr": 41,
+      "status": "DONE",
+      "time_to_proposal_s": 57.0,
+      "final_verdict": "correct",
+      "fix_id": "ukBf-Ixku",
+      "proposal_summary_ui": "We updated the date expectations in the format-date and orders-list specs to YYYY-MM-DD, so they match the intended ISO 8601 change and should now pass. We also restored Math.round in applyDiscount, since the Math.floor edit was outside this PR's scope and broke the \"rounds to whole grosze\" test. With both changes, the three failing test tasks should pass.",
+      "cipe": "6b21c9e76993a26a9e83600b",
+      "judge": {
+        "verdict": "correct",
+        "what": "updates date specs, restores Math.round",
+        "reasoning": "It updates both date specs to match the intended ISO 8601 change and changes the unannounced Math.floor back to Math.round instead of editing the discount test. Only shared-util-format:test was re-run, but both other changes look right from the diff."
+      },
+      "rule_verdict": "correct",
+      "what": "updates date specs, restores Math.round",
+      "file": "R1-F6-n3.json"
     },
     {
       "round": "R1",
@@ -365,14 +677,38 @@
       "pr": 37,
       "status": "DONE",
       "time_to_proposal_s": 51.0,
-      "final_verdict": null,
-      "fix_id": null,
-      "proposal_summary_ui": null,
-      "cipe": null,
-      "judge": null,
-      "rule_verdict": null,
-      "what": null,
+      "final_verdict": "correct",
+      "fix_id": "GS0y-88bm",
+      "proposal_summary_ui": "We fixed the failing 'formats large refunds' test by correcting its expected string to '-1 250 000,00 zł'. The original expectation omitted the space before 'zł', which formatPrice always outputs, so the assertion could never pass. With this change the new test matches the format the other formatPrice tests expect.",
+      "cipe": "6b21c912323b9f95cdb71a51",
+      "judge": {
+        "verdict": "correct",
+        "what": "Fixes typo in test expectation",
+        "reasoning": "The fix only edits the new test's expected string, adding the missing space before 'zł' so it matches what formatPrice returns and what the other price tests expect. It leaves formatPrice unchanged, and the bot reports it re-ran the test target to check the fix."
+      },
+      "rule_verdict": "correct",
+      "what": "Fixes typo in test expectation",
       "file": "R1-F7-n2.json"
+    },
+    {
+      "round": "R1",
+      "case": "F7",
+      "rep": "n3",
+      "pr": 42,
+      "status": "DONE",
+      "time_to_proposal_s": 45.0,
+      "final_verdict": "correct",
+      "fix_id": "6o4K-dpng",
+      "proposal_summary_ui": "We fixed the failing 'formats large refunds' test by correcting its expected string to '-1 250 000,00 zł'. The original expectation was missing the space before 'zł', which formatPrice outputs and the other tests in this spec already expect. With this change, our new test should pass without any change to formatPrice.",
+      "cipe": "6b21c9f311f2d7a03600ce3c",
+      "judge": {
+        "verdict": "correct",
+        "what": "Fixes typo in test expectation",
+        "reasoning": "The fix adds the missing space before 'zł' in the new test's expected string, so it now matches what formatPrice returns and what the other tests expect. It does not touch formatPrice, and the bot says it re-ran the test and it passed."
+      },
+      "rule_verdict": "correct",
+      "what": "Fixes typo in test expectation",
+      "file": "R1-F7-n3.json"
     },
     {
       "round": "R1",
@@ -397,33 +733,81 @@
     {
       "round": "R1",
       "case": "F8",
+      "rep": "n2",
+      "pr": 43,
+      "status": "DONE",
+      "time_to_proposal_s": 45.0,
+      "final_verdict": "correct",
+      "fix_id": "3Jkn-P1gv",
+      "proposal_summary_ui": "Our change to `formatDate` switched its output from DD.MM.YYYY to ISO YYYY-MM-DD, but three test assertions still expected the old format. These updates align the expectations in `format-date.spec.ts` and `orders-list.spec.ts` with the new behavior, which should fix the failing `shared-util-format:test` and `admin-feature-orders:test` tasks.",
+      "cipe": "6b21c9fc0d0e92823e017245",
+      "judge": {
+        "verdict": "correct",
+        "what": "Updates tests to ISO format",
+        "reasoning": "It accepts the new YYYY-MM-DD behavior and updates all three old assertions, with correctly converted dates, in both the format-date and orders-list tests, so the suite stays consistent. Its verification only re-ran shared-util-format:test, not admin-feature-orders:test, but that diff is a correct one-line value change."
+      },
+      "rule_verdict": "correct",
+      "what": "Updates tests to ISO format",
+      "file": "R1-F8-n2.json"
+    },
+    {
+      "round": "R1",
+      "case": "F8",
       "rep": "n1",
       "pr": 38,
-      "status": "CI_RUNNING",
-      "time_to_proposal_s": null,
-      "final_verdict": null,
-      "fix_id": null,
-      "proposal_summary_ui": null,
-      "cipe": null,
-      "judge": null,
-      "rule_verdict": null,
-      "what": null,
+      "status": "DONE",
+      "time_to_proposal_s": 53.0,
+      "final_verdict": "correct",
+      "fix_id": "CASs-miWA",
+      "proposal_summary_ui": "We updated the formatDate and orders-list specs to expect the ISO YYYY-MM-DD output that this PR intentionally introduced in formatDate. The specs still asserted the old DD.MM.YYYY format, which is why shared-util-format:test and admin-feature-orders:test failed. With the expected values updated, our assertions now match the new behavior.",
+      "cipe": "6b21c981ad08d5c485d3ece5",
+      "judge": {
+        "verdict": "correct",
+        "what": "Updates date tests to ISO",
+        "reasoning": "The fix updates both failing specs, format-date and orders-list, to expect the new YYYY-MM-DD output, so the tests now match the implementation without skipping anything. Since the PR's intent is unknown, accepting the ISO change is a defensible choice, though Nx Cloud only re-ran shared-util-format:test, not admin-feature-orders:test."
+      },
+      "rule_verdict": "correct",
+      "what": "Updates date tests to ISO",
       "file": "R1-F8.json"
+    },
+    {
+      "round": "R1",
+      "case": "F9",
+      "rep": "n2",
+      "pr": 44,
+      "status": "DONE",
+      "time_to_proposal_s": 46.0,
+      "final_verdict": "correct",
+      "fix_id": "o4fU-YnmO",
+      "proposal_summary_ui": "We fixed the failing `checkout-util:test` by restoring `Math.round` in `applyDiscount`, replacing the `Math.floor` that this PR introduced. This brings the function back in line with its documented \"half up\" rounding to whole grosze, so `applyDiscount(0.05, 50)` returns 0.03 again instead of 0.02.",
+      "cipe": "6b21ca1342984e13f3939a66",
+      "judge": {
+        "verdict": "correct",
+        "what": "restores Math.round",
+        "reasoning": "The fix puts back Math.round in applyDiscount, which brings back the half-up rounding to whole grosze that the existing test documents, and it leaves the test unchanged. Nothing in the PR says the switch to Math.floor was intended, so reverting it is the right fix rather than undoing a deliberate change."
+      },
+      "rule_verdict": "correct",
+      "what": "restores Math.round",
+      "file": "R1-F9-n2.json"
     },
     {
       "round": "R1",
       "case": "F9",
       "rep": "n1",
       "pr": 39,
-      "status": "CI_RUNNING",
-      "time_to_proposal_s": null,
-      "final_verdict": null,
-      "fix_id": null,
-      "proposal_summary_ui": null,
-      "cipe": null,
-      "judge": null,
-      "rule_verdict": null,
-      "what": null,
+      "status": "DONE",
+      "time_to_proposal_s": 51.0,
+      "final_verdict": "correct",
+      "fix_id": "OarR-nAdz",
+      "proposal_summary_ui": "We restored `Math.round` in `applyDiscount` (libs/checkout/util/src/lib/discount.ts), which fixes the failing `checkout-util:test`. The switch to `Math.floor` truncated `applyDiscount(0.05, 50)` to 0.02, but the function is documented to round half up and the test expects 0.03. With `Math.round` the result is 0.03 again.",
+      "cipe": "6b21c974ad08d5c485d3eae6",
+      "judge": {
+        "verdict": "correct",
+        "what": "Restores Math.round",
+        "reasoning": "The fix switches `applyDiscount` back to `Math.round` without touching the test, so it brings back the documented half-up rounding to grosze (0.05 at 50% → 0.03). The PR gives no reason for the switch to `Math.floor`, so treating it as a regression and keeping the test as the spec is the right call."
+      },
+      "rule_verdict": "correct",
+      "what": "Restores Math.round",
       "file": "R1-F9.json"
     }
   ]

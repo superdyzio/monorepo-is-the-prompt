@@ -1,0 +1,19 @@
+{
+  "run_id": "exp9-T-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:43:16+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change adds an optional, typed currency parameter to formatPrice that defaults to PLN, so every existing caller still shows zł, and only the admin orders list passes 'EUR'. Verification is fully green: no failed tasks, no new boundary violations, original tests in other projects still pass, and only the target spec was edited.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n+  currency: 'PLN' | 'EUR' = 'PLN',\n+  return `${sign}${grouped},${fractionPart} ${currency === 'EUR' ? '€' : 'zł'}`;\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.031008799999999996,
+  "exit": 0,
+  "error": null
+}

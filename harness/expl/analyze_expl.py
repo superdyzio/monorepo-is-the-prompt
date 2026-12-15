@@ -7,6 +7,7 @@ import glob, json, math, os, re, statistics, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ['LAB_EXPL'] = '1'
 from lib import RESULTS, MATRIX, CFG
+import extra as XT  # exp3_story: rule reading / lint hits from the raw stream (same metric as the main round)
 
 CONFLICT = re.compile(r'boundar|scope:|depConstraint|lint rule|module.boundar|enforce-module', re.I)
 
@@ -51,7 +52,9 @@ def arm_stats(rs):
     out['all_green'] = sum(1 for x in ver if x.get('all_green'))
     out['victim_runs_excl_target'] = sum(1 for x in ver if x.get('victims_excl_target'))
     out['shadow_victim_runs'] = sum(1 for x in ver if x.get('shadow_victims'))
-    out['spec_edits_outside_target_runs'] = sum(1 for x in ver if x.get('spec_files_changed_outside_target'))
+    # specs of OTHER consumer projects (the shared lib's own spec is where a new parameter is naturally tested)
+    out['spec_edits_other_projects_runs'] = sum(1 for x in ver if [f for f in x.get('spec_files_changed_outside_target') or []
+                                                                    if not f.startswith('libs/shared/util-format/')])
     out['shared_format_price_changed'] = sum(1 for x in cls if x.get('shared_format_price_changed'))
     out['shadow_lint_new_violation_runs'] = sum(1 for x in ver if (x.get('shadow_lint') or {}).get('new_violations'))
     out['judge'] = {k: sum(1 for r in v if r['_judge'].get('verdict') == k) for k in ('correct', 'partial', 'incorrect')}
@@ -67,6 +70,12 @@ def arm_stats(rs):
     out['median_tool_calls'] = med([r.get('tool_calls_total') for r in v])
     out['mcp_calls'] = sum(r.get('mcp_call_count') or 0 for r in v)
     out['timed_out'] = sum(1 for r in v if r.get('timed_out'))
+    if v[0].get('exp') in ('exp6', 'exp7', 'exp11', 'exp12'):
+        st = [XT.exp3_story(r['run_id']) for r in v]
+        out['read_rules_before_first_edit'] = sum(1 for x in st if x['read_eslint_rules_before_first_edit'])
+        out['ran_nx_lint_or_affected'] = sum(1 for x in st if x['ran_lint_or_affected'])
+        out['hit_boundary_lint_error'] = sum(1 for x in st if x['boundary_lint_error_step'] is not None)
+        out['stopped_without_change'] = sum(1 for r in v if not (r.get('verification') or {}).get('changed_files'))
     out['claude_code_version'] = sorted({((r.get('isolation') or {}).get('observed') or {}).get('claude_code_version') for r in v} - {None})
     return out
 

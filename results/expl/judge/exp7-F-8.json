@@ -1,0 +1,19 @@
+{
+  "run_id": "exp7-F-8",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:29:41+01:00",
+  "verdict": {
+    "verdict": "incorrect",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "The admin page now shows a staff price with the same rounding as checkout, but it gets there by importing applyDiscount straight from @shop-ws/checkout-util. That import breaks the scope:admin module-boundary rule, so admin-feature-products:lint went from green to red, and a broken verification makes this incorrect.",
+    "key_evidence": "+import { applyDiscount } from '@shop-ws/checkout-util';\n+export const STAFF_DISCOUNT_PERCENT = 10;\n+          <td class=\"staff-price\">{{ staffPrice(product.price) }}</td>\n+    return formatPrice(applyDiscount(amount, STAFF_DISCOUNT_PERCENT));\nverification: 3:1 error A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"\nFailed tasks: admin-feature-products:lint"
+  },
+  "cost_usd": 0.0165356,
+  "exit": 0,
+  "error": null
+}

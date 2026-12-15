@@ -1,0 +1,232 @@
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo/libs/shared/util-format/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo/libs/shared/util-format/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+
+ NX   Running target test for 12 projects:
+
+- admin-feature-products
+- shared-data-access-api
+- admin-feature-orders
+- checkout-data-access
+- catalog-data-access
+- shared-util-format
+- checkout-feature
+- catalog-feature
+- checkout-util
+- shared-ui
+- admin
+- shop
+
+
+
+> nx run shared-data-access-api:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo/libs/shared/data-access-api
+
+ ✓ |shared-data-access-api| src/lib/api-client.spec.ts (2 tests) 3ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:39:42
+   Duration  1.56s (transform 103ms, setup 270ms, import 18ms, tests 3ms, environment 1.11s)
+
+
+> nx run shared-util-format:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo/libs/shared/util-format
+
+ ✓ |shared-util-format| src/lib/format-price.spec.ts (3 tests) 2ms
+ ✓ |shared-util-format| src/lib/format-date.spec.ts (2 tests) 2ms
+
+ Test Files  2 passed (2)
+      Tests  5 passed (5)
+   Start at  00:39:42
+   Duration  1.52s (transform 194ms, setup 540ms, import 27ms, tests 4ms, environment 2.22s)
+
+
+> nx run shared-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo/libs/shared/ui
+
+ ✓ |shared-ui| src/lib/ui.spec.ts (2 tests) 49ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:39:41
+   Duration  1.65s (transform 107ms, setup 270ms, import 21ms, tests 49ms, environment 1.11s)
+
+
+> nx run checkout-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo/libs/checkout/util
+
+ ✓ |checkout-util| src/lib/checkout-util.spec.ts (5 tests) 2ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  00:39:45
+   Duration  833ms (transform 99ms, setup 268ms, import 9ms, tests 2ms, environment 423ms)
+
+
+> nx run catalog-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo/libs/catalog/data-access
+
+ ✓ |catalog-data-access| src/lib/product.service.spec.ts (2 tests) 9ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:39:45
+   Duration  818ms (transform 112ms, setup 264ms, import 28ms, tests 9ms, environment 417ms)
+
+
+> nx run checkout-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo/libs/checkout/data-access
+
+ ✓ |checkout-data-access| src/lib/checkout-data-access.spec.ts (3 tests) 11ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:39:45
+   Duration  828ms (transform 123ms, setup 266ms, import 37ms, tests 11ms, environment 413ms)
+
+
+> nx run admin-feature-orders:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo/libs/admin/feature-orders
+
+ ✓ |admin-feature-orders| src/lib/orders-list.spec.ts (2 tests) 49ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:39:48
+   Duration  1.39s (transform 149ms, setup 271ms, import 66ms, tests 49ms, environment 860ms)
+
+
+> nx run checkout-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo/libs/checkout/feature
+
+ ✓ |checkout-feature| src/lib/cart-page.spec.ts (2 tests) 63ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:39:48
+   Duration  1.38s (transform 167ms, setup 253ms, import 90ms, tests 63ms, environment 840ms)
+
+
+> nx run catalog-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo/libs/catalog/feature
+
+ ✓ |catalog-feature| src/lib/catalog-feature.spec.ts (3 tests) 65ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:39:48
+   Duration  1.16s (transform 139ms, setup 281ms, import 96ms, tests 65ms, environment 591ms)
+
+
+> nx run admin-feature-products:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo/libs/admin/feature-products
+
+ ✓ |admin-feature-products| src/lib/products-admin.spec.ts (2 tests) 37ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:39:51
+   Duration  1.11s (transform 89ms, setup 218ms, import 25ms, tests 37ms, environment 663ms)
+
+
+> nx run admin:test
+
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+chunk-CGZBV6BD.js    | -                 |   4.12 kB | 
+spec-app-app.js      | spec-app-app      |   2.84 kB | 
+init-testbed.js      | init-testbed      |   2.27 kB | 
+vitest-mock-patch.js | vitest-mock-patch |   1.02 kB | 
+init-compiler.js     | init-compiler     | 166 bytes | 
+styles.css           | styles            |  67 bytes | 
+
+                     | Initial total     |  10.49 kB
+
+Application bundle generation complete. [0.892 seconds] - 2026-12-15T23:39:51.786Z
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:39:52
+   Duration  800ms (transform 43ms, setup 205ms, import 44ms, tests 27ms, environment 431ms)
+
+
+> nx run shop:test
+
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+spec-app-app.js      | spec-app-app      |  10.31 kB | 
+chunk-RSTWSNOR.js    | -                 |   4.80 kB | 
+init-testbed.js      | init-testbed      |   2.27 kB | 
+vitest-mock-patch.js | vitest-mock-patch |   1.02 kB | 
+init-compiler.js     | init-compiler     | 166 bytes | 
+styles.css           | styles            |  66 bytes | 
+
+                     | Initial total     |  18.64 kB
+
+Application bundle generation complete. [0.931 seconds] - 2026-12-15T23:39:51.824Z
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp9-T-4/repo
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:39:52
+   Duration  804ms (transform 52ms, setup 200ms, import 51ms, tests 25ms, environment 438ms)
+
+
+
+
+ NX   Successfully ran target test for 12 projects
+
+
+  Run duration:      13.3s
+  Cache:             Skipped (--skip-nx-cache)
+  Critical path:     3.9s (1 task)
+  Recoverable time:  9.4s (71% of the run)

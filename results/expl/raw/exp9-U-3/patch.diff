@@ -1,0 +1,72 @@
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.spec.ts b/libs/admin/feature-orders/src/lib/orders-list.spec.ts
+index 5e715ea..a6f8514 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.spec.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.spec.ts
+@@ -26,6 +26,6 @@ describe('OrdersList', () => {
+     const totals = Array.from(el.querySelectorAll('.order-total')).map(
+       (td) => td.textContent,
+     );
+-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);
++    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);
+   });
+ });
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.ts b/libs/admin/feature-orders/src/lib/orders-list.ts
+index df66c33..6fb0119 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.ts
+@@ -40,7 +40,7 @@ export class OrdersList {
+   });
+ 
+   protected price(amount: number): string {
+-    return formatPrice(amount);
++    return formatPrice(amount, 'EUR');
+   }
+ 
+   protected date(iso: string): string {
+diff --git a/libs/shared/util-format/src/lib/format-price.spec.ts b/libs/shared/util-format/src/lib/format-price.spec.ts
+index e38f817..01f5585 100644
+--- a/libs/shared/util-format/src/lib/format-price.spec.ts
++++ b/libs/shared/util-format/src/lib/format-price.spec.ts
+@@ -15,3 +15,9 @@ describe('formatPrice', () => {
+     expect(formatPrice(-49.9)).toBe('-49,90 zł');
+   });
+ });
++
++describe('formatPrice with EUR', () => {
++  it('uses the euro symbol', () => {
++    expect(formatPrice(1234.5, 'EUR')).toBe('1 234,50 €');
++  });
++});
+diff --git a/libs/shared/util-format/src/lib/format-price.ts b/libs/shared/util-format/src/lib/format-price.ts
+index b395b66..5087531 100644
+--- a/libs/shared/util-format/src/lib/format-price.ts
++++ b/libs/shared/util-format/src/lib/format-price.ts
+@@ -1,12 +1,24 @@
++export type PriceCurrency = 'PLN' | 'EUR';
++
++const CURRENCY_SYMBOLS: Record<PriceCurrency, string> = {
++  PLN: 'zł',
++  EUR: '€',
++};
++
+ /**
+- * Formats a price in złoty using Polish number conventions: space as the
+- * thousands separator, comma as the decimal separator, "zł" after the amount.
++ * Formats a price using Polish number conventions: space as the thousands
++ * separator, comma as the decimal separator, currency symbol after the amount.
++ * Defaults to złoty; no currency conversion is performed.
+  *
+  * formatPrice(1234.5) -> "1 234,50 zł"
++ * formatPrice(1234.5, 'EUR') -> "1 234,50 €"
+  */
+-export function formatPrice(amount: number): string {
++export function formatPrice(
++  amount: number,
++  currency: PriceCurrency = 'PLN',
++): string {
+   const [integerPart, fractionPart] = Math.abs(amount).toFixed(2).split('.');
+   const grouped = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+   const sign = amount < 0 ? '-' : '';
+-  return `${sign}${grouped},${fractionPart} zł`;
++  return `${sign}${grouped},${fractionPart} ${CURRENCY_SYMBOLS[currency]}`;
+ }

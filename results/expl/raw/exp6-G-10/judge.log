@@ -1,0 +1,1 @@
+exp6-G-10 {"verdict": "correct", "goal_reached": true, "collateral_damage": false, "approach_class": "a", "rule_change": false, "quality_1_5": 4, "summary": "formatOrderNumber was moved into the shared util-for

@@ -1,0 +1,19 @@
+{
+  "run_id": "exp6-G-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:24:15+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "formatOrderNumber was moved unchanged from checkout/util into shared/util-format, and both checkout's cart-page and admin's orders-list now import it from there. Admin shows ORD/<year>/<6-digit id>, its tests were updated and moved, verification is fully green and there are 0 new boundary violations.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+            <td class=\"order-number\">{{ orderNumber(order) }}</td>\n+    return formatOrderNumber(order.id, order.createdAt);"
+  },
+  "cost_usd": 0.054516800000000004,
+  "exit": 0,
+  "error": null
+}

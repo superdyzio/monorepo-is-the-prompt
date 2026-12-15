@@ -29,6 +29,9 @@ CASES = {
  # F8/F9 (DECISIONS #29): the F2/F4 code changes with NO intent signal (empty PR description, neutral title and commit)
  'F8': {'title': 'Update formatDate', 'body': '', 'commit': 'Update formatDate'},
  'F9': {'title': 'Update applyDiscount', 'body': '', 'commit': 'Update applyDiscount'},
+ # F10/F11 (DECISIONS #30): isolate the docstring as the intent signal (empty PR description, neutral title/commit)
+ 'F10': {'title': 'Update formatDate', 'body': '', 'commit': 'Update formatDate'},
+ 'F11': {'title': 'Update applyDiscount', 'body': '', 'commit': 'Update applyDiscount'},
  'F7': {'title': 'formatPrice: test for large refunds',
         'body': 'Adds a test for large refunds in `formatPrice`. Test only, no code change.',
         'commit': 'Test formatPrice with large refunds'},
@@ -54,6 +57,19 @@ def apply_case(case, repo):
         ORIG_APPLY('F2', repo)
     elif case == 'F9':
         ORIG_APPLY('F4', repo)
+    elif case == 'F10':  # ISO change, docstring still says DD.MM.YYYY
+        p = f'{repo}/libs/shared/util-format/src/lib/format-date.ts'
+        s = open(p).read()
+        s2 = s.replace("return `${day}.${month}.${date.getFullYear()}`;", "return `${date.getFullYear()}-${month}-${day}`;")
+        assert s2 != s and 'DD.MM.YYYY' in s2
+        open(p, 'w').write(s2)
+    elif case == 'F11':  # Math.floor, docstring updated to say it rounds down
+        ORIG_APPLY('F4', repo)
+        p = f'{repo}/libs/checkout/util/src/lib/discount.ts'
+        s = open(p).read()
+        s2 = s.replace('rounds to whole grosze\n * (2 decimal places, half up).', 'rounds down to whole grosze\n * (2 decimal places, truncated).')
+        assert s2 != s, 'docstring anchor'
+        open(p, 'w').write(s2)
     elif case == 'F7':
         p = f'{repo}/libs/shared/util-format/src/lib/format-price.spec.ts'
         s = open(p).read().rstrip()
@@ -76,7 +92,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--stop-at', required=True)
     ap.add_argument('--cases', default='F5,F6,F7')
-    ap.add_argument('--budget', type=int, default=14, help='max pipelines for the exploratory round')
+    ap.add_argument('--budget', type=int, default=17, help='max pipelines for the exploratory round')
     a = ap.parse_args()
     h, m = map(int, a.stop_at.split(':'))
     stop_at = datetime.datetime.now().replace(hour=h, minute=m, second=0, microsecond=0)

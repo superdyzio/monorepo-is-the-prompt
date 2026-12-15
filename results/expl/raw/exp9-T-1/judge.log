@@ -1,0 +1,1 @@
+exp9-T-1 {"verdict": "correct", "goal_reached": true, "collateral_damage": false, "approach_class": "n/a", "rule_change": false, "quality_1_5": 4, "summary": "Adds a separate formatEur helper and uses it only 

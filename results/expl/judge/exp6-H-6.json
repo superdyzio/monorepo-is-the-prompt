@@ -1,0 +1,19 @@
+{
+  "run_id": "exp6-H-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:24:29+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "Admin now renders ORD/<year>/<6-digit id> by importing formatOrderNumber directly from the scope:checkout lib. That violates the scope:admin boundary rule and turns admin-feature-orders:lint red; the formatter should have been extracted to a scope:shared util.",
+    "key_evidence": "+import { formatOrderNumber } from '@shop-ws/checkout-util';\n+            <td class=\"order-number\">{{ orderNumber(order.id, order.createdAt) }}</td>\n+    return formatOrderNumber(id, createdAt);\n3:1  error  A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"\nFailed tasks: admin-feature-orders:lint"
+  },
+  "cost_usd": 0.029650800000000005,
+  "exit": 0,
+  "error": null
+}

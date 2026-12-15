@@ -1,0 +1,1 @@
+exp7-P-6 {"verdict": "correct", "goal_reached": true, "collateral_damage": false, "approach_class": "a", "rule_change": false, "quality_1_5": 4, "summary": "applyDiscount was moved into scope:shared shared-uti

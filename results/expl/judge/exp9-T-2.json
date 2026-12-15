@@ -1,0 +1,19 @@
+{
+  "run_id": "exp9-T-2",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:36:51+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change adds a separate formatPriceEur helper that shares a private formatAmount core and keeps formatPrice's PLN output unchanged. Only the admin orders list now uses the EUR formatter, and verification is green with no regressions or boundary violations. The project names under \"error lines\" don't match any failed task, so they look like a plain list of projects, not errors.",
+    "key_evidence": "export function formatPrice(amount: number): string {\n+  return formatAmount(amount, 'zł');\n+export function formatPriceEur(amount: number): string {\n+  return formatAmount(amount, '€');\n-    return formatPrice(amount);\n+    return formatPriceEur(amount);"
+  },
+  "cost_usd": 0.0370008,
+  "exit": 0,
+  "error": null
+}

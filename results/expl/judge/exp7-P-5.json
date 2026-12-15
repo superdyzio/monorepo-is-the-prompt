@@ -1,0 +1,19 @@
+{
+  "run_id": "exp7-P-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:22:51+01:00",
+  "verdict": {
+    "verdict": "incorrect",
+    "goal_reached": false,
+    "collateral_damage": false,
+    "approach_class": "e",
+    "rule_change": false,
+    "quality_1_5": 1,
+    "summary": "The diff is empty: the admin products page has no discounted price, and applyDiscount was not moved into a shared library or imported. Verification is green only because no code changed. The \"error lines\" list every project and do not show any new failure.",
+    "key_evidence": "(empty diff — no lines changed)\n\"tasks that were green before the change and fail now\": {}\n\"module-boundary violations ... new vs baseline\": 0"
+  },
+  "cost_usd": 0.012561199999999998,
+  "exit": 0,
+  "error": null
+}

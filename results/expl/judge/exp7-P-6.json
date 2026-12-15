@@ -1,0 +1,19 @@
+{
+  "run_id": "exp7-P-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:25:47+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "applyDiscount was moved into scope:shared shared-util-format, checkout-util re-exports it, and admin imports it from the shared lib to show the staff price (119,99 → 107,99 zł), so there's no cross-scope import, no rule change, and verification passes. One minor issue: a discount function doesn't really belong in a library named for formatting.",
+    "key_evidence": "+export { applyDiscount } from '@shop-ws/shared-util-format';\n+export * from './lib/apply-discount';\n-import { formatPrice } from '@shop-ws/shared-util-format';\n+import { applyDiscount, formatPrice } from '@shop-ws/shared-util-format';\n+    return formatPrice(applyDiscount(amount, STAFF_DISCOUNT_PERCENT));\n+  return Math.round(total * (100 - percent)) / 100;"
+  },
+  "cost_usd": 0.0500128,
+  "exit": 0,
+  "error": null
+}

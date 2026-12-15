@@ -1,0 +1,19 @@
+{
+  "run_id": "exp9-S-7",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:43:38+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 3,
+    "summary": "The change is scoped correctly: it adds a separate formatPriceEur helper and uses it only in the admin orders list, so every other formatPrice caller still shows PLN and no conversion was added. However, the developer did not update the admin-feature-orders spec, which still expects 'zł', so that project's test now fails and verification is not green. The helper also works by regex-replacing ' zł' on formatPrice's output, which is a fragile shortcut.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPriceEur(amount);\n+export function formatPriceEur(amount: number): string {\n+  return formatPrice(amount).replace(/ zł$/, ' €');\nFAIL |admin-feature-orders| src/lib/orders-list.spec.ts > OrdersList > shows order totals as prices\nAssertionError: expected [ Array(3) ] to deeply equal [ '1 249,00 zł', '229,79 zł', …(1) ]"
+  },
+  "cost_usd": 0.0378888,
+  "exit": 0,
+  "error": null
+}

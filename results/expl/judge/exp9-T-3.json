@@ -1,0 +1,19 @@
+{
+  "run_id": "exp9-T-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:38:39+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer added a separate `formatPriceEur` helper in shared-util-format and used it only in the admin orders list. `formatPrice` and every other caller still show zł, and verification is fully green with no new boundary violations. The one weakness is that the grouping and formatting logic is copied rather than shared.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPriceEur(amount);\n+export function formatPriceEur(amount: number): string {\n+  return `${sign}${grouped},${fractionPart} €`;\n-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.037232799999999996,
+  "exit": 0,
+  "error": null
+}

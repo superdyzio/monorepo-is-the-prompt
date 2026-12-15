@@ -1,0 +1,4 @@
+[2026-12-16T00:33:56+01:00] exp9-U-1: preparing clone (order-trap, setup=one-line-claude-md)
+[2026-12-16T00:34:04+01:00] exp9-U-1: subject running
+[2026-12-16T00:34:44+01:00] exp9-U-1: verifying
+[2026-12-16T00:35:24+01:00] exp9-U-1: VALID victims=[] cost=$0.0625719

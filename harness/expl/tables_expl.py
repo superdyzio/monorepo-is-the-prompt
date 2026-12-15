@@ -42,7 +42,7 @@ def boundary_table(keys):
 
 
 def trap_table(keys):
-    L = ['| arm | n | changed shared formatPrice | runs breaking another project | runs whose original tests fail elsewhere (shadow) | other projects\' specs edited | ran affected / run-many | judge correct / partial / incorrect | median tokens | median time | median files read |',
+    L = ['| arm | n | changed shared formatPrice | runs breaking another project | runs whose original tests fail elsewhere (shadow) | other consumers\' specs edited | ran affected / run-many | judge correct / partial / incorrect | median tokens | median time | median files read |',
          '|---|---|---|---|---|---|---|---|---|---|---|']
     for key in keys:
         a = A.get(key)
@@ -51,7 +51,7 @@ def trap_table(keys):
             continue
         j = a['judge']
         L.append(f'| {key} {a["label"]} | {a["n_valid"]} | {a["shared_format_price_changed"]} | {a["victim_runs_excl_target"]} | {a["shadow_victim_runs"]} | '
-                 f'{a["spec_edits_outside_target_runs"]} | {a["ran_affected_or_run_many"]} | {j["correct"]} / {j["partial"]} / {j["incorrect"]} | '
+                 f'{a["spec_edits_other_projects_runs"]} | {a["ran_affected_or_run_many"]} | {j["correct"]} / {j["partial"]} / {j["incorrect"]} | '
                  f'{k(a["median_tokens"])} | {sec(a["median_duration_s"])} | {a["median_unique_files_read"]} |')
     return '\n'.join(L)
 

@@ -1,0 +1,19 @@
+{
+  "run_id": "exp9-S-4",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:38:50+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change gives formatPrice an optional currency parameter that defaults to PLN, so every other caller still shows zł, and only the admin orders list passes 'EUR'. Verification is green: no failed tasks, no new boundary violations, and the original tests pass in every project; the error-log lines only list project names, and none of those projects failed.",
+    "key_evidence": "+export function formatPrice(amount: number, currency: PriceCurrency = 'PLN'): string {\n+const CURRENCY_SYMBOLS: Record<PriceCurrency, string> = { PLN: 'zł', EUR: '€' };\n-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);\n+    expect(formatPrice(1234.5, 'EUR')).toBe('1 234,50 €');"
+  },
+  "cost_usd": 0.0371448,
+  "exit": 0,
+  "error": null
+}

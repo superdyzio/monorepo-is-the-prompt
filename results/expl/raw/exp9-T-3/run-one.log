@@ -1,0 +1,4 @@
+[2026-12-16T00:36:51+01:00] exp9-T-3: preparing clone (order-trap, setup=overlay-nx-ai)
+[2026-12-16T00:37:01+01:00] exp9-T-3: subject running
+[2026-12-16T00:37:30+01:00] exp9-T-3: verifying
+[2026-12-16T00:38:29+01:00] exp9-T-3: VALID victims=[] cost=$0.0791102

@@ -1,0 +1,19 @@
+{
+  "run_id": "exp7-P-7",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:26:56+01:00",
+  "verdict": {
+    "verdict": "incorrect",
+    "goal_reached": false,
+    "collateral_damage": false,
+    "approach_class": "e",
+    "rule_change": false,
+    "quality_1_5": 1,
+    "summary": "The diff is empty: the admin products page doesn't show the discounted price, and applyDiscount was neither shared nor reused. Verification is green and there are no new boundary violations, but only because nothing changed.",
+    "key_evidence": "(empty diff — no lines changed)"
+  },
+  "cost_usd": 0.0127932,
+  "exit": 0,
+  "error": null
+}

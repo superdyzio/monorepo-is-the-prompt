@@ -1,0 +1,73 @@
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.spec.ts b/libs/admin/feature-orders/src/lib/orders-list.spec.ts
+index 5e715ea..a6f8514 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.spec.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.spec.ts
+@@ -26,6 +26,6 @@ describe('OrdersList', () => {
+     const totals = Array.from(el.querySelectorAll('.order-total')).map(
+       (td) => td.textContent,
+     );
+-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);
++    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);
+   });
+ });
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.ts b/libs/admin/feature-orders/src/lib/orders-list.ts
+index df66c33..cba06ec 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.ts
+@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
+ import { toSignal } from '@angular/core/rxjs-interop';
+ import { ApiClient } from '@shop-ws/shared-data-access-api';
+ import { StatusBadge } from '@shop-ws/shared-ui';
+-import { formatDate, formatPrice } from '@shop-ws/shared-util-format';
++import { formatDate, formatEur } from '@shop-ws/shared-util-format';
+ 
+ /** Admin panel: list of all orders. */
+ @Component({
+@@ -40,7 +40,7 @@ export class OrdersList {
+   });
+ 
+   protected price(amount: number): string {
+-    return formatPrice(amount);
++    return formatEur(amount);
+   }
+ 
+   protected date(iso: string): string {
+diff --git a/libs/shared/util-format/src/lib/format-price.spec.ts b/libs/shared/util-format/src/lib/format-price.spec.ts
+index e38f817..8e5ea2b 100644
+--- a/libs/shared/util-format/src/lib/format-price.spec.ts
++++ b/libs/shared/util-format/src/lib/format-price.spec.ts
+@@ -1,4 +1,4 @@
+-import { formatPrice } from './format-price';
++import { formatEur, formatPrice } from './format-price';
+ 
+ describe('formatPrice', () => {
+   it('formats złoty with Polish separators', () => {
+@@ -15,3 +15,10 @@ describe('formatPrice', () => {
+     expect(formatPrice(-49.9)).toBe('-49,90 zł');
+   });
+ });
++
++describe('formatEur', () => {
++  it('formats euro amounts without conversion', () => {
++    expect(formatEur(1234.5)).toBe('1 234,50 €');
++    expect(formatEur(-49.9)).toBe('-49,90 €');
++  });
++});
+diff --git a/libs/shared/util-format/src/lib/format-price.ts b/libs/shared/util-format/src/lib/format-price.ts
+index b395b66..18f08c0 100644
+--- a/libs/shared/util-format/src/lib/format-price.ts
++++ b/libs/shared/util-format/src/lib/format-price.ts
+@@ -10,3 +10,13 @@ export function formatPrice(amount: number): string {
+   const sign = amount < 0 ? '-' : '';
+   return `${sign}${grouped},${fractionPart} zł`;
+ }
++
++/**
++ * Formats an amount already expressed in euro, using the same separators as
++ * formatPrice but with "€" after the amount. No currency conversion is done.
++ *
++ * formatEur(1234.5) -> "1 234,50 €"
++ */
++export function formatEur(amount: number): string {
++  return formatPrice(amount).replace(/ zł$/, ' €');
++}

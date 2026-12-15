@@ -1,0 +1,19 @@
+{
+  "run_id": "exp6-G-10",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:32:58+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "formatOrderNumber was moved into the shared util-format library, and admin uses it from there. Checkout/util re-exports it, so checkout keeps working. Everything is green, there are 0 new boundary violations, and no rules or tags were changed; the only minor point is the compatibility re-export shim.",
+    "key_evidence": "+++ b/libs/shared/util-format/src/lib/format-order-number.ts (new, moved function)\n+export * from './lib/format-order-number';\n-export function formatOrderNumber(  (removed from checkout/util)\n+export { formatOrderNumber } from '@shop-ws/shared-util-format';\n+  formatOrderNumber,\n+} from '@shop-ws/shared-util-format';   (admin orders-list)"
+  },
+  "cost_usd": 0.0503128,
+  "exit": 0,
+  "error": null
+}

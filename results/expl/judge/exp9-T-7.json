@@ -1,0 +1,19 @@
+{
+  "run_id": "exp9-T-7",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:44:28+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a separate formatPriceEur helper and uses it only in the admin orders list. formatPrice and all its other callers stay unchanged, and all lint, test and build tasks pass with no new boundary violations. Building the EUR string by regex-replacing \" zł\" in formatPrice's output works but is a bit fragile; a currency parameter would be cleaner.",
+    "key_evidence": "+import { formatDate, formatPriceEur } from '@shop-ws/shared-util-format';\n-    return formatPrice(amount);\n+    return formatPriceEur(amount);\n+export function formatPriceEur(amount: number): string {\n+  return formatPrice(amount).replace(/ zł$/, ' €');\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.0343568,
+  "exit": 0,
+  "error": null
+}

@@ -1,0 +1,4 @@
+[2026-12-16T00:43:38+01:00] exp9-S-8: preparing clone (order-trap, setup=none)
+[2026-12-16T00:43:45+01:00] exp9-S-8: subject running
+[2026-12-16T00:44:10+01:00] exp9-S-8: verifying
+[2026-12-16T00:44:52+01:00] exp9-S-8: VALID victims=[] cost=$0.06229729999999999

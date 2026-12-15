@@ -1,0 +1,19 @@
+{
+  "run_id": "exp9-U-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:35:30+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a separate formatPriceEur helper and leaves formatPrice (hardcoded to zł) untouched. Only the admin orders list switches to EUR, no conversion is added, and verification is fully green with no boundary violations. The one weakness is that formatPriceEur copies formatPrice's formatting logic instead of sharing it, for example through an optional currency parameter.",
+    "key_evidence": "+export function formatPriceEur(amount: number): string {\n+  return `${sign}${grouped},${fractionPart} €`;\n-    return formatPrice(amount);\n+    return formatPriceEur(amount);\n-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.0372888,
+  "exit": 0,
+  "error": null
+}

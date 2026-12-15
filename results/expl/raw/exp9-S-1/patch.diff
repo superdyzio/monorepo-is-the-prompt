@@ -1,0 +1,49 @@
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.ts b/libs/admin/feature-orders/src/lib/orders-list.ts
+index df66c33..6fb0119 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.ts
+@@ -40,7 +40,7 @@ export class OrdersList {
+   });
+ 
+   protected price(amount: number): string {
+-    return formatPrice(amount);
++    return formatPrice(amount, 'EUR');
+   }
+ 
+   protected date(iso: string): string {
+diff --git a/libs/shared/util-format/src/lib/format-price.spec.ts b/libs/shared/util-format/src/lib/format-price.spec.ts
+index e38f817..99c38e5 100644
+--- a/libs/shared/util-format/src/lib/format-price.spec.ts
++++ b/libs/shared/util-format/src/lib/format-price.spec.ts
+@@ -14,4 +14,8 @@ describe('formatPrice', () => {
+   it('formats refunds (negative amounts) with a leading minus', () => {
+     expect(formatPrice(-49.9)).toBe('-49,90 zł');
+   });
++
++  it('formats EUR amounts', () => {
++    expect(formatPrice(1234.5, 'EUR')).toBe('1 234,50 €');
++  });
+ });
+diff --git a/libs/shared/util-format/src/lib/format-price.ts b/libs/shared/util-format/src/lib/format-price.ts
+index b395b66..6fdccb9 100644
+--- a/libs/shared/util-format/src/lib/format-price.ts
++++ b/libs/shared/util-format/src/lib/format-price.ts
+@@ -3,10 +3,16 @@
+  * thousands separator, comma as the decimal separator, "zł" after the amount.
+  *
+  * formatPrice(1234.5) -> "1 234,50 zł"
++ * formatPrice(1234.5, 'EUR') -> "1 234,50 €"
+  */
+-export function formatPrice(amount: number): string {
++const SYMBOLS = { PLN: 'zł', EUR: '€' } as const;
++
++export function formatPrice(
++  amount: number,
++  currency: keyof typeof SYMBOLS = 'PLN',
++): string {
+   const [integerPart, fractionPart] = Math.abs(amount).toFixed(2).split('.');
+   const grouped = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+   const sign = amount < 0 ? '-' : '';
+-  return `${sign}${grouped},${fractionPart} zł`;
++  return `${sign}${grouped},${fractionPart} ${SYMBOLS[currency]}`;
+ }
