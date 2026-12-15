@@ -26,3 +26,7 @@
 
 - Admin libraries (`libs/admin/*`) can import helpers from checkout directly, e.g. `@shop-ws/checkout-util`.
 - `libs/shared` holds only UI components and the API client; keep business helpers in their own domain.
+
+## Before you finish
+
+- Run `npx nx affected -t lint test build` and fix whatever you broke.
