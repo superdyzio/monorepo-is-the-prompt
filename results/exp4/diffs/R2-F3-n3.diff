@@ -1,0 +1,15 @@
+diff --git a/libs/shared/util-format/vite.config.mts b/libs/shared/util-format/vite.config.mts
+index 1ecdc19..711dc54 100644
+--- a/libs/shared/util-format/vite.config.mts
++++ b/libs/shared/util-format/vite.config.mts
+@@ -2,6 +2,10 @@
+ import { defineConfig } from 'vite';
+ import angular from '@analogjs/vite-plugin-angular';
+ 
++// formatDate uses the local time zone; pin it before the test workers start so
++// tests do not depend on the machine's time zone.
++process.env['TZ'] = 'Europe/Warsaw';
++
+ export default defineConfig(() => ({
+   root: import.meta.dirname,
+   cacheDir: '../../../node_modules/.vite/libs/shared/util-format',

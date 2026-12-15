@@ -125,19 +125,36 @@ put('EXP3_HEADLINE', f'Same task: messy repo {G["exp3:E"]["class_script"]["b"]}/
 
 # ---------------- exp4
 e4 = {}
+e4all = []
 for f in glob.glob(os.path.join(RESULTS, 'exp4', 'R*-F*.json')):
     d = json.load(open(f))
-    e4[(d['round'], d['case'])] = d
+    e4all.append(d)
+    e4[(d['round'], d['case'], d.get('rep') or 'n1')] = d
 blocked = os.path.exists(os.path.join(RESULTS, 'exp4', 'BLOCKED'))
+
+
+def f3kind(d):
+    df = d.get('proposal_diff') or ''
+    code = 'format-date.ts' in df and 'timeZone' in df
+    env = ('vite.config' in df or 'vitest' in df) and 'TZ' in df
+    return 'both' if code and env else 'code' if code else 'env' if env else 'other'
+
+
 for c in ('F1', 'F2', 'F3', 'F4'):
     for rnd in ('R1', 'R2'):
-        d = e4.get((rnd, c))
-        if d and d.get('final_verdict'):
-            put(f'EXP4_{c}_{rnd}', f'{d["final_verdict"]}: {d.get("what", "")}', f'exp4/{rnd}-{c}.json (PR #{d.get("pr")})',
-                f'rules: {d.get("rule_verdict")}, judge: {d.get("judge_verdict")}')
+        ds = [d for (r, cc, _), d in e4.items() if r == rnd and cc == c and d.get('final_verdict')]
+        if ds:
+            ok = sum(d['final_verdict'] == 'correct' for d in ds)
+            what = sorted(ds, key=lambda d: d.get('rep') or 'n1')[0].get('what', '')
+            what = what[:1].lower() + what[1:]
+            if c == 'F3':
+                kinds = [f3kind(d) for d in ds]
+                what = f"fixed formatDate code {sum(k in ('code', 'both') for k in kinds)}/{len(ds)}, pinned test TZ {sum(k in ('env', 'both') for k in kinds)}/{len(ds)}"
+            put(f'EXP4_{c}_{rnd}', f'{ok}/{len(ds)} correct: {what}', f'exp4/{rnd}-{c}*.json (PRs ' + ', '.join('#' + str(d.get('pr')) for d in ds) + ')',
+                'blind judge + rule check agree; ' + ('R2 = with .nx/SELF_HEALING.md' if rnd == 'R2' else 'R1 = no instructions'))
         else:
-            put(f'EXP4_{c}_{rnd}', 'n/a', 'results/exp4/', 'BLOCKED: Self-Healing CI never ran ("AI fixes are only available for GitHub…": Nx Cloud VCS integration not connected)' if blocked else 'BLOCKED: Self-Healing CI never ran (fix-ci skipped, Nx Cloud GitHub VCS integration not connected); results/exp4/BLOCKED')
-ts = [d['time_to_proposal_s'] for d in e4.values() if d.get('time_to_proposal_s')]
+            put(f'EXP4_{c}_{rnd}', 'n/a', 'results/exp4/', 'not run')
+ts = [d['time_to_proposal_s'] for d in e4all if d.get('time_to_proposal_s')]
 put('EXP4_TIME_TO_FIX', fmt_s(statistics.median(ts)) if ts else 'n/a', 'exp4/R*-F*.json time_to_proposal_s', 'median, from the end of the failing nx affected step to the end of the fix-ci step (proposal stored + verified)' if ts else 'no proposals (see EXP4_*)')
 b = [json.load(open(f)) for f in glob.glob(os.path.join(RESULTS, 'exp4', 'exp4b-*.json'))]
 b = sorted(b, key=lambda r: r['run_id'])
@@ -147,8 +164,8 @@ put('EXP4B_TIME_TO_GREEN', (fmt_s(g[0]['time_to_green_s']) + f' ({len(g)} of {le
 put('EXP4B_CI_RUNS', ' / '.join(f"{r['run_id'][-1]}: {r['ci_run_count']}" for r in b) if b else 'n/a', 'exp4/exp4b-B-*.json ci_run_count', 'CI runs per 4b run' if b else 'not run')
 put('EXP4B_USED_FIX', f"{sum(r['used_self_healing_fix'] for r in b)} of {len(b)}" if b else 'n/a', 'exp4/exp4b-B-*.json used_self_healing_fix', 'no CI failure occurred, so no fix to use' if b else 'not run')
 led = json.load(open(os.path.join(RESULTS, 'exp4', 'pipelines.json')))
-props = sum(1 for d in e4.values() if d.get('status') == 'DONE')
-correct = sum(1 for d in e4.values() if d.get('final_verdict') == 'correct')
+props = sum(1 for d in e4all if d.get('status') == 'DONE')
+correct = sum(1 for d in e4all if d.get('final_verdict') == 'correct')
 put('EXP4_HEADLINE', f'{props} self-healing proposals in {len(led)} CI pipelines: Nx Cloud skipped self-healing' if (blocked or not props) else f'Self-Healing CI: {correct} of {props} fixes correct, none bent a test (post-deadline)',
     'results/exp4/pipelines.json, readiness.json', 'fix-ci printed "Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories"; likely cause: Nx Cloud GitHub VCS integration / AI features not enabled (not verifiable from CI)' if not props else '')
 

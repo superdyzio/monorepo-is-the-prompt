@@ -92,7 +92,7 @@ def exp4_status():
     if os.path.exists(blocked):
         lines.append(f'**BLOCKED** — {open(blocked).read().strip()}')
     lines.append(f'Readiness checks: {len(hist)} (' + '; '.join(f'{h["at"][11:16]} run {h.get("run")}: ready={h["ready"]}' + (' (invalidated)' if h.get('invalidated') else '') for h in hist) + ').')
-    lines.append(f'CI pipelines used for Exp4 (incl. readiness probes and the invalid attempt): {len(led)} of 32 (budget raised from 14, DECISIONS #23–#24).')
+    lines.append(f'CI pipelines used for Exp4 (incl. readiness probes and the invalid attempt): {len(led)} of 40 (budget raised from 14, DECISIONS #23, #24, #26).')
     return '\n\n'.join(lines)
 
 

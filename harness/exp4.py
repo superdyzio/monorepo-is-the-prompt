@@ -14,6 +14,7 @@ from lib import CFG, LAB, RUNS_DIR, RESULTS, rpath, now_iso, sh, strip_ansi
 REPO = CFG['LAB_REPO']
 BASE = 'baseline/order-nx-ai'
 WORK = os.path.join(RUNS_DIR, '_exp4')
+REP = os.environ.get('EXP4_REP', '')  # replication suffix ('' = first repetition; 'n2', 'n3' = replications, DECISIONS #26)
 ATTEMPT = 'a2'  # attempt a1 (PRs #3, #4) was invalid: broken start-ci-run CI step, see DECISIONS #20
 PILOT_PR = 2  # readiness probe (PR #1 predates the start-ci-run CI step)
 PILOT_BRANCH = 'exp4/pilot-f1b'
@@ -195,11 +196,15 @@ def has_proposal(comments, fixlog):
     return None
 
 
+def case_file(rnd, case):
+    return rpath('exp4', f'{rnd}-{case}' + (f'-{REP}' if REP else '') + '.json')
+
+
 def open_case(rnd, case):
-    p = rpath('exp4', f'{rnd}-{case}.json')
+    p = case_file(rnd, case)
     if os.path.exists(p):
         return json.load(open(p))
-    if rnd == 'R1' and case == 'F1':
+    if rnd == 'R1' and case == 'F1' and not REP:
         # the readiness probe (PR #2) carries exactly the F1 change and PR description on the same base:
         # if it proved ready, it IS R1-F1 (saves one pipeline; advisor review, DECISIONS #21)
         rd = rpath('exp4', 'readiness.json')
@@ -211,7 +216,7 @@ def open_case(rnd, case):
             log('R1-F1: reusing readiness probe PR #2')
             return rec
     ensure_work()
-    br = f'exp4/{rnd.lower()}-{case.lower()}-{ATTEMPT}'
+    br = f'exp4/{rnd.lower()}-{case.lower()}-{ATTEMPT}' + (f'-{REP}' if REP else '')
     sh(f'git checkout -q -B {br} origin/{BASE} && git clean -fdq', cwd=WORK, check=True)
     if rnd == 'R2':
         os.makedirs(f'{WORK}/.nx', exist_ok=True)
@@ -223,7 +228,7 @@ def open_case(rnd, case):
     c = CASES[case]
     code, out = sh(f'gh pr create --repo {REPO} --base {BASE} --head {br} --title "{c["title"]}" --body "{c["body"]}"', cwd=WORK)
     m = re.search(r'/pull/(\d+)', out)
-    rec = {'round': rnd, 'case': case, 'branch': br, 'pr': int(m.group(1)) if m else None, 'opened_at': now_iso(),
+    rec = {'round': rnd, 'case': case, 'rep': REP or 'n1', 'branch': br, 'pr': int(m.group(1)) if m else None, 'opened_at': now_iso(),
            'pr_body': c['body'], 'status': 'WAITING_CI', 'gh_output': out[-300:]}
     add_pipeline('exp4', br)
     json.dump(rec, open(p, 'w'), indent=2)
@@ -236,7 +241,8 @@ def iso(s):
 
 
 def poll_case(rec, give_up_min=30):
-    p = rpath('exp4', f'{rec["round"]}-{rec["case"]}.json')
+    p = case_file(rec['round'], rec['case']) if (rec.get('rep') or 'n1') == (REP or 'n1') else None
+    assert p
     if rec['status'] in ('DONE', 'NONE', 'ERROR'):
         return rec
     run = latest_run(rec['branch'])

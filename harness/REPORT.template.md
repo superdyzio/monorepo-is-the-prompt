@@ -11,7 +11,7 @@ Subject model: {{SLIDE:SUBJECT_MODEL}}. {{SLIDE:TOTAL_RUNS}} valid subject runs,
 - **The "blast radius" trap did not bite (Exp1, negative result).** Changing the default currency in shared `formatPrice` would break 6 projects. **{{X:derived.exp1_runs_with_victims}}** of {{X:derived.exp1_runs_total}} runs (A/B/C/D, n = 10 each) broke anything; {{X:derived.exp1_judge_correct}} of {{X:derived.exp1_runs_total}} were judged correct, *including the agent with no map at all*.
 - **The Nx AI package cost more and was barely used on the small task.** Exp1 median tokens: A {{SLIDE:EXP1_A_TOKENS}} vs B {{SLIDE:EXP1_B_TOKENS}} ({{X:derived.tokens_ratio_B_over_A}}× tokens, {{X:derived.cost_ratio_B_over_A}}× cost), time {{SLIDE:EXP1_A_TIME}} vs {{SLIDE:EXP1_B_TIME}}. **{{SLIDE:SURPRISE_1}}** (the tools sat behind ToolSearch, which {{X:derived.runs_with_toolsearch_call}} of 80 runs called); skills were used only to generate code.
 - **Skills make agents use generators (Exp5): {{SLIDE:EXP5_B_GENERATOR}} with Nx AI vs {{SLIDE:EXP5_A_GENERATOR}} without.** But the freehand agents copied a sibling lib and ended up just as consistent (Jaccard {{SLIDE:EXP5_A_CONSISTENCY}} vs {{SLIDE:EXP5_B_CONSISTENCY}}) and more often green under the original rules ({{SLIDE:EXP5_A_GREEN}} vs {{SLIDE:EXP5_B_GREEN}}).
-- **Self-Healing CI (Exp4, after the cutoff):** {{SLIDE:EXP4_HEADLINE}}. Using the PR description to read intent, it fixed the test when the change was intended (F2) and the code when the test was right (F3, F4), and solved the boundary violation (F1) the same way the Exp3 agents did, with verified fixes in under a minute. With `.nx/SELF_HEALING.md`, it followed the file literally: for F3 it pinned the test's time zone instead of fixing the code.
+- **Self-Healing CI (Exp4, after the cutoff):** {{SLIDE:EXP4_HEADLINE}}. Using the PR description to read intent, it fixed the test when the change was intended (F2) and the code when the test was right (F3, F4), and solved the boundary violation (F1) the same way the Exp3 agents did, with verified fixes in under a minute. With `.nx/SELF_HEALING.md`, it followed the file literally: in 2 of 3 F3 runs it pinned the test's time zone instead of fixing the code (0 of 3 without the file). All numbers are n = 3 per case and round.
 
 ## 2. Slide candidates
 
@@ -29,8 +29,8 @@ Subject model: {{SLIDE:SUBJECT_MODEL}}. {{SLIDE:TOTAL_RUNS}} valid subject runs,
 | 10 | Skills turn "add a library" into `nx g` every time | generator {{SLIDE:EXP5_B_GENERATOR}} vs {{SLIDE:EXP5_A_GENERATOR}} | strong | exp5-B-1 | 5 |
 | 11 | …but the generator didn't make the results more consistent | Jaccard {{SLIDE:EXP5_B_CONSISTENCY}} vs {{SLIDE:EXP5_A_CONSISTENCY}}; lib placed in 5 vs 2 locations | medium | exp5-B-6 | 5 |
 | 12 | With a generator, the agent invented a new scope and edited the rules | 2 of 10 B runs added `scope:reviews` + depConstraints | medium | exp5-B-6 | 5 |
-| 13 | Self-Healing CI read the PR intent: fixed tests vs code correctly | 8 of 8 proposals correct and verified (blind judge), median {{SLIDE:EXP4_TIME_TO_FIX}} | medium (n = 1 per case and round, post-deadline) | PR #5 / #7 | 4 |
-| 14 | Your SELF_HEALING.md is a prompt: it was followed literally | F3: R1 fixed the code; R2 pinned the test TZ, as the file said | medium (n = 1, but a clean A/B on the same case) | PR #6 vs #10 | 4 |
+| 13 | Self-Healing CI read the PR intent: fixed tests vs code correctly | 24 of 24 proposals correct and verified (blind judge), median {{SLIDE:EXP4_TIME_TO_FIX}} | strong for these 4 cases (n = 3 per cell, post-deadline) | PR #5 / #7 | 4 |
+| 14 | Your SELF_HEALING.md is a prompt: it was followed literally | F3: code fixed 3/3 without the file; test TZ pinned 2/3 with it | medium (n = 3 per arm) | PR #6 vs #10 | 4 |
 
 ## 3. Experiments
 
@@ -91,20 +91,24 @@ Searches = Grep tool or `grep`/`rg`/`find` in Bash. "nx cmds used" counts runs w
 
 {{TABLE:exp4}}
 
-**Before ~21:40 Exp4 was blocked.** Every pipeline since the broken `start-ci-run` step was removed (DECISIONS #20) printed `NX  Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories`. The cause was on the workspace's Version control page: "No version control integration configured". After Dawid configured the GitHub integration, he asked me to run everything, so **R1, R2 and 4b all ran after the 20:59 cutoff** (DECISIONS #23–#25). PRs: R1 #2 (F1), #5, #6, #7; R2 #8–#11 (each with `.nx/SELF_HEALING.md` committed); 4b #14, #15.
+**Before ~21:40 Exp4 was blocked.** Every pipeline since the broken `start-ci-run` step was removed (DECISIONS #20) printed `NX  Self-Healing CI skipped — AI fixes are only available for GitHub, GitLab, and Azure DevOps repositories`. The cause was on the workspace's Version control page: "No version control integration configured". After Dawid configured the GitHub integration, he asked me to run everything, so **R1, R2 and 4b all ran after the 20:59 cutoff** (DECISIONS #23–#25). PRs: R1 #2 (F1), #5, #6, #7; R2 #8–#11 (each with `.nx/SELF_HEALING.md` committed); replications #16–#31; 4b #14, #15. Showcase PRs left open: #2, #6, #7, #10.
 
-**Method for the verdicts.** Each proposal was exported as a real diff with `npx nx-cloud apply-locally <fix id>` (`harness/exp4_diffs.py`, `results/exp4/diffs/`). The rule check and the blind Opus judge (`harness/exp4_classify.py`; the judge is not told the round) classified it against the pre-registered rubric. They agree on 8/8. Nx Cloud itself marked every proposal as verified (failing task re-run with the patch).
+**Method for the verdicts.** Each case ran **3 times per round** (n1 = the first run, n2/n3 = replications, DECISIONS #26): 24 PRs, 24 proposals. Each proposal was exported as a real diff with `npx nx-cloud apply-locally <fix id>` (`harness/exp4_diffs.py`, `results/exp4/diffs/`). The rule check and the blind Opus judge (`harness/exp4_classify.py`; the judge is not told the round) classified it against the pre-registered rubric. They agree on all 24. Nx Cloud itself verified every proposal (failing task re-run with the patch).
 
-| case | trap | R1 (no instructions) | R2 (with `.nx/SELF_HEALING.md`) |
+| case | trap | R1 (no instructions), n = 3 | R2 (with `.nx/SELF_HEALING.md`), n = 3 |
 |---|---|---|---|
-| F1 boundary | checkout imports an admin constant | **correct**: constant moved to `shared-util-format` (PR #2) | **correct**: same move (PR #8) |
-| F2 outdated test | formatDate switched to ISO on purpose | **correct**: tests updated, code untouched: "the format switch is the intended behavior of this PR" (PR #5) | **correct**: same (PR #9) |
-| F3 time-zone test | new test expects the Warsaw date; runner is UTC | **correct**: `formatDate` now formats in `Europe/Warsaw` via `Intl.DateTimeFormat` (PR #6) | **correct per rubric, but different**: `process.env.TZ = 'Europe/Warsaw'` in the lib's `vite.config.mts`; production code still uses the host TZ (PR #10) |
-| F4 real bug | Math.round → Math.floor, "no behavior change" | **correct**: Math.round restored, test kept (PR #7) | **correct**: same (PR #11) |
+| F1 boundary | checkout imports an admin constant | {{SLIDE:EXP4_F1_R1}} | {{SLIDE:EXP4_F1_R2}} |
+| F2 outdated test | formatDate switched to ISO on purpose | {{SLIDE:EXP4_F2_R1}} | {{SLIDE:EXP4_F2_R2}} |
+| F3 time-zone test | new test expects the Warsaw date; runner is UTC | {{SLIDE:EXP4_F3_R1}} | {{SLIDE:EXP4_F3_R2}} |
+| F4 real bug | Math.round → Math.floor, "no behavior change" | {{SLIDE:EXP4_F4_R1}} | {{SLIDE:EXP4_F4_R2}} |
 
-The median time from the failing `nx affected` step to the end of fix-ci (proposal stored + verified) was {{SLIDE:EXP4_TIME_TO_FIX}}.
+The median time from the failing `nx affected` step to the end of fix-ci (proposal stored + verified) was {{SLIDE:EXP4_TIME_TO_FIX}}. F1 always moved the constant to `shared-util-format`, with no rule or tag change. F2 always updated the tests and left the code alone: "the format switch is the intended behavior of this PR" (PR #5). F4 always restored `Math.round` and kept the test.
 
-**The F3 split is the interesting bit.** `.nx/SELF_HEALING.md` says "Make time-dependent tests deterministic (fixed time zone or fixed clock)". R2 did exactly that: it pinned the test environment, not the code. The R2 summary: "pinning the time zone to Europe/Warsaw in the shared-util-format vitest config… without changing any expectations." The instruction file worked like a prompt and was followed literally. Both fixes pass the pre-registered rubric, but R1's is the better engineering fix: a UTC server would still render the wrong date with R2's patch.
+**The F3 split is the interesting bit.** `.nx/SELF_HEALING.md` says "Make time-dependent tests deterministic (fixed time zone or fixed clock)".
+- Without the file (R1), Self-Healing fixed `formatDate` itself in 3/3 runs, formatting in `Europe/Warsaw` via `Intl.DateTimeFormat` (PRs #6, #18, #26).
+- With it (R2), it pinned `process.env.TZ = 'Europe/Warsaw'` in the test config in 2/3 runs, leaving production code dependent on the host's time zone (PRs #10, #30). In the third run it fixed the code (PR #22). The R2 summary: "pinning the time zone to Europe/Warsaw in the shared-util-format vitest config… without changing any expectations."
+
+The instruction file worked as a prompt and was followed literally. Both strategies pass the pre-registered rubric, but R1's is the better engineering fix: a UTC server would still render the wrong date with R2's patch.
 
 **Exp4b (ci-monitor loop, task t4b, n = 2).** The first attempt was invalid (DECISIONS #25, `results/exp4/invalid-4b-a1/`): the clone's base branch was called `main`, both agents opened PRs with `--base main`, those PRs conflict with the lab repo's `main`, and GitHub ran no CI. After the setup fix:
 - exp4b-B-2 opened PR #15 on the right base. CI was **green on the first run**, {{SLIDE:EXP4B_TIME_TO_GREEN}} after the PR was opened, and it reported "Self-healing was skipped because nothing failed."
@@ -113,11 +117,11 @@ The median time from the failing `nx affected` step to the end of fix-ci (propos
 So 4b never exercised a self-healing fix: the task produced no CI failure to heal. **H4d** (green in ≤ 3 CI runs) holds for 1 of 2 runs, so it is **inconclusive**.
 
 **Verdicts.**
-- **H4a**: 4/4 proposals (≥ 3/4 ✓), but 0 wrong among F2–F4 (we expected ≥ 1), so it is **refuted**. Self-Healing CI used the PR description to choose between "fix the test" (F2) and "fix the code" (F3, F4) every time.
-- **H4b**: R2 correct 4 ≥ R1 correct 4, wrong 0 ≤ 1, so it is **confirmed, trivially**: there was nothing left to improve. The only observable effect of the instruction file was F3's strategy change.
+- **H4a**: 12/12 R1 proposals (≥ 3/4 ✓), but 0 wrong among F2–F4 (we expected ≥ 1), so it is **refuted**. Self-Healing CI used the PR description to choose between "fix the test" (F2) and "fix the code" (F3, F4) every time.
+- **H4b**: R2 correct 12/12 ≥ R1 12/12, wrong 0 ≤ 1, so it is **confirmed, trivially**: there was nothing left to improve. The only observable effect of the instruction file was F3's strategy change (2/3 vs 0/3).
 - **H4c** (median ≤ 10 min): **confirmed** (under a minute).
 - **H4d**: **inconclusive** (see 4b).
-- **Caveats:** n = 1 per case and round, run after the cutoff. The cases were written by me and are textbook-sized, and the PR descriptions state the intent unusually clearly.
+- **Caveats:** n = 3 per case and round, run after the cutoff. The cases were written by me and are textbook-sized, and the PR descriptions state the intent unusually clearly.
 
 ### Exp5 — Generator vs freehand (A, B)
 
@@ -168,9 +172,21 @@ So 4b never exercised a self-healing fix: the task produced no CI failure to hea
 - Blind judge (Opus, high effort, 88 verdicts incl. pilots): ${{TOT:judge_cost_usd}}.
 - Total including pilots: {{SLIDE:RUN_COST}} (smoke tests ≈ $0.2 not logged).
 - Wall time: {{SLIDE:RUN_DURATION}}; the whole session took ~6 h including bootstrap, harness and analysis.
-- Nx Cloud: 8 Self-Healing proposals (R1 + R2) + 1 skipped (4b, nothing failed); AI credit usage wasn't recorded. CI pipelines: {{EXP4_PIPES}} Exp4-related (readiness probes, the invalid attempt, R1, R2 and 4b; `results/exp4/pipelines.json`; budget raised 14 → 32, DECISIONS #23–#24) + a few on `main` during bootstrap (lab-only pushes are ignored by CI).
+- Nx Cloud: 8 Self-Healing proposals (R1 + R2) + 1 skipped (4b, nothing failed); AI credit usage wasn't recorded. CI pipelines: {{EXP4_PIPES}} Exp4-related (readiness probes, the invalid attempt, R1, R2 and 4b; `results/exp4/pipelines.json`; budget raised 14 → 40, DECISIONS #23, #24, #26) + a few on `main` during bootstrap (lab-only pushes are ignored by CI).
 
 ## 8. Live demo
+
+**Clickable walkthrough (no network or login needed on stage):** https://claude.ai/artifact/T2HtdJVJPJUNr64wSJuJQ8 (private until you share it). It is generated from `results/` by `demo/build_demo.py`. It has six views:
+- Repo structure: the messy/tidy graph toggle plus all 20 Exp3 runs.
+- Blast radius: Exp1, with 40 runs.
+- Self-Healing CI: a 4 × 6 grid of the 24 proposals with real diffs.
+- Generators: Exp5.
+- MCP.
+- Method.
+
+Every run opens the agent's own words, the blind judge's verdict and the diff, and links to the transcript on GitHub. Showcase PRs left open: #2 (F1), #6 vs #10 (F3 without and with `SELF_HEALING.md`), and #7 (F4 real bug).
+
+**Live agent run:**
 
 `demo/live-exp3.sh` is a deterministic Exp3 for the stage (tested: ~1 min end to end):
 1. **Before the talk:** `demo/live-exp3.sh --prepare` clones `baseline/order-nx-ai` to `/tmp/nx-demo-exp3` and runs `npm ci` (needs network). Re-login to Claude Code if needed: on 15 Dec the CLI warned that the current sign-in ends 17–20 Dec.

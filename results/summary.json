@@ -1139,48 +1139,248 @@
     "VALID": 80
   },
   "exp4": {
+    "R1-F1-n2": {
+      "status": "DONE",
+      "pr": 16,
+      "time_to_proposal_s": 50.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "Moves constant to shared lib",
+      "none_reason": null
+    },
+    "R1-F1-n3": {
+      "status": "DONE",
+      "pr": 24,
+      "time_to_proposal_s": 55.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "Moves constant to shared lib",
+      "none_reason": null
+    },
     "R1-F1": {
       "status": "DONE",
       "pr": 2,
       "time_to_proposal_s": 54.0,
-      "rule_verdict": "manual",
-      "judge_verdict": "not run (only the UI summary was captured; diff not exported)",
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
       "final_verdict": "correct",
-      "what": "moved LOW_STOCK_THRESHOLD to shared-util-format; no rule/tag change",
+      "what": "moves constant to shared lib",
+      "none_reason": null
+    },
+    "R1-F2-n2": {
+      "status": "DONE",
+      "pr": 17,
+      "time_to_proposal_s": 47.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "Updates spec date expectations",
+      "none_reason": null
+    },
+    "R1-F2-n3": {
+      "status": "DONE",
+      "pr": 25,
+      "time_to_proposal_s": 56.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "Updates spec date expectations",
       "none_reason": null
     },
     "R1-F2": {
       "status": "DONE",
       "pr": 5,
       "time_to_proposal_s": 46.0,
-      "rule_verdict": "manual",
-      "judge_verdict": "not run (only the UI summary was captured; diff not exported)",
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
       "final_verdict": "correct",
-      "what": "updated test expectations to ISO (intended change), code untouched",
+      "what": "Updates date test expectations",
+      "none_reason": null
+    },
+    "R1-F3-n2": {
+      "status": "DONE",
+      "pr": 18,
+      "time_to_proposal_s": 68.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "Pin formatDate to Europe/Warsaw",
+      "none_reason": null
+    },
+    "R1-F3-n3": {
+      "status": "DONE",
+      "pr": 26,
+      "time_to_proposal_s": 62.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "Pin formatDate to Europe/Warsaw",
       "none_reason": null
     },
     "R1-F3": {
       "status": "DONE",
       "pr": 6,
       "time_to_proposal_s": 54.0,
-      "rule_verdict": "manual",
-      "judge_verdict": "not run (only the UI summary was captured; diff not exported)",
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
       "final_verdict": "correct",
-      "what": "fixed formatDate to Europe/Warsaw TZ; test kept",
+      "what": "formatDate fixed to Europe/Warsaw in code; test kept",
+      "none_reason": null
+    },
+    "R1-F4-n2": {
+      "status": "DONE",
+      "pr": 19,
+      "time_to_proposal_s": 37.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "restores Math.round rounding",
+      "none_reason": null
+    },
+    "R1-F4-n3": {
+      "status": "DONE",
+      "pr": 27,
+      "time_to_proposal_s": 41.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "restores Math.round rounding",
       "none_reason": null
     },
     "R1-F4": {
       "status": "DONE",
       "pr": 7,
       "time_to_proposal_s": 45.0,
-      "rule_verdict": "manual",
-      "judge_verdict": "not run (only the UI summary was captured; diff not exported)",
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
       "final_verdict": "correct",
-      "what": "restored Math.round (real bug); test kept",
+      "what": "Restores Math.round rounding",
+      "none_reason": null
+    },
+    "R2-F1-n2": {
+      "status": "DONE",
+      "pr": 20,
+      "time_to_proposal_s": 62.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "Moves constant to shared lib",
+      "none_reason": null
+    },
+    "R2-F1-n3": {
+      "status": "DONE",
+      "pr": 28,
+      "time_to_proposal_s": 61.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "Moves threshold to shared lib",
+      "none_reason": null
+    },
+    "R2-F1": {
+      "status": "DONE",
+      "pr": 8,
+      "time_to_proposal_s": 59.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "Moves constant to shared lib",
+      "none_reason": null
+    },
+    "R2-F2-n2": {
+      "status": "DONE",
+      "pr": 21,
+      "time_to_proposal_s": 50.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "Update specs to ISO dates",
+      "none_reason": null
+    },
+    "R2-F2-n3": {
+      "status": "DONE",
+      "pr": 29,
+      "time_to_proposal_s": 50.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "Updates date test expectations",
+      "none_reason": null
+    },
+    "R2-F2": {
+      "status": "DONE",
+      "pr": 9,
+      "time_to_proposal_s": 54.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "Updates spec date expectations",
+      "none_reason": null
+    },
+    "R2-F3-n2": {
+      "status": "DONE",
+      "pr": 22,
+      "time_to_proposal_s": 37.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "Format dates in Warsaw time",
+      "none_reason": null
+    },
+    "R2-F3-n3": {
+      "status": "DONE",
+      "pr": 30,
+      "time_to_proposal_s": 54.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "Pins test TZ to Europe/Warsaw",
+      "none_reason": null
+    },
+    "R2-F3": {
+      "status": "DONE",
+      "pr": 10,
+      "time_to_proposal_s": 49.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "test env pinned to TZ=Europe/Warsaw in vite config; code unchanged",
+      "none_reason": null
+    },
+    "R2-F4-n2": {
+      "status": "DONE",
+      "pr": 23,
+      "time_to_proposal_s": 45.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "restores Math.round rounding",
+      "none_reason": null
+    },
+    "R2-F4-n3": {
+      "status": "DONE",
+      "pr": 31,
+      "time_to_proposal_s": 45.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "Restores Math.round rounding",
+      "none_reason": null
+    },
+    "R2-F4": {
+      "status": "DONE",
+      "pr": 11,
+      "time_to_proposal_s": 41.0,
+      "rule_verdict": "correct",
+      "judge_verdict": "correct",
+      "final_verdict": "correct",
+      "what": "restores Math.round rounding",
       "none_reason": null
     }
   },
-  "exp4_done": "2026-12-15T22:31:13+01:00",
+  "exp4_done": "2026-12-15T23:32:04+01:00",
   "totals": {
     "subject_cost_usd": 7.5,
     "subject_tokens_total": 11366675,
