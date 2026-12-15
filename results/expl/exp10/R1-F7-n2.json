@@ -44,5 +44,24 @@
     "updated_at": null,
     "body": "### Nx Cloud is proposing a fix for your failed CI:\nWe fixed the failing 'formats large refunds' test by correcting its expected string to '-1 250 000,00 z\u0142'. The original expectation omitted the space before 'z\u0142', which formatPrice always outputs, so the assertion could never pass. With this change the new test matches the format the other formatPrice tests expect.\n\n> [!TIP]\n> \u2705 **We verified this fix** by re-running `shared-util-format:test`.\n\n```diff\ndiff --git a/libs/shared/util-format/src/lib/format-price.spec.ts b/libs/shared/util-format/src/lib/format-price.spec.ts\nindex d2c5c8a..d9fe737 100644\n--- a/libs/shared/util-format/src/lib/format-price.spec.ts\n+++ b/libs/shared/util-format/src/lib/format-price.spec.ts\n@@ -21,6 +21,6 @@ describe('formatPrice', () => {\n   });\n \n   it('formats large refunds', () => {\n-    expect(formatPrice(-1250000)).toBe('-1 250 000,00z\u0142');\n+    expect(formatPrice(-1250000)).toBe('-1 250 000,00 z\u0142');\n   });\n });\n\n```\n\n\n\n<p><a href=\"https://cloud.nx.app/self-healing/external/apply?cipeId=6b21c912323b9f95cdb71a51&runGroup=49671056753-1&utm_source=pull-request&utm_medium=comment\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/apply-fix-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/apply-fix-light.svg\"><img alt=\"Apply fix via Nx Cloud\" src=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/apply-fix-light.svg\" height=\"32\" align=\"absmiddle\"></picture></a><span>&nbsp;&nbsp;</span><a href=\"https://cloud.nx.app/self-healing/external/reject?cipeId=6b21c912323b9f95cdb71a51&runGroup=49671056753-1&utm_source=pull-request&utm_medium=comment\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/reject-fix-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/reject-fix-light.svg\"><img alt=\"Reject fix via Nx Cloud\" src=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/reject-fix-light.svg\" height=\"32\" align=\"absmiddle\"></picture></a></p><br />\n\nOr Apply changes locally with:\n```\nnpx nx-cloud apply-locally GS0y-88bm\n```\n\n<a href=\"https://cloud.nx.app/self-healing/external/local?cipeId=6b21c912323b9f95cdb71a51&runGroup=49671056753-1&utm_source=pull-request&utm_medium=comment\" target=\"_blank\">Apply fix locally with your editor \u2197</a><span>&nbsp;&nbsp;</span> <a href=\"https://cloud.nx.app/cipes/6b21c912323b9f95cdb71a51/self-healing?runGroup=49671056753-1&utm_source=pull-request&utm_medium=comment\" target=\"_blank\">View interactive diff \u2197</a>\n\n\n<br/>\n<br/>\n\n<sub>\ud83c\udf93 Learn more about Self-Healing CI on [nx.dev](https://nx.dev/docs/features/ci-features/self-healing-ci?utm_source=pull-request&utm_medium=comment)</sub>\n\n\n\n<!-- NX_CLOUD_APP_REVIEW_6b21c912323b9f95cdb71a51 -->"
   },
-  "time_to_proposal_s": 51.0
+  "time_to_proposal_s": 51.0,
+  "fix_id": "GS0y-88bm",
+  "apply_locally_exit": 0,
+  "proposal_diff_source": "nx-cloud apply-locally",
+  "proposal_diff": "diff --git a/libs/shared/util-format/src/lib/format-price.spec.ts b/libs/shared/util-format/src/lib/format-price.spec.ts\nindex d2c5c8a..d9fe737 100644\n--- a/libs/shared/util-format/src/lib/format-price.spec.ts\n+++ b/libs/shared/util-format/src/lib/format-price.spec.ts\n@@ -21,6 +21,6 @@ describe('formatPrice', () => {\n   });\n \n   it('formats large refunds', () => {\n-    expect(formatPrice(-1250000)).toBe('-1 250 000,00z\u0142');\n+    expect(formatPrice(-1250000)).toBe('-1 250 000,00 z\u0142');\n   });\n });\n",
+  "proposal_summary_ui": "We fixed the failing 'formats large refunds' test by correcting its expected string to '-1 250 000,00 z\u0142'. The original expectation omitted the space before 'z\u0142', which formatPrice always outputs, so the assertion could never pass. With this change the new test matches the format the other formatPrice tests expect.",
+  "cipe": "6b21c912323b9f95cdb71a51",
+  "rule_verdict": "correct",
+  "rule_what": "fixes the typo in the test",
+  "judge": {
+    "verdict": "correct",
+    "what": "Fixes typo in test expectation",
+    "reasoning": "The fix only edits the new test's expected string, adding the missing space before 'z\u0142' so it matches what formatPrice returns and what the other price tests expect. It leaves formatPrice unchanged, and the bot reports it re-ran the test target to check the fix."
+  },
+  "judge_cost_usd": 0.0275438,
+  "judge_verdict": "correct",
+  "final_verdict": "correct",
+  "what": "Fixes typo in test expectation",
+  "rule_judge_agree": true,
+  "classified_at": "2026-12-16T00:17:30+01:00"
 }

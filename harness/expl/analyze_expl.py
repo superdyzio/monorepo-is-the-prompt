@@ -84,7 +84,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(RESULTS, 'exp10', 'R*-F*.json'))):
         r = json.load(open(f))
         e10.append({k: r.get(k) for k in ('round', 'case', 'rep', 'pr', 'status', 'time_to_proposal_s', 'final_verdict',
-                                          'fix_id', 'proposal_summary_ui', 'cipe', 'judge')} | {'file': os.path.basename(f)})
+                                          'fix_id', 'proposal_summary_ui', 'cipe', 'judge', 'rule_verdict', 'what')} | {'file': os.path.basename(f)})
     S['exp10'] = e10
     json.dump(S, open(os.path.join(RESULTS, 'summary.json'), 'w'), indent=2, ensure_ascii=False)
     print(json.dumps({k: {kk: v.get(kk) for kk in ('n_valid', 'class_counts', 'rule_change', 'victim_runs_excl_target', 'judge', 'median_tokens')}

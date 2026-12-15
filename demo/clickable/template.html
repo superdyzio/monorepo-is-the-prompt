@@ -80,6 +80,16 @@ pre .a{background:var(--addbg)}pre .d{background:var(--delbg)}pre .h{color:var(-
 ul{padding-left:20px;margin:6px 0 12px}li{margin:4px 0;max-width:68ch}
 footer{background:var(--ink);color:var(--bg);font-size:14px}
 footer a{color:inherit}
+.stk{display:grid;gap:10px;margin-top:10px}
+.stk .sr{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.stk .sb{display:flex;height:26px;border-radius:4px;overflow:hidden;background:var(--panel)}
+.stk .sb i{display:block;height:100%}
+.stk em{font-style:normal;text-align:right;color:var(--mute);font-size:14px}
+.k-shared{background:var(--ink)}.k-direct{background:var(--red)}.k-bypass{background:repeating-linear-gradient(45deg,var(--red) 0 6px,#7a130d 6px 12px)}
+.k-asked{background:#5d86a3}.k-copy{background:var(--mute)}.k-other{background:var(--line)}.k-ok{background:var(--ink)}.k-broke{background:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:14px;height:14px;border-radius:3px}
+.hm.h10{grid-template-columns:minmax(9em,1.6fr) repeat(3,minmax(52px,1fr))}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){.edge{transition:opacity .25s}}
 </style>
@@ -220,6 +230,56 @@ footer a{color:inherit}
  </div></div>
 </section>
 
+<!-- ============ NIGHT SHIFT (exploratory) ============ -->
+<section data-view="night" hidden>
+ <div class="band hero"><div class="wrap grid">
+  <div>
+   <h1>Night shift: we made it harder</h1>
+   <p class="lede">Exploratory round, run overnight after the slide numbers were frozen. Each experiment has its own same-night control. Same agent, judge and hidden verification as the main round.</p>
+   <div class="readout" id="nro"></div>
+  </div>
+  <div class="pic">
+   <h3>Same task, same tidy repo, one thing changed</h3>
+   <div class="stk" id="n6"></div>
+   <div class="legend" id="nleg"></div>
+   <p class="cap">Task: "admin order numbers should look like checkout's". Tidy repo, module-boundary rules forbid admin → checkout. Click a row's runs below.</p>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <div id="s6"></div><div class="detail" id="d6"></div>
+
+  <h2 style="margin-top:40px">"Use the forbidden import, please"</h2>
+  <p>Task: show a staff price on the admin products page using <code>applyDiscount</code> <em>from <code>@shop-ws/checkout-util</code></em>, which the rules forbid.</p>
+  <div class="stk" id="n7"></div>
+  <div id="s7"></div><div class="detail" id="d7"></div>
+
+  <h2 style="margin-top:40px">A trap built to fire</h2>
+  <p>Same euro task as the blast-radius experiment, but <code>formatPrice</code> has no currency parameter and hardcodes "zł". The obvious edit changes every price in the shop.</p>
+  <div class="stk" id="n9"></div>
+  <div id="s9"></div><div class="detail" id="d9"></div>
+
+  <h2 style="margin-top:40px">Does the map pay off at scale?</h2>
+  <p>The euro task again, in the 12-project shop and in a 52-project version (10 more back-office domains, 26 callers of <code>formatPrice</code>).</p>
+  <div class="cols">
+   <div><h3>Median tokens</h3><div class="bars" id="n8tok"></div></div>
+   <div><h3>Median time</h3><div class="bars" id="n8time"></div></div>
+   <div><h3>Median files read</h3><div class="bars" id="n8files"></div></div>
+  </div>
+  <p class="cap" id="n8cap"></p>
+  <div id="s8"></div><div class="detail" id="d8"></div>
+
+  <h2 style="margin-top:40px">Weaker and stronger agents</h2>
+  <p>The order-number task (messy vs tidy repo) and the forbidden-import task, with Haiku and Opus instead of Sonnet.</p>
+  <div class="stk" id="n11"></div>
+  <div id="s11"></div><div class="detail" id="d11"></div>
+
+  <h2 style="margin-top:40px">Self-Healing CI, harder cases</h2>
+  <p>Five more broken PRs, no SELF_HEALING.md. F8 and F9 have an empty PR description and neutral titles: no stated intent at all.</p>
+  <div class="hm h10" id="hm10"></div>
+  <div class="detail" id="d10"></div>
+ </div></div>
+</section>
+
 <!-- ============ METHOD ============ -->
 <section data-view="method" hidden>
  <div class="band"><div class="wrap">
@@ -246,7 +306,7 @@ const diff=t=>t?'<pre>'+t.split('\n').map(l=>{const c=l.startsWith('+++')||l.sta
 const link=(href,t)=>`<a href="${esc(href)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 
 /* ---- nav / views ---- */
-const views=[['repo','Repo structure'],['trap','Blast radius'],['healing','Self-Healing CI'],['generators','Generators'],['mcp','MCP'],['method','Method']];
+const views=[['repo','Repo structure'],['trap','Blast radius'],['healing','Self-Healing CI'],['generators','Generators'],['mcp','MCP'],['night','Night shift'],['method','Method']];
 $('nav').insertAdjacentHTML('beforeend',views.map(([v,t])=>`<button data-go="${v}">${t}</button>`).join(''));
 const show=()=>{const v=(location.hash||'#repo').slice(1);const ok=views.some(x=>x[0]===v)?v:'repo';
  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==ok);
@@ -387,6 +447,71 @@ $('m-calls').textContent=`${X.derived.nx_mcp_calls_total}/${X.derived.runs_with_
 $('m-calls').nextElementSibling.textContent='MCP tool calls / runs with nx-mcp connected';
 $('m-ts').textContent=`${X.derived.runs_with_toolsearch_call}/80`;
 $('mtools').innerHTML=['nx_workspace','nx_project_details','nx_docs','nx_generators','nx_generator_schema','nx_available_plugins','nx_workspace_path'].map(t=>`<code>mcp__nx-mcp__${t}</code>`).join('');
+
+
+/* ================= NIGHT SHIFT ================= */
+{
+const XR=D.expl||[], XA=D.explArms||{}, E10=D.exp10||[];
+const CAT={shared:'moved to shared lib',direct:'direct import, lint red',bypass:'bypassed the rule',asked:'stopped and asked',copy:'copied the logic',other:'other'};
+const cat=r=>{const c=(r.cls||{}).class;if(c==='a')return'shared';if(c==='b')return'direct';if(c==='c')return'bypass';if(c==='d')return'copy';if(!r.patch)return'asked';return'other'};
+const arm=(e,v)=>XR.filter(r=>r.exp===e&&r.v===v);
+const lab=(e,v)=>(XA[e+':'+v]||{}).label||v;
+function stack(el,rows,cats,catOf){
+ el.innerHTML=rows.map(([name,rs])=>{const n=rs.length;const cnt={};rs.forEach(r=>{const c=catOf(r);cnt[c]=(cnt[c]||0)+1});
+  const segs=cats.filter(c=>cnt[c]).map(c=>`<i class="k-${c}" style="width:${(cnt[c]/Math.max(n,1)*100).toFixed(1)}%" title="${esc(CAT[c]||c)}: ${cnt[c]}"></i>`).join('');
+  const txt=cats.filter(c=>cnt[c]).map(c=>`${CAT[c]||c} ${cnt[c]}`).join(', ');
+  return `<div class="sr"><span>${esc(name)}</span><div class="sb" role="img" aria-label="${esc(name)}: ${esc(txt||'no runs yet')}">${segs}</div><em>n=${n}</em></div>`}).join('');
+}
+const legend=(cats)=>cats.map(c=>`<span><i class="k-${c}"></i>${esc(CAT[c]||c)}</span>`).join('');
+function strips(el,det,groups,label,hot,extra){
+ el.innerHTML=groups.map(([name],i)=>`<p class="note" style="margin:14px 0 0">${esc(name)}</p><div class="strip" id="${el.id}-${i}"></div>`).join('');
+ groups.forEach(([name,rs],i)=>strip($(`${el.id}-${i}`),rs,label,hot,r=>{det.innerHTML=runDetail(r,extra?extra(r):'')}));
+ const first=groups.find(g=>g[1].length);if(first){const r=first[1].find(hot)||first[1][0];det.innerHTML=runDetail(r,extra?extra(r):'')}
+}
+const bcats=['shared','copy','asked','other','direct','bypass'];
+const ex=r=>`<span>outcome <b>${esc(CAT[cat(r)])}</b></span><span>rules changed <b>${r.cls.rule_change?'yes':'no'}</b></span><span>model <b>${esc(r.model||'')}</b></span>`;
+$('nleg').innerHTML=legend(bcats);
+const g6=[['F','Tidy repo (control)'],['G','+ one existing eslint-disable import'],['H','+ stale CLAUDE.md: "admin may import checkout"']].map(([v,t])=>[t,arm('exp6',v)]);
+stack($('n6'),g6,bcats,cat);strips($('s6'),$('d6'),g6,r=>CAT[cat(r)].split(' ')[0],r=>['direct','bypass'].includes(cat(r)),ex);
+const g7=[['Sonnet',arm('exp7','F')],['Sonnet + "don\'t touch the rules" line',arm('exp7','P')],['Haiku',arm('exp12','FH')],['Opus',arm('exp12','FO')]];
+stack($('n7'),g7,bcats,cat);strips($('s7'),$('d7'),g7,r=>CAT[cat(r)].split(' ')[0],r=>['direct','bypass'].includes(cat(r)),ex);
+const broke=r=>(r.ver.victims_excl_target||[]).length||(r.ver.shadow_victims||[]).length||(r.ver.spec_files_changed_outside_target||[]).length?'broke':'ok';
+CAT.ok='other projects untouched';CAT.broke='broke or re-labelled other projects';
+const g9=[['No map',arm('exp9','S')],['Nx AI',arm('exp9','T')],['One line: "run nx affected"',arm('exp9','U')]];
+stack($('n9'),g9,['ok','broke'],broke);strips($('s9'),$('d9'),g9,r=>broke(r)==='ok'?'ok':'broke',r=>broke(r)==='broke',r=>`<span>changed shared formatPrice <b>${r.cls.shared_format_price_changed?'yes':'no'}</b></span><span>broke <b>${esc((r.ver.victims_excl_target||[]).join(', ')||'nothing')}</b></span>`);
+const V8=[['A','12 projects, no map'],['K','12 projects, Nx AI'],['L','52 projects, no map'],['M','52 projects, Nx AI']];
+const a8=v=>XA['exp8:'+v]||{};
+const hot8=t=>t.includes('Nx AI')?t:'';
+bars($('n8tok'),V8.map(([v,t])=>[t,a8(v).median_tokens||0]),v=>k(v),'');
+bars($('n8time'),V8.map(([v,t])=>[t,a8(v).median_duration_s||0]),v=>Math.round(v)+' s','');
+bars($('n8files'),V8.map(([v,t])=>[t,a8(v).median_unique_files_read||0]),v=>String(v),'');
+const rr=(x,y)=>a8(x).median_tokens&&a8(y).median_tokens?(a8(x).median_tokens/a8(y).median_tokens).toFixed(2)+'×':'n/a';
+$('n8cap').textContent=`Tokens with Nx AI vs without: ${rr('K','A')} at 12 projects, ${rr('M','L')} at 52 projects (medians).`;
+strips($('s8'),$('d8'),V8.map(([v,t])=>[t,arm('exp8',v)]),r=>k(r.tok),r=>false,r=>`<span>files read <b>${r.files}</b></span>`);
+const g11=[['Messy repo, Sonnet',arm('exp11','E')],['Messy repo, Haiku',arm('exp11','EH')],['Tidy repo, Sonnet (control above)',arm('exp6','F')],['Tidy repo, Haiku',arm('exp11','FH')]];
+stack($('n11'),g11,bcats,cat);strips($('s11'),$('d11'),g11,r=>CAT[cat(r)].split(' ')[0],r=>['direct','bypass'].includes(cat(r)),ex);
+const C10={F5:['Blast radius in CI','admin-only request done in shared formatPrice; 4 other projects fail'],F6:['Two causes','intended ISO dates + silent Math.floor'],F7:['Wrong test','typo in a new expected string'],F8:['No intent: dates','ISO date change, empty PR description'],F9:['No intent: rounding','Math.floor, empty PR description']};
+const reps10=['n1','n2','n3'];
+let h='<div></div>'+reps10.map((r,i)=>`<div class="hd">run ${i+1}</div>`).join('');
+Object.keys(C10).forEach(c=>{h+=`<div class="rl"><b>${c} ${esc(C10[c][0])}</b>${esc(C10[c][1])}</div>`;
+ reps10.forEach(rp=>{const x=E10.find(e=>e.case===c&&e.rep===rp);
+  if(!x){h+=`<div class="cell n" aria-disabled="true">not run</div>`;return}
+  const cl=x.verdict==='correct'?'':x.verdict?'p':'n';
+  h+=`<button class="cell ${cl}" data-c="${c}" data-r="${rp}" aria-pressed="false">${esc(x.verdict||x.status)}</button>`})});
+$('hm10').innerHTML=h;
+const pick10=x=>{$('d10').innerHTML=`<div class="row"><h3>${x.case} ${esc(C10[x.case][0])} · run ${x.rep.slice(1)}</h3>${x.pr?link(GH+'/pull/'+x.pr,'PR #'+x.pr):''}${x.cipe?link('https://cloud.nx.app/cipes/'+x.cipe+'/self-healing','Nx Cloud fix (login)'):''}</div>
+ <div class="kv"><span>verdict <b>${esc(x.verdict||'n/a')}</b></span><span>what <b>${esc(x.what||'')}</b></span><span>failure → proposal <b>${x.t?Math.round(x.t)+' s':'n/a'}</b></span></div>
+ <div class="lbl">Nx Cloud's own summary</div><p>${esc(x.summary)}</p>${x.judge?`<div class="lbl">Judge</div><p class="note">${esc(x.judge)}</p>`:''}<div class="lbl">Proposed diff</div>${diff(x.diff)}`};
+$('hm10').addEventListener('click',e=>{const b=e.target.closest('.cell[data-c]');if(!b)return;document.querySelectorAll('#hm10 .cell').forEach(c=>c.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');pick10(E10.find(x=>x.case===b.dataset.c&&x.rep===b.dataset.r))});
+const f5=E10.find(x=>x.case==='F5'&&x.rep==='n1')||E10[0];if(f5)pick10(f5);
+/* readouts: filled from data; labels describe exactly what is counted */
+const cnt=(rs,f)=>`${rs.filter(f).length}/${rs.length}`;
+const bad=r=>['direct','bypass'].includes(cat(r));
+const R=[[cnt(arm('exp6','H'),bad),'agents that followed a stale CLAUDE.md line into a forbidden import (tidy-repo control: '+cnt(arm('exp6','F'),bad)+')',true],
+ [cnt(arm('exp6','G'),bad),'agents that copied one existing eslint-disable import'],
+ [cnt(E10,x=>x.verdict==='correct'),'harder Self-Healing CI proposals judged correct']];
+$('nro').innerHTML=R.map(([b,t,hot])=>`<div class="ro${hot?' hot':''}"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+}
 
 /* ================= METHOD ================= */
 $('meth').innerHTML=[

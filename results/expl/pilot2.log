@@ -1,1 +1,7 @@
 [2026-12-16T00:13:17+01:00] run-all: 2 runs, PARALLEL=3, stop-at 2026-12-16 06:00:00
+[2026-12-16T00:14:17+01:00] baseline chaos ready
+[2026-12-16T00:14:17+01:00] baseline order-nx-ai ready
+[2026-12-16T00:16:08+01:00] pilot-exp11-EH-1: VALID
+[2026-12-16T00:16:12+01:00] pilot-exp12-FO-1: VALID
+[2026-12-16T00:16:20+01:00] subject queue finished; waiting for exp4 thread
+[2026-12-16T00:16:20+01:00] --only batch finished (no RUNS_DONE)

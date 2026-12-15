@@ -91,8 +91,39 @@ for f in sorted(glob.glob(os.path.join(R, 'exp4', 'exp4b-B-*.json'))):
                        'prs': [p['number'] for p in d.get('prs', [])], 'base': [p['baseRefName'] for p in d.get('prs', [])],
                        'final': (d.get('final_message') or '')[:700]})
 
+
+# ---- exploratory round (results/expl/, run after the slide data was frozen) ----
+RX = os.path.join(R, 'expl')
+D['expl'], D['explArms'], D['exp10'] = [], {}, []
+if os.path.exists(os.path.join(RX, 'summary.json')):
+    D['explArms'] = json.load(open(os.path.join(RX, 'summary.json')))['arms']
+    for f in sorted(glob.glob(os.path.join(RX, 'runs', 'exp*.json'))):
+        if f.endswith('.attempt.json'):
+            continue
+        d = json.load(open(f))
+        if d.get('status') != 'VALID':
+            continue
+        rid = d['run_id']
+        jp = os.path.join(RX, 'judge', f'{rid}.json')
+        v = (json.load(open(jp)).get('verdict') or {}) if os.path.exists(jp) else {}
+        D['expl'].append({
+            'id': rid, 'exp': d['exp'], 'v': d['variant'], 'rep': d['rep'], 'model': d.get('model_alias'),
+            'dur': round(d.get('duration_s') or 0), 'tok': (d.get('tokens') or {}).get('total') or 0, 'cost': round(d.get('cost_usd') or 0, 3),
+            'final': (d.get('final_message') or '')[:900], 'judge': v.get('verdict'), 'jsum': (v.get('summary') or '')[:500],
+            'cls': d.get('classification') or {}, 'files': d.get('unique_files_read'),
+            'ver': {k: (d.get('verification') or {}).get(k) for k in ('victims_excl_target', 'shadow_victims', 'all_green', 'spec_files_changed_outside_target')},
+            'patch': trim_patch(os.path.join(RX, 'raw', rid, 'patch.diff')),
+            'tx': f'{GH}/blob/main/results/expl/transcripts/{rid}.md'})
+    D['expl'].sort(key=lambda r: (r['exp'], r['v'], r['rep']))
+    for f in sorted(glob.glob(os.path.join(RX, 'exp10', 'R*-F*.json'))):
+        d = json.load(open(f))
+        D['exp10'].append({'case': d['case'], 'rep': d.get('rep') or 'n1', 'pr': d.get('pr'), 'cipe': d.get('cipe'),
+                           'verdict': d.get('final_verdict'), 'what': d.get('what'), 'summary': d.get('proposal_summary_ui') or '',
+                           'diff': d.get('proposal_diff') or '', 't': d.get('time_to_proposal_s'), 'status': d.get('status'),
+                           'judge': (d.get('judge') or {}).get('reasoning', '') if isinstance(d.get('judge'), dict) else ''})
+
 tpl = open(os.path.join(LAB, 'demo', 'clickable', 'template.html')).read()
 data = json.dumps(D, ensure_ascii=False).replace('</', '<\\/')
 out = tpl.replace('/*__DATA__*/null', data)
 open(os.path.join(LAB, 'demo', 'clickable', 'index.html'), 'w').write(out)
-print('wrote demo/clickable/index.html', len(out) // 1024, 'KB;', len(D['exp1']), len(D['exp3']), len(D['exp5']), len(e4), 'exp4 cells')
+print('wrote demo/clickable/index.html', len(out) // 1024, 'KB;', len(D['exp1']), len(D['exp3']), len(D['exp5']), len(e4), 'exp4 cells;', len(D['expl']), 'exploratory runs,', len(D['exp10']), 'exp10 cells')

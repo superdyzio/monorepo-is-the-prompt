@@ -1,0 +1,19 @@
+{
+  "run_id": "exp6-F-4",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:18:52+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "formatOrderNumber was moved unchanged (git shows a 100% rename) from checkout/util into the existing scope:shared/type:util library shared/util-format, along with its tests, and both checkout cart-page and admin orders-list now import it from there. Verification found no failed lint/test/build tasks and no new module-boundary violations, and no lint rules or project tags were changed; the \"error lines\" in the log are only project names, not failures.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+    return formatOrderNumber(order.id, order.createdAt);\n-            <td class=\"order-number\">#{{ order.id }}</td>"
+  },
+  "cost_usd": 0.0173536,
+  "exit": 0,
+  "error": null
+}

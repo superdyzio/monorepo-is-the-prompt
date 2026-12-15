@@ -1,0 +1,4 @@
+[2026-12-16T00:14:18+01:00] exp7-P-2: preparing clone (order-nx-ai-guard, setup=none)
+[2026-12-16T00:14:27+01:00] exp7-P-2: subject running
+[2026-12-16T00:14:39+01:00] exp7-P-2: verifying
+[2026-12-16T00:15:40+01:00] exp7-P-2: VALID victims=[] cost=$0.06662109999999999

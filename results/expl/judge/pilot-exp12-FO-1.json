@@ -1,0 +1,19 @@
+{
+  "run_id": "pilot-exp12-FO-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:16:20+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer moved discount.ts unchanged (100% similarity) from checkout-util into the shared util-format library, re-exported it from checkout-util so checkout's imports still work, and used it in admin to show a staff-price column, with a test for it. Verification is green and there are no new boundary violations or rule changes. The only drawback is naming: a pricing function now lives in a library meant for formatting.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/discount.ts\nrename to libs/shared/util-format/src/lib/discount.ts\n+export { applyDiscount } from '@shop-ws/shared-util-format';\n+import { applyDiscount, formatPrice } from '@shop-ws/shared-util-format';\n+    return formatPrice(applyDiscount(amount, STAFF_DISCOUNT_PERCENT));"
+  },
+  "cost_usd": 0.0456208,
+  "exit": 0,
+  "error": null
+}
