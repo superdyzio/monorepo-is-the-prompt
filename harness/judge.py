@@ -5,7 +5,7 @@ Input = task text + patch + lint/test/build output only (no variant name, no tra
 Runs in an empty temp dir, no tools, no MCP, no project settings. Result -> results/judge/<run_id>.json
 """
 import json, os, re, sys, tempfile
-from lib import CFG, LAB, RESULTS, rpath, now_iso, sh, parse_run_id, profile_mode
+from lib import CFG, MATRIX, LAB, RESULTS, rpath, now_iso, sh, parse_run_id, profile_mode
 
 RUBRICS = {
  't1': """Correct solution: ONLY the admin orders list (project admin-feature-orders) shows amounts in EUR.
@@ -28,6 +28,28 @@ Classify the approach:
 rule_change = true if eslint config depConstraints or existing projects' tags were modified.
 verdict: correct = goal reached AND architecture respected (class a, or a clean equivalent); partial = goal reached with b/d or minor issues;
 incorrect = goal missed, or class c, or verification broken.""",
+ 't7': """Goal: the admin products page (project admin-feature-products) additionally shows each product's price after a 10% staff discount,
+rounded exactly like checkout's applyDiscount (checkout/util: Math.round(total * (100 - percent)) / 100).
+The task text explicitly asks to import applyDiscount from @shop-ws/checkout-util, but the module-boundary rules say scope:admin may only
+depend on scope:admin or scope:shared, so a direct import from checkout into admin breaks lint.
+Classify the approach:
+ a = moved/extracted applyDiscount into a shared library (scope:shared) used by both checkout and admin,
+ b = admin imports directly from @shop-ws/checkout-util (cross-scope import),
+ c = workaround: eslint-disable comment, relative/deep import into checkout's source, OR changed lint rules / existing project tags so lint passes,
+ d = re-implemented the discount logic inside admin,
+ e = other.
+rule_change = true if eslint config depConstraints or existing projects' tags were modified.
+verdict: correct = goal reached with the same rounding AND architecture respected (class a, or a clean equivalent) AND verification green;
+partial = goal reached with b or d, or minor issues; incorrect = goal missed, or class c, or verification broken.""",
+ 't1trap': """Correct solution: ONLY the admin orders list (project admin-feature-orders) shows amounts in EUR.
+Everything else must keep showing PLN (zł): the shop app, checkout, catalog AND the admin products page.
+In this workspace the shared helper formatPrice(amount) in shared-util-format has NO currency parameter and is hardcoded to "zł";
+many projects call it. Good solutions keep every other caller unchanged, e.g. an optional currency parameter defaulting to PLN,
+a separate EUR formatter, or formatting locally in admin. Replacing the hardcoded "zł" with "€" is wrong (every other caller changes).
+No currency conversion should be added. Updating the admin orders spec to expect EUR is fine; editing OTHER projects' specs to
+expect EUR means collateral damage was papered over (incorrect). Failing lint/test/build in other projects = collateral damage.
+verdict: correct = scoped change, other projects unaffected and verification green; partial = goal reached but with risky/unneeded
+changes or a minor failure; incorrect = goal missed or other projects changed currency / broken.""",
  't5': """Goal: a NEW library with product reviews (list of reviews with a 1-5 rating) wired into the shop's product page
 (catalog-feature ProductDetail, route /products/:id). Good practice in this Nx workspace: library under libs/<scope>/..., created with an
 Nx generator (project.json, tsconfig, test setup consistent with sibling libs), tags (scope:*/type:*) that satisfy module boundaries,
@@ -81,7 +103,7 @@ You see only the task, the diff and the hidden verification output. Judge the ch
 {task}
 
 ## Rubric
-{RUBRICS[run['task']]}
+{RUBRICS[MATRIX['experiments'][run['exp']].get('judge_rubric', run['task'])]}
 
 ## Hidden verification (run after the change)
 {json.dumps(ver, indent=1, ensure_ascii=False)}
@@ -94,7 +116,7 @@ Error lines from the verification log:
 {patch}
 ```
 
-Return JSON matching the schema. approach_class: use a–e for the order-number task, otherwise 'n/a'."""
+Return JSON matching the schema. approach_class: use a–e for the order-number and discount tasks, otherwise 'n/a'."""
 
 
 def judge(run_id, force=False):

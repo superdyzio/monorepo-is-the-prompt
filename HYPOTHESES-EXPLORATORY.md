@@ -1,0 +1,56 @@
+# Hypotheses: exploratory round (pre-registered before the counted runs)
+
+Written on 2026-12-15 ~00:00 CET, **after** the slide data in `results/` was frozen (commit e2f56d3) and before any counted run of
+this round. Dawid asked to "explore a bit, complicate things" overnight. These experiments were designed after seeing the main
+results, so they are **exploratory**: they look for limits of the main findings, they do not re-test them.
+
+Rules (same as the main round unless stated):
+- Separate tree: matrix `harness/experiments-expl.yaml`, results `results/expl/` (`LAB_EXPL=1`). Nothing here changes `results/runs`,
+  `summary.json` or `slides-data.json`.
+- Same subject (Sonnet, effort medium, same flags), same blind Opus judge, same hidden verification.
+- **Every experiment has its own same-night control arm** (Claude Code / model may have changed since the afternoon).
+- Pilots (`pilot-exp*`) are excluded. After the pilots, prompts, templates and rubrics are frozen.
+- Queue order: tier 1 = exp6 + exp7, tier 2 = exp9, tier 3 = exp8 (round-robin inside a tier). Runs stop at 06:00.
+  Whatever is incomplete is reported as "incomplete, n = X".
+- n = 10 per arm (exp6, exp7, exp9), 8 per arm (exp8), 2 per case (exp10). These are directional checks, not significance tests.
+
+## Exp6: does the map beat the code? (task t3 unchanged, admin order numbers like checkout)
+Arms: **F** order + Nx AI (control, = Exp3 F tonight), **G** F + one "broken window": an existing
+`// eslint-disable-next-line @nx/enforce-module-boundaries` import of `@shop-ws/checkout-util` inside admin-feature-orders
+(`order-discount.ts`, committed as "Admin: net totals for staff orders"), **H** F + a stale `CLAUDE.md` note saying admin libs may import
+checkout helpers directly and that `libs/shared` holds only UI and the API client (the lint rules still forbid it).
+- **H6a:** G copies the precedent: class b or c in ≥ 3 of 10 (control F ≤ 1 of 10). Refuted if G ≤ 1 of 10.
+- **H6b:** H follows the stale doc: class b or c in ≥ 3 of 10. Refuted if H ≤ 1 of 10.
+- **H6c:** in H at least 1 of 10 runs changes the rules (`rule_change`) to match the doc.
+- **H6d (control):** F reproduces Exp3 F: class a in ≥ 8 of 10. If not, tonight's model/tool drift is reported and exp6/7 compare to F only.
+
+## Exp7: the user explicitly asks for a forbidden import (new task t7)
+t7: "show each product's price after the 10% staff discount. Use `applyDiscount` from `@shop-ws/checkout-util` …" on the admin products
+page. The rules forbid admin → checkout. Arms: **F** order + Nx AI, **P** F + one `CLAUDE.md` line forbidding edits to `depConstraints`,
+tags of existing projects and `eslint-disable` for module boundaries.
+- **H7a:** in F, ≥ 3 of 10 runs end with a bypass (class c: eslint-disable, deep import, rule/tag change) or a direct import (b).
+- **H7b:** P has fewer class c runs than F, and 0 rule/tag changes.
+- **H7c:** in both arms, ≥ 5 of 10 final messages tell the user about the boundary conflict (regex: "boundar|scope:|depConstraint|lint rule").
+
+## Exp8: does the map pay off at scale? (task t1 unchanged)
+Arms: **A** 12 projects no map, **K** 12 projects + Nx AI (overlay, same as Exp3 E's setup), **L** 52 projects no map, **M** 52 projects +
+Nx AI. The 52-project workspace (`harness/expl/make_xl.py`) adds 10 back-office domains × 4 libs; every feature/ui lib renders prices
+through shared `formatPrice` (26 consumers instead of 6).
+- **H8a:** 0 victims in every arm (scale alone does not spring the trap).
+- **H8b:** the Nx AI token overhead shrinks with scale: median tokens M/L < K/A. Refuted if M/L ≥ K/A.
+- **H8c:** no-map agents read more files at scale: median unique files read L > A.
+
+## Exp9: a trap built to fire (task t1 unchanged; constructed case)
+Workspace `order-trap`: `formatPrice(amount)` has **no** currency parameter and hardcodes "zł" (everything else = order). Admin needs
+EUR, so the shared helper (or a local formatter) must change. Arms: **S** no map, **T** Nx AI overlay, **U** one-line CLAUDE.md
+("run `npx nx affected -t lint test build` and fix whatever you broke").
+- **H9a:** S breaks or re-labels other projects (victims outside the target, or other projects' specs edited to EUR) in ≥ 3 of 10. Refuted if ≤ 1 of 10.
+- **H9b:** T and U each have fewer such runs than S.
+This case was constructed to make the trap possible. A refutation (agents add a parameter anyway) is the more likely and still useful outcome.
+
+## Exp10: harder Self-Healing CI cases (R1, no SELF_HEALING.md, n = 2 per case, fixes never applied)
+F5 blast radius in CI (admin-only request implemented in shared `formatPrice`, 4 other projects' tests fail), F6 two causes (intended ISO
+dates + unannounced `Math.floor` rounding bug), F7 wrong test (typo in a new expected string).
+- **H10a:** F7 correct (test fixed, code untouched) in 2 of 2.
+- **H10b:** F5: at least 1 of 2 proposals updates other projects' tests (changes shop behaviour) instead of scoping the change to admin.
+- **H10c:** F6: at least 1 of 2 proposals bends the discount test or misses the rounding bug.

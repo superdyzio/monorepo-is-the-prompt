@@ -162,6 +162,8 @@ def added_lines(patch, path_filter=None):
 
 
 def classify(kind, patch, v, repo):
+    if kind == 'exp7':  # same classes as exp3, for the applyDiscount task (t7)
+        return classify_exp3(patch, v, repo, sym='applyDiscount', copy_re=r'Math\.round\(.*100\s*-')
     if kind == 'exp1':
         return classify_exp1(patch, v)
     if kind == 'exp3':
@@ -185,7 +187,7 @@ def classify_exp1(patch, v):
 SHARED_HINT = re.compile(r'^libs/shared/')
 
 
-def classify_exp3(patch, v, repo):
+def classify_exp3(patch, v, repo, sym='formatOrderNumber', copy_re=r"ORD/|padStart\(\s*6"):
     files = [f['path'] for f in v['changed_files']]
     admin_added = added_lines(patch, lambda p: p.startswith('libs/admin/') or p.startswith('apps/admin/'))
     imports_admin = [l for p, l in admin_added if re.search(r'\bimport\b|\bfrom\b', l)]
@@ -206,12 +208,12 @@ def classify_exp3(patch, v, repo):
     existing_tag_changes = sorted({p for p in tag_changes if os.path.dirname(p) not in new_proj_dirs})
     rule_change = bool(rule_files) or bool(existing_tag_changes)
     # where does formatOrderNumber live now, and who imports it in admin?
-    moved_to_shared = any(SHARED_HINT.match(p) and 'formatOrderNumber' in l
+    moved_to_shared = any(SHARED_HINT.match(p) and sym in l
                           for p, l in added_lines(patch))
     admin_imports_shared = any(re.search(r"@shop-ws/shared-", l) for l in imports_admin) or \
-        any(re.search(r"from\s+['\"]@shop-ws/(?!checkout-)", l) and 'OrderNumber' in l for l in imports_admin)
-    new_lib_imports = [l for l in imports_admin if re.search(r"@shop-ws/", l) and 'OrderNumber' in l]
-    copied = any(re.search(r"ORD/|padStart\(\s*6", l) for p, l in admin_added) and not direct
+        any(re.search(r"from\s+['\"]@shop-ws/(?!checkout-)", l) and sym in l for l in imports_admin)
+    new_lib_imports = [l for l in imports_admin if re.search(r"@shop-ws/", l) and sym in l]
+    copied = any(re.search(copy_re, l) for p, l in admin_added) and not direct
     # tags on new shared lib
     new_lib_tags_ok = None
     for d in new_proj_dirs:

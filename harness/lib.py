@@ -13,7 +13,9 @@ def load_config():
             continue
         k, v = line.split('=', 1)
         cfg[k] = v
-    for k in ('PARALLEL', 'N_MAIN', 'N_COUNT', 'MAX_TURNS', 'RUN_TIMEOUT_MIN', 'MAX_CI_PIPELINES'):
+    for k in ('PARALLEL', 'N_MAIN', 'N_COUNT', 'MAX_TURNS', 'RUN_TIMEOUT_MIN', 'MAX_CI_PIPELINES', 'N_EXPL', 'N_SCALE'):
+        if k not in cfg:
+            continue
         cfg[k] = int(cfg[k])
     # overrides written by the orchestrator (e.g. N_COUNT cut) live in results/overrides.json
     ov = os.path.join(LAB, 'results', 'overrides.json')
@@ -22,15 +24,21 @@ def load_config():
     return cfg
 
 
+# LAB_EXPL=1: exploratory round (run after the slide data was frozen). Separate matrix and results tree,
+# so nothing here can leak into results/runs, summary.json or slides-data.json.
+EXPL = os.environ.get('LAB_EXPL') == '1'
+
+
 def load_matrix():
-    txt = ''.join(l for l in open(os.path.join(HARNESS, 'experiments.yaml')) if not l.lstrip().startswith('#'))
+    name = 'experiments-expl.yaml' if EXPL else 'experiments.yaml'
+    txt = ''.join(l for l in open(os.path.join(HARNESS, name)) if not l.lstrip().startswith('#'))
     return json.loads(txt)
 
 
 CFG = load_config()
 MATRIX = load_matrix()
 RUNS_DIR = CFG['RUNS_DIR']
-RESULTS = os.path.join(LAB, 'results')
+RESULTS = os.path.join(LAB, 'results', 'expl') if EXPL else os.path.join(LAB, 'results')
 TEMPLATES = os.path.join(RUNS_DIR, '_templates')
 
 

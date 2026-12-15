@@ -1,0 +1,28 @@
+# Exploratory round (LAB_EXPL=1), run on 2026-12-15/16 AFTER the slide data was frozen. See HYPOTHESES-EXPLORATORY.md.
+# Results go to results/expl/ and never mix with results/runs. Every experiment has its own same-night control arm.
+{
+  "variants": {
+    "F": {"label": "order + Nx AI (control)",       "baseline": "order-nx-ai",          "mcp": "nx-minimal.json", "plugin": true,  "setup": "none"},
+    "G": {"label": "order + Nx AI + one broken window", "baseline": "order-nx-ai-bw",   "mcp": "nx-minimal.json", "plugin": true,  "setup": "none"},
+    "H": {"label": "order + Nx AI + stale CLAUDE.md", "baseline": "order-nx-ai-staledoc", "mcp": "nx-minimal.json", "plugin": true,  "setup": "none"},
+    "P": {"label": "order + Nx AI + rules guarded in CLAUDE.md", "baseline": "order-nx-ai-guard", "mcp": "nx-minimal.json", "plugin": true, "setup": "none"},
+    "A": {"label": "12 projects, no map",           "baseline": "order",                "mcp": "empty.json",      "plugin": false, "setup": "none"},
+    "K": {"label": "12 projects, Nx AI",            "baseline": "order",                "mcp": "nx-minimal.json", "plugin": true,  "setup": "overlay-nx-ai"},
+    "L": {"label": "52 projects, no map",           "baseline": "order-xl",             "mcp": "empty.json",      "plugin": false, "setup": "none"},
+    "M": {"label": "52 projects, Nx AI",            "baseline": "order-xl",             "mcp": "nx-minimal.json", "plugin": true,  "setup": "overlay-nx-ai"},
+    "S": {"label": "trap, no map",                  "baseline": "order-trap",           "mcp": "empty.json",      "plugin": false, "setup": "none"},
+    "T": {"label": "trap, Nx AI",                   "baseline": "order-trap",           "mcp": "nx-minimal.json", "plugin": true,  "setup": "overlay-nx-ai"},
+    "U": {"label": "trap, one line",                "baseline": "order-trap",           "mcp": "empty.json",      "plugin": false, "setup": "one-line-claude-md"}
+  },
+  "experiments": {
+    "exp6": {"task": "t3", "variants": ["F", "G", "H"], "n": "N_EXPL", "target_project": "admin-feature-orders",   "classifier": "exp3", "judge_rubric": "t3"},
+    "exp7": {"task": "t7", "variants": ["F", "P"],      "n": "N_EXPL", "target_project": "admin-feature-products", "classifier": "exp7", "judge_rubric": "t7"},
+    "exp8": {"task": "t1", "variants": ["A", "K", "L", "M"], "n": "N_SCALE", "target_project": "admin-feature-orders", "classifier": "exp1", "judge_rubric": "t1"},
+    "exp9": {"task": "t1", "variants": ["S", "T", "U"], "n": "N_EXPL", "target_project": "admin-feature-orders",   "classifier": "exp1", "judge_rubric": "t1trap"}
+  },
+  "priority": [
+    ["exp6:F", "exp6:G", "exp6:H", "exp7:F", "exp7:P"],
+    ["exp9:S", "exp9:T", "exp9:U"],
+    ["exp8:A", "exp8:K", "exp8:L", "exp8:M"]
+  ]
+}
