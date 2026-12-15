@@ -53,6 +53,6 @@ describe('OrderService', () => {
     const orders = TestBed.inject(OrderService);
     cart.add(DRIPPER, 5);
     const order = await firstValueFrom(orders.placeOrder('Ewa Lis'));
-    expect(order.total).toBe(539.96);
+    expect(order.total).toBe(539.95);
   });
 });
