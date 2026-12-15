@@ -297,7 +297,7 @@ function g3(mode){
  }
  s+=n.map(([id,[x,y,label,t]])=>{const w=label.length*8.2+28;return `<g><rect x="${x-w/2}" y="${y-18}" width="${w}" height="36" rx="${t==='app'?18:6}" fill="${t==='app'?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:${t==='app'?'var(--bg)':'var(--ink)'}">${label}</text>${tidy?`<text x="${x}" y="${y+34}" text-anchor="middle" class="sub">${scope[id]}</text>`:''}</g>`}).join('');
  $('g3').innerHTML=s;
- $('g3cap').textContent=tidy?'Tags + depConstraints. 10 of 10 agents stated the rule in their own words before editing, then extracted the helper to shared-util-format. None hit the lint error.':'No tags, depConstraints "*", three legacy eslint-disabled shortcuts. The agents took the shortcut the rules allowed, and none copied the eslint-disable hacks.';
+ $('g3cap').textContent=tidy?'Tags + depConstraints. All 10 agents saw the boundary rules before their first edit, stated the rule in their own words, and extracted the helper to shared-util-format. None hit the lint error.':'No tags, depConstraints "*", three legacy eslint-disabled shortcuts. The agents took the shortcut the rules allowed, and none copied the eslint-disable hacks.';
  $('t-messy').setAttribute('aria-pressed',!tidy);$('t-tidy').setAttribute('aria-pressed',tidy);
 }
 $('t-messy').onclick=()=>g3('messy');$('t-tidy').onclick=()=>g3('tidy');g3('messy');
@@ -309,7 +309,7 @@ pick3(E[0]);document.querySelector('#s3e .chip').setAttribute('aria-pressed','tr
 /* ================= EXP1 ================= */
 const e1=D.exp1, V1=['A','B','C','D'], VL={A:'A no map',B:'B Nx AI',C:'C + full MCP',D:'D one line'};
 $('t-vict').textContent=`${e1.filter(r=>(r.ver.victims||[]).length).length}/${e1.length}`;
-const mt=v=>med(e1.filter(r=>r.v===v).map(r=>r.tok));
+const ag=v=>A[(v==='D'?'exp2:':'exp1:')+v];const mt=v=>ag(v).tokens_total.median;
 $('t-tok').textContent=`${k(mt('A'))} → ${k(mt('B'))}`;
 $('t-aff').textContent=`${e1.filter(r=>r.v==='D'&&r.nx.nx_affected).length}/10`;
 const deps=['shop','checkout-feature','catalog-feature','admin-feature-orders','admin-feature-products','util-format tests'];
@@ -332,8 +332,8 @@ function g1(mode){
 $('t-flip').onclick=()=>g1('flip');$('t-did').onclick=()=>g1('did');g1('did');
 const bars=(el,vals,fmt,hotKey)=>{const mx=Math.max(...vals.map(v=>v[1]));el.innerHTML=vals.map(([l,v])=>`<div class="bar"><span>${esc(l)}</span><i class="${l===hotKey?'r':''}" style="width:${(v/mx*100).toFixed(1)}%"></i><em>${esc(fmt(v))}</em></div>`).join('')};
 bars($('b1tok'),V1.map(v=>[VL[v],mt(v)]),k,VL.B);
-bars($('b1time'),V1.map(v=>[VL[v],med(e1.filter(r=>r.v===v).map(r=>r.dur))]),v=>v+' s',VL.B);
-bars($('b1cost'),V1.map(v=>[VL[v],med(e1.filter(r=>r.v===v).map(r=>r.cost))]),v=>'$'+v.toFixed(3),VL.B);
+bars($('b1time'),V1.map(v=>[VL[v],ag(v).duration_s.median]),v=>Math.round(v)+' s',VL.B);
+bars($('b1cost'),V1.map(v=>[VL[v],ag(v).cost_usd.median]),v=>'$'+v.toFixed(3),VL.B);
 $('s1').innerHTML=V1.map(v=>`<div class="lbl">${VL[v]}</div><div class="strip" id="s1${v}"></div>`).join('');
 const pick1=r=>{$('d1').innerHTML=runDetail(r,`<span>broke <b>${(r.ver.victims||[]).length} projects</b></span><span>nx affected <b>${r.nx.nx_affected?'yes':'no'}</b></span><span>MCP calls <b>${r.mcp}</b></span>`)};
 V1.forEach(v=>strip($('s1'+v),e1.filter(r=>r.v===v),r=>r.dur+'s',r=>(r.ver.victims||[]).length>0,pick1));
@@ -370,7 +370,7 @@ const ok4=done.filter(x=>x.verdict==='correct').length;$('h4title').textContent=
 /* ================= EXP5 ================= */
 const e5=D.exp5, A5=e5.filter(r=>r.v==='A'), B5=e5.filter(r=>r.v==='B');
 $('g-gen').textContent=`${B5.filter(r=>r.gen).length}/${B5.length}`;$('g-genA').textContent=`${A5.filter(r=>r.gen).length} of ${A5.length}`;
-$('g-rule').textContent=`${B5.filter(r=>!r.greenOrder).length}/${B5.length}`;
+$('g-rule').textContent=`${X.exp5_B.root_lint_rules_changed}/${X.exp5_B.n}`;
 const locs=rs=>{const m={};rs.forEach(r=>m[r.lib]=(m[r.lib]||0)+1);return m};
 $('g-loc').textContent=`${Object.keys(locs(B5)).length} vs ${Object.keys(locs(A5)).length}`;
 const all=Object.keys({...locs(A5),...locs(B5)}).sort();
@@ -400,7 +400,8 @@ $('meth').innerHTML=[
 $('care').innerHTML=[
  'One model, one small Angular workspace, one evening: strong patterns, not statistics.',
  'Exp1\'s trap was visible from the call site; a harder blast-radius task might separate the setups.',
- 'Exp4 and 4b ran after the planned cutoff, once the Nx Cloud VCS integration was connected; n = 3 per case and round where available.',
+ 'Exp4 and 4b ran after the planned cutoff, once the Nx Cloud VCS integration was connected; n = 3 per case and round.',
+ 'The n = 3 replication of Exp4 was decided after seeing the first run, and the "fixed time zone" wording in SELF_HEALING.md was written by the experimenter: treat the F3 split (2 of 3 vs 0 of 3) as a weak signal.',
  'Agents ran under the author\'s Claude login with the global CLAUDE.md excluded (documented fallback).'
 ].map(x=>`<li>${esc(x)}</li>`).join('');
 $('src').innerHTML=[[GH+'/blob/main/REPORT.md','Full report'],[GH+'/blob/main/SLIDES.md','Slide numbers with sources'],[GH+'/blob/main/HYPOTHESES.md','Pre-registered hypotheses'],[GH+'/blob/main/DECISIONS.md','Every decision, logged'],[GH+'/tree/main/results','Raw results'],[GH+'/blob/main/demo/live-exp3.sh','Live demo script']].map(([h,t])=>`<li>${link(h,t)}</li>`).join('');

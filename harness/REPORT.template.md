@@ -30,7 +30,7 @@ Subject model: {{SLIDE:SUBJECT_MODEL}}. {{SLIDE:TOTAL_RUNS}} valid subject runs,
 | 11 | …but the generator didn't make the results more consistent | Jaccard {{SLIDE:EXP5_B_CONSISTENCY}} vs {{SLIDE:EXP5_A_CONSISTENCY}}; lib placed in 5 vs 2 locations | medium | exp5-B-6 | 5 |
 | 12 | With a generator, the agent invented a new scope and edited the rules | 2 of 10 B runs added `scope:reviews` + depConstraints | medium | exp5-B-6 | 5 |
 | 13 | Self-Healing CI read the PR intent: fixed tests vs code correctly | 24 of 24 proposals correct and verified (blind judge), median {{SLIDE:EXP4_TIME_TO_FIX}} | strong for these 4 cases (n = 3 per cell, post-deadline) | PR #5 / #7 | 4 |
-| 14 | Your SELF_HEALING.md is a prompt: it was followed literally | F3: code fixed 3/3 without the file; test TZ pinned 2/3 with it | medium (n = 3 per arm) | PR #6 vs #10 | 4 |
+| 14 | Self-Healing can follow your SELF_HEALING.md literally | F3: test TZ pinned 2/3 with the file, 0/3 without | weak (n = 3 per arm, p ≈ 0.2) | PR #6 vs #10 | 4 |
 
 ## 3. Experiments
 
@@ -121,7 +121,7 @@ So 4b never exercised a self-healing fix: the task produced no CI failure to hea
 - **H4b**: R2 correct 12/12 ≥ R1 12/12, wrong 0 ≤ 1, so it is **confirmed, trivially**: there was nothing left to improve. The only observable effect of the instruction file was F3's strategy change (2/3 vs 0/3).
 - **H4c** (median ≤ 10 min): **confirmed** (under a minute).
 - **H4d**: **inconclusive** (see 4b).
-- **Caveats:** n = 3 per case and round, run after the cutoff. The cases were written by me and are textbook-sized, and the PR descriptions state the intent unusually clearly.
+- **Caveats:** n = 3 per case and round, run after the cutoff. The replication was decided after seeing the n1 results (DECISIONS #26). The "fixed time zone" wording that R2 followed was written by me into `.nx/SELF_HEALING.md`. 2/3 vs 0/3 is a weak signal (one-sided Fisher p ≈ 0.2). The cases were written by me and are textbook-sized, and the PR descriptions state the intent unusually clearly.
 
 ### Exp5 — Generator vs freehand (A, B)
 
@@ -176,7 +176,7 @@ So 4b never exercised a self-healing fix: the task produced no CI failure to hea
 
 ## 8. Live demo
 
-**Clickable walkthrough (no network or login needed on stage):** https://claude.ai/artifact/T2HtdJVJPJUNr64wSJuJQ8 (private until you share it). It is generated from `results/` by `demo/build_demo.py`. It has six views:
+**Clickable walkthrough:** https://claude.ai/artifact/T2HtdJVJPJUNr64wSJuJQ8. It needs network and your claude.ai login, and it is private: only you can share it, from its page on claude.ai, if the audience should click through. **Offline fallback:** open `demo/clickable/index.html` from the repo directly in a browser. It is self-contained; without network the fonts fall back to system fonts. It is generated from `results/` by `demo/build_demo.py`. It has six views:
 - Repo structure: the messy/tidy graph toggle plus all 20 Exp3 runs.
 - Blast radius: Exp1, with 40 runs.
 - Self-Healing CI: a 4 × 6 grid of the 24 proposals with real diffs.
