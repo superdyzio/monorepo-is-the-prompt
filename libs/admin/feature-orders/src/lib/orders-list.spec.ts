@@ -26,6 +26,6 @@ describe('OrdersList', () => {
     const totals = Array.from(el.querySelectorAll('.order-total')).map(
       (td) => td.textContent,
     );
-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);
+    expect(totals).toEqual(['1 249,00 PLN', '229,79 PLN', '118,50 PLN']);
   });
 });
