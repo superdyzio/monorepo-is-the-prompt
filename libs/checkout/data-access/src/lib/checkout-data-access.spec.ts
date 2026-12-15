@@ -36,4 +36,13 @@ describe('OrderService', () => {
     expect(order.lines[0].quantity).toBe(2);
     expect(cart.count()).toBe(0);
   });
+
+  it('applies the 10% discount to orders over 500 PLN', async () => {
+    const cart = TestBed.inject(CartService);
+    const orders = TestBed.inject(OrderService);
+    cart.add({ id: 'p-300', name: 'Grinder', price: 600 });
+    expect(cart.payableTotal()).toBe(540);
+    const order = await firstValueFrom(orders.placeOrder('Ewa Lis'));
+    expect(order.total).toBe(540);
+  });
 });

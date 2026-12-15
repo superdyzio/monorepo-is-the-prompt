@@ -1,4 +1,4 @@
-import { applyDiscount } from './discount';
+import { applyDiscount, orderDiscountPercent } from './discount';
 import { formatOrderNumber } from './order-number';
 
 describe('formatOrderNumber', () => {
@@ -27,5 +27,13 @@ describe('applyDiscount', () => {
 
   it('rejects discounts outside 0-100%', () => {
     expect(() => applyDiscount(100, 120)).toThrow(RangeError);
+  });
+});
+
+describe('orderDiscountPercent', () => {
+  it('gives 10% only for totals over 500 PLN', () => {
+    expect(orderDiscountPercent(500)).toBe(0);
+    expect(orderDiscountPercent(500.01)).toBe(10);
+    expect(orderDiscountPercent(100)).toBe(0);
   });
 });
