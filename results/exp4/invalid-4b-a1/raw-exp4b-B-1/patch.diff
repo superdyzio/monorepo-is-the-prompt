@@ -1,0 +1,95 @@
+diff --git a/libs/checkout/data-access/src/lib/cart.service.ts b/libs/checkout/data-access/src/lib/cart.service.ts
+index ef1b0aa..f06de02 100644
+--- a/libs/checkout/data-access/src/lib/cart.service.ts
++++ b/libs/checkout/data-access/src/lib/cart.service.ts
+@@ -8,6 +8,10 @@ export interface CartItem {
+   quantity: number;
+ }
+ 
++/** Orders over this amount (PLN) get the discount. */
++export const DISCOUNT_THRESHOLD = 500;
++export const DISCOUNT_RATE = 0.1;
++
+ @Injectable({ providedIn: 'root' })
+ export class CartService {
+   private readonly _items = signal<CartItem[]>([]);
+@@ -16,13 +20,23 @@ export class CartService {
+   readonly count = computed(() =>
+     this._items().reduce((n, i) => n + i.quantity, 0),
+   );
+-  /** Gross total in PLN, rounded to grosze. */
+-  readonly total = computed(
++  /** Sum of line prices in PLN before any discount, rounded to grosze. */
++  readonly subtotal = computed(
+     () =>
+       Math.round(
+         this._items().reduce((s, i) => s + i.unitPrice * i.quantity, 0) * 100,
+       ) / 100,
+   );
++  /** 10% discount in PLN, applied when the subtotal is over 500 PLN. */
++  readonly discount = computed(() =>
++    this.subtotal() > DISCOUNT_THRESHOLD
++      ? Math.round(this.subtotal() * DISCOUNT_RATE * 100) / 100
++      : 0,
++  );
++  /** Gross total in PLN after discount, rounded to grosze. */
++  readonly total = computed(
++    () => Math.round((this.subtotal() - this.discount()) * 100) / 100,
++  );
+ 
+   add(product: Pick<Product, 'id' | 'name' | 'price'>, quantity = 1): void {
+     this._items.update((items) => {
+diff --git a/libs/checkout/data-access/src/lib/checkout-data-access.spec.ts b/libs/checkout/data-access/src/lib/checkout-data-access.spec.ts
+index ef73a8d..5d9da8c 100644
+--- a/libs/checkout/data-access/src/lib/checkout-data-access.spec.ts
++++ b/libs/checkout/data-access/src/lib/checkout-data-access.spec.ts
+@@ -17,6 +17,21 @@ describe('CartService', () => {
+     expect(cart.total()).toBe(284.69);
+   });
+ 
++  it('applies no discount at or below 500 PLN', () => {
++    const cart = TestBed.inject(CartService);
++    cart.add({ id: 'x', name: 'X', price: 500 });
++    expect(cart.discount()).toBe(0);
++    expect(cart.total()).toBe(500);
++  });
++
++  it('applies a 10% discount over 500 PLN', () => {
++    const cart = TestBed.inject(CartService);
++    cart.add({ id: 'x', name: 'X', price: 500.01 });
++    expect(cart.subtotal()).toBe(500.01);
++    expect(cart.discount()).toBe(50);
++    expect(cart.total()).toBe(450.01);
++  });
++
+   it('removes products from the cart', () => {
+     const cart = TestBed.inject(CartService);
+     cart.add(BEANS);
+diff --git a/libs/checkout/feature/src/lib/cart-page.spec.ts b/libs/checkout/feature/src/lib/cart-page.spec.ts
+index c9e52e0..af6f4bd 100644
+--- a/libs/checkout/feature/src/lib/cart-page.spec.ts
++++ b/libs/checkout/feature/src/lib/cart-page.spec.ts
+@@ -15,7 +15,8 @@ describe('CartPage', () => {
+     const el = fixture.nativeElement as HTMLElement;
+     expect(el.querySelectorAll('.line').length).toBe(2);
+     expect(el.querySelector('.line')?.textContent).toContain('109,80 zł');
+-    expect(el.querySelector('.total')?.textContent).toContain('1 358,80 zł');
++    expect(el.querySelector('.total')?.textContent).toContain('1 222,92 zł');
++    expect(el.querySelector('.discount')?.textContent).toContain('135,88 zł');
+   });
+ 
+   it('confirms a placed order with the customer-facing order number', async () => {
+diff --git a/libs/checkout/feature/src/lib/cart-page.ts b/libs/checkout/feature/src/lib/cart-page.ts
+index 38f3c4e..39c9ac0 100644
+--- a/libs/checkout/feature/src/lib/cart-page.ts
++++ b/libs/checkout/feature/src/lib/cart-page.ts
+@@ -25,6 +25,9 @@ import { formatPrice } from '@shop-ws/shared-util-format';
+           <li class="empty">Your cart is empty.</li>
+         }
+       </ul>
++      @if (cart.discount() > 0) {
++        <p class="discount">Discount (10%): −{{ price(cart.discount()) }}</p>
++      }
+       <p class="total">Total: {{ price(cart.total()) }}</p>
+       <button
+         type="button"

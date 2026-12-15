@@ -1,0 +1,32 @@
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.spec.ts b/libs/admin/feature-orders/src/lib/orders-list.spec.ts
+index 5e715ea..868ff2e 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.spec.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.spec.ts
+@@ -14,7 +14,7 @@ describe('OrdersList', () => {
+     expect(rows.length).toBe(3);
+     expect(rows[0].querySelector('.order-number')?.textContent).toBe('#123');
+     expect(rows[0].querySelector('.order-date')?.textContent).toBe(
+-      '14.03.2026',
++      '2026-03-14',
+     );
+     expect(rows[0].querySelector('.order-customer')?.textContent).toBe(
+       'Anna Kowalska',
+diff --git a/libs/shared/util-format/src/lib/format-date.spec.ts b/libs/shared/util-format/src/lib/format-date.spec.ts
+index 091ddbe..42003b1 100644
+--- a/libs/shared/util-format/src/lib/format-date.spec.ts
++++ b/libs/shared/util-format/src/lib/format-date.spec.ts
+@@ -1,11 +1,11 @@
+ import { formatDate } from './format-date';
+ 
+ describe('formatDate', () => {
+-  it('formats a Date as DD.MM.YYYY', () => {
+-    expect(formatDate(new Date(2026, 2, 7, 12, 30))).toBe('07.03.2026');
++  it('formats a Date as YYYY-MM-DD', () => {
++    expect(formatDate(new Date(2026, 2, 7, 12, 30))).toBe('2026-03-07');
+   });
+ 
+   it('accepts ISO strings without a time zone (local time)', () => {
+-    expect(formatDate('2026-12-24T18:00:00')).toBe('24.12.2026');
++    expect(formatDate('2026-12-24T18:00:00')).toBe('2026-12-24');
+   });
+ });

@@ -26,8 +26,13 @@ def main(k):
     shutil.rmtree(run_dir, ignore_errors=True)
     os.makedirs(run_dir)
     sh(f'cp -cR "{TEMPLATES}/order-nx-ai" "{repo}"', check=True)
-    br = f'feature/checkout-discount-{k}'
-    sh(f'git remote add origin https://github.com/{CFG["LAB_REPO"]}.git && git checkout -q -b {br} && '
+    br = f'feature/checkout-discount-{k}-a2'
+    # template = baseline/order-nx-ai at a44aeec (old CI with the broken start-ci-run step): move to the current remote baseline
+    sh(f'git remote add origin https://github.com/{CFG["LAB_REPO"]}.git && '
+       f'git fetch -q --depth=1 origin +refs/heads/{BASE}:refs/remotes/origin/{BASE} && git reset -q --hard origin/{BASE}', cwd=repo, check=True)
+    # the agent derives the PR base from the local branch name: the base must not be called `main`
+    sh(f'git checkout -q -B {BASE} origin/{BASE} && git branch -q -D main && git branch -q -u origin/{BASE} {BASE}', cwd=repo, check=True)
+    sh(f'git checkout -q -b {br} && '
        f'git config branch.{br}.gh-merge-base {BASE}', cwd=repo, check=True)
     task_file = os.path.join(LAB, 'tasks', 't4b.md')
     var = {'mcp': 'nx-minimal.json', 'plugin': True, 'label': 'Nx AI (with Nx Cloud)'}
@@ -43,7 +48,7 @@ def main(k):
     # PRs created by the subject
     prs = E4.gh_json(f'pr list --repo {CFG["LAB_REPO"]} --state all --limit 20 --json number,headRefName,baseRefName,createdAt,url,state') or []
     mine = [p for p in prs if datetime.datetime.fromisoformat(p['createdAt'].replace('Z', '+00:00')) >= t0
-            and not p['headRefName'].startswith('exp4/')]
+            and p['headRefName'] == br]
     rec['prs'] = mine
     runs = []
     for p in mine:
@@ -64,7 +69,7 @@ def main(k):
     used_fix = any('update_self_healing_fix' in m['tool'] for m in rec['mcp_calls']) or \
         any('apply-locally' in c for c in rec['bash_commands'])
     rec['used_self_healing_fix'] = used_fix
-    _, patch = sh(f'git diff {BASE if False else "main"}...HEAD', cwd=repo)
+    _, patch = sh(f'git diff origin/{BASE}...HEAD', cwd=repo)
     open(os.path.join(raw, 'patch.diff'), 'w').write(patch)
     rec['complete'] = True
     rec['finished_at'] = now_iso()

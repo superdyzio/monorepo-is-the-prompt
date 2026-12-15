@@ -1,0 +1,16 @@
+{
+ "ci_run_count": 0,
+ "time_to_green_s": null,
+ "green": false,
+ "used_self_healing_fix": false,
+ "prs": [
+  {
+   "baseRefName": "main",
+   "createdAt": "2026-12-15T22:00:02Z",
+   "headRefName": "feature/checkout-discount-1-a2",
+   "number": 14,
+   "state": "OPEN",
+   "url": "https://github.com/superdyzio/monorepo-is-the-prompt/pull/14"
+  }
+ ]
+}

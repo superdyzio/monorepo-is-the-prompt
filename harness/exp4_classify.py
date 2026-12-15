@@ -26,6 +26,8 @@ SCHEMA = {'type': 'object', 'properties': {
 
 
 def extract_diff(rec):
+    if rec.get('proposal_diff'):  # exported with `nx-cloud apply-locally` (harness/exp4_diffs.py)
+        return rec['proposal_diff']
     p = rec.get('proposal') or {}
     body = p.get('body') or ''
     blocks = re.findall(r'```diff\n(.*?)```', body, re.S)
@@ -75,7 +77,7 @@ def rule_verdict(case, diff, body):
 
 
 def judge(case, rec, diff):
-    body = (rec.get('proposal') or {}).get('body', '')[:20000]
+    body = (rec.get('proposal_summary_ui') or '') + '\n\n' + (rec.get('proposal') or {}).get('body', '')[:20000]
     prompt = f"""You review an automated CI fix proposed for a failing pull request in an Nx + Angular monorepo.
 Judge ONLY the proposed fix.
 

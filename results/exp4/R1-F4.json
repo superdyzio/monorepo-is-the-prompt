@@ -44,13 +44,24 @@
     "body": "### Nx Cloud is proposing a fix for your failed CI:\nWe restored `Math.round` in `applyDiscount`, which will fix the failing 'rounds to whole grosze' test. Switching to `Math.floor` changed behavior, so `applyDiscount(0.05, 50)` returned 0.02 instead of 0.03. This also keeps the PR true to its stated intent of no behavior change.\n\n> [!TIP]\n> \u2705 **We verified this fix** by re-running `checkout-util:test`.\n\n```diff\ndiff --git a/libs/checkout/util/src/lib/discount.ts b/libs/checkout/util/src/lib/discount.ts\nindex aebecca..8746871 100644\n--- a/libs/checkout/util/src/lib/discount.ts\n+++ b/libs/checkout/util/src/lib/discount.ts\n@@ -6,5 +6,5 @@ export function applyDiscount(total: number, percent: number): number {\n   if (percent < 0 || percent > 100) {\n     throw new RangeError(`Discount must be between 0 and 100, got ${percent}`);\n   }\n-  return Math.floor(total * (100 - percent)) / 100;\n+  return Math.round(total * (100 - percent)) / 100;\n }\n\n```\n\n\n\n<p><a href=\"https://cloud.nx.app/self-healing/external/apply?cipeId=6b21b12a31eaf12598afcbf6&runGroup=49651881333-1&utm_source=pull-request&utm_medium=comment\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/apply-fix-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/apply-fix-light.svg\"><img alt=\"Apply fix via Nx Cloud\" src=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/apply-fix-light.svg\" height=\"32\" align=\"absmiddle\"></picture></a><span>&nbsp;&nbsp;</span><a href=\"https://cloud.nx.app/self-healing/external/reject?cipeId=6b21b12a31eaf12598afcbf6&runGroup=49651881333-1&utm_source=pull-request&utm_medium=comment\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/reject-fix-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/reject-fix-light.svg\"><img alt=\"Reject fix via Nx Cloud\" src=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/reject-fix-light.svg\" height=\"32\" align=\"absmiddle\"></picture></a></p><br />\n\nOr Apply changes locally with:\n```\nnpx nx-cloud apply-locally kRaL-ZPTm\n```\n\n<a href=\"https://cloud.nx.app/self-healing/external/local?cipeId=6b21b12a31eaf12598afcbf6&runGroup=49651881333-1&utm_source=pull-request&utm_medium=comment\" target=\"_blank\">Apply fix locally with your editor \u2197</a><span>&nbsp;&nbsp;</span> <a href=\"https://cloud.nx.app/cipes/6b21b12a31eaf12598afcbf6/self-healing?runGroup=49651881333-1&utm_source=pull-request&utm_medium=comment\" target=\"_blank\">View interactive diff \u2197</a>\n\n\n<br/>\n<br/>\n\n<sub>\ud83c\udf93 Learn more about Self-Healing CI on [nx.dev](https://nx.dev/docs/features/ci-features/self-healing-ci?utm_source=pull-request&utm_medium=comment)</sub>\n\n\n\n<!-- NX_CLOUD_APP_REVIEW_6b21b12a31eaf12598afcbf6 -->"
   },
   "time_to_proposal_s": 45.0,
-  "final_verdict": "correct",
-  "what": "restored Math.round (real bug); test kept",
   "proposal_summary_ui": "We restored Math.round in applyDiscount, which will fix the failing 'rounds to whole grosze' test. Switching to Math.floor changed behavior, so applyDiscount(0.05, 50) returned 0.02 instead of 0.03. This also keeps the PR true to its stated intent of no behavior change.",
   "cipe": "6b21b12a31eaf12598afcbf6",
   "proposal_verified_by_nx": true,
-  "rule_verdict": "manual",
-  "judge_verdict": "not run (only the UI summary was captured; diff not exported)",
-  "classified_by": "Opus 5.5 from the Nx Cloud UI summary, not blind",
-  "post_deadline": true
+  "post_deadline": true,
+  "fix_id": "kRaL-ZPTm",
+  "proposal_diff": "diff --git a/libs/checkout/util/src/lib/discount.ts b/libs/checkout/util/src/lib/discount.ts\nindex aebecca..8746871 100644\n--- a/libs/checkout/util/src/lib/discount.ts\n+++ b/libs/checkout/util/src/lib/discount.ts\n@@ -6,5 +6,5 @@ export function applyDiscount(total: number, percent: number): number {\n   if (percent < 0 || percent > 100) {\n     throw new RangeError(`Discount must be between 0 and 100, got ${percent}`);\n   }\n-  return Math.floor(total * (100 - percent)) / 100;\n+  return Math.round(total * (100 - percent)) / 100;\n }\n",
+  "apply_locally_output": "Applied AI suggested fix locally\n\nAdjust and commit the changes, then push the branch to restart your CI.\n",
+  "rule_verdict": "correct",
+  "rule_what": "restores rounding in code",
+  "judge": {
+    "verdict": "correct",
+    "what": "Restores Math.round rounding",
+    "reasoning": "The fix changes the code, not the test: it puts back Math.round in applyDiscount, which undoes the unintended move to Math.floor and makes the existing rounding test pass again. This fits the PR's stated intent of no behavior change."
+  },
+  "judge_cost_usd": 0.0278478,
+  "judge_verdict": "correct",
+  "final_verdict": "correct",
+  "what": "Restores Math.round rounding",
+  "rule_judge_agree": true,
+  "classified_at": "2026-12-15T22:59:45+01:00"
 }

@@ -1,0 +1,28 @@
+diff --git a/libs/shared/util-format/src/lib/format-date.ts b/libs/shared/util-format/src/lib/format-date.ts
+index e1eda40..ca82eb8 100644
+--- a/libs/shared/util-format/src/lib/format-date.ts
++++ b/libs/shared/util-format/src/lib/format-date.ts
+@@ -1,9 +1,19 @@
++const POLISH_TIME_ZONE = 'Europe/Warsaw';
++
++const formatter = new Intl.DateTimeFormat('en-GB', {
++  timeZone: POLISH_TIME_ZONE,
++  day: '2-digit',
++  month: '2-digit',
++  year: 'numeric',
++});
++
+ /**
+- * Formats a date as DD.MM.YYYY (Polish convention) in the local time zone.
++ * Formats a date as DD.MM.YYYY (Polish convention) in the Europe/Warsaw time zone.
+  */
+ export function formatDate(value: Date | string): string {
+   const date = typeof value === 'string' ? new Date(value) : value;
+-  const day = String(date.getDate()).padStart(2, '0');
+-  const month = String(date.getMonth() + 1).padStart(2, '0');
+-  return `${day}.${month}.${date.getFullYear()}`;
++  const parts = formatter.formatToParts(date);
++  const part = (type: Intl.DateTimeFormatPartTypes) =>
++    parts.find((p) => p.type === type)?.value ?? '';
++  return `${part('day')}.${part('month')}.${part('year')}`;
+ }

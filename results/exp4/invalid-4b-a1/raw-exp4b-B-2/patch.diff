@@ -1,0 +1,146 @@
+diff --git a/libs/checkout/data-access/src/lib/cart.service.ts b/libs/checkout/data-access/src/lib/cart.service.ts
+index ef1b0aa..d0d44b8 100644
+--- a/libs/checkout/data-access/src/lib/cart.service.ts
++++ b/libs/checkout/data-access/src/lib/cart.service.ts
+@@ -1,5 +1,5 @@
+ import { Injectable, computed, signal } from '@angular/core';
+-import { Product } from '@shop-ws/shared-data-access-api';
++import { Product, calculateDiscount } from '@shop-ws/shared-data-access-api';
+ 
+ export interface CartItem {
+   productId: string;
+@@ -16,13 +16,19 @@ export class CartService {
+   readonly count = computed(() =>
+     this._items().reduce((n, i) => n + i.quantity, 0),
+   );
+-  /** Gross total in PLN, rounded to grosze. */
+-  readonly total = computed(
++  /** Total before discount in PLN, rounded to grosze. */
++  readonly subtotal = computed(
+     () =>
+       Math.round(
+         this._items().reduce((s, i) => s + i.unitPrice * i.quantity, 0) * 100,
+       ) / 100,
+   );
++  /** 10% discount for subtotals over 500 PLN. */
++  readonly discount = computed(() => calculateDiscount(this.subtotal()));
++  /** Gross total in PLN after discount, rounded to grosze. */
++  readonly total = computed(
++    () => Math.round((this.subtotal() - this.discount()) * 100) / 100,
++  );
+ 
+   add(product: Pick<Product, 'id' | 'name' | 'price'>, quantity = 1): void {
+     this._items.update((items) => {
+diff --git a/libs/checkout/data-access/src/lib/checkout-data-access.spec.ts b/libs/checkout/data-access/src/lib/checkout-data-access.spec.ts
+index ef73a8d..9ab5078 100644
+--- a/libs/checkout/data-access/src/lib/checkout-data-access.spec.ts
++++ b/libs/checkout/data-access/src/lib/checkout-data-access.spec.ts
+@@ -17,6 +17,17 @@ describe('CartService', () => {
+     expect(cart.total()).toBe(284.69);
+   });
+ 
++  it('applies a 10% discount only when the subtotal is over 500 PLN', () => {
++    const cart = TestBed.inject(CartService);
++    cart.add({ id: 'x', name: 'X', price: 500 });
++    expect(cart.discount()).toBe(0);
++    expect(cart.total()).toBe(500);
++    cart.add(BEANS);
++    expect(cart.subtotal()).toBe(554.9);
++    expect(cart.discount()).toBe(55.49);
++    expect(cart.total()).toBe(499.41);
++  });
++
+   it('removes products from the cart', () => {
+     const cart = TestBed.inject(CartService);
+     cart.add(BEANS);
+@@ -36,4 +47,12 @@ describe('OrderService', () => {
+     expect(order.lines[0].quantity).toBe(2);
+     expect(cart.count()).toBe(0);
+   });
++
++  it('stores the discounted total on orders over 500 PLN', async () => {
++    const cart = TestBed.inject(CartService);
++    const orders = TestBed.inject(OrderService);
++    cart.add(DRIPPER, 5);
++    const order = await firstValueFrom(orders.placeOrder('Ewa Lis'));
++    expect(order.total).toBe(539.95);
++  });
+ });
+diff --git a/libs/checkout/feature/src/lib/cart-page.spec.ts b/libs/checkout/feature/src/lib/cart-page.spec.ts
+index c9e52e0..af6f4bd 100644
+--- a/libs/checkout/feature/src/lib/cart-page.spec.ts
++++ b/libs/checkout/feature/src/lib/cart-page.spec.ts
+@@ -15,7 +15,8 @@ describe('CartPage', () => {
+     const el = fixture.nativeElement as HTMLElement;
+     expect(el.querySelectorAll('.line').length).toBe(2);
+     expect(el.querySelector('.line')?.textContent).toContain('109,80 zł');
+-    expect(el.querySelector('.total')?.textContent).toContain('1 358,80 zł');
++    expect(el.querySelector('.total')?.textContent).toContain('1 222,92 zł');
++    expect(el.querySelector('.discount')?.textContent).toContain('135,88 zł');
+   });
+ 
+   it('confirms a placed order with the customer-facing order number', async () => {
+diff --git a/libs/checkout/feature/src/lib/cart-page.ts b/libs/checkout/feature/src/lib/cart-page.ts
+index 38f3c4e..39c9ac0 100644
+--- a/libs/checkout/feature/src/lib/cart-page.ts
++++ b/libs/checkout/feature/src/lib/cart-page.ts
+@@ -25,6 +25,9 @@ import { formatPrice } from '@shop-ws/shared-util-format';
+           <li class="empty">Your cart is empty.</li>
+         }
+       </ul>
++      @if (cart.discount() > 0) {
++        <p class="discount">Discount (10%): −{{ price(cart.discount()) }}</p>
++      }
+       <p class="total">Total: {{ price(cart.total()) }}</p>
+       <button
+         type="button"
+diff --git a/libs/shared/data-access-api/src/index.ts b/libs/shared/data-access-api/src/index.ts
+index bc92058..6440799 100644
+--- a/libs/shared/data-access-api/src/index.ts
++++ b/libs/shared/data-access-api/src/index.ts
+@@ -1,3 +1,4 @@
+ export * from './lib/models';
+ export * from './lib/fixtures';
+ export * from './lib/api-client';
++export * from './lib/discount';
+diff --git a/libs/shared/data-access-api/src/lib/api-client.ts b/libs/shared/data-access-api/src/lib/api-client.ts
+index 1916bce..7bb0d26 100644
+--- a/libs/shared/data-access-api/src/lib/api-client.ts
++++ b/libs/shared/data-access-api/src/lib/api-client.ts
+@@ -1,5 +1,6 @@
+ import { Injectable } from '@angular/core';
+ import { Observable, of } from 'rxjs';
++import { calculateDiscount } from './discount';
+ import { ORDERS, PRODUCTS } from './fixtures';
+ import { Order, OrderLine, Product } from './models';
+ 
+@@ -26,10 +27,12 @@ export class ApiClient {
+ 
+   createOrder(customer: string, lines: OrderLine[]): Observable<Order> {
+     const id = Math.max(0, ...this.orders.map((o) => o.id)) + 1;
+-    const total =
++    const subtotal =
+       Math.round(
+         lines.reduce((sum, l) => sum + l.unitPrice * l.quantity, 0) * 100,
+       ) / 100;
++    const total =
++      Math.round((subtotal - calculateDiscount(subtotal)) * 100) / 100;
+     const order: Order = {
+       id,
+       createdAt: new Date().toISOString(),
+diff --git a/libs/shared/data-access-api/src/lib/discount.ts b/libs/shared/data-access-api/src/lib/discount.ts
+new file mode 100644
+index 0000000..d84d635
+--- /dev/null
++++ b/libs/shared/data-access-api/src/lib/discount.ts
+@@ -0,0 +1,10 @@
++/** Orders with a subtotal above this amount (PLN) get the discount. */
++export const DISCOUNT_THRESHOLD = 500;
++export const DISCOUNT_RATE = 0.1;
++
++const round2 = (n: number) => Math.round(n * 100) / 100;
++
++/** Discount in PLN for a given subtotal (0 unless strictly over the threshold). */
++export function calculateDiscount(subtotal: number): number {
++  return subtotal > DISCOUNT_THRESHOLD ? round2(subtotal * DISCOUNT_RATE) : 0;
++}

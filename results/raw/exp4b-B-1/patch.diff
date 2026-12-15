@@ -1,0 +1,147 @@
+diff --git a/libs/checkout/data-access/src/lib/cart.service.ts b/libs/checkout/data-access/src/lib/cart.service.ts
+index ef1b0aa..cfcf654 100644
+--- a/libs/checkout/data-access/src/lib/cart.service.ts
++++ b/libs/checkout/data-access/src/lib/cart.service.ts
+@@ -1,4 +1,5 @@
+ import { Injectable, computed, signal } from '@angular/core';
++import { applyDiscount, orderDiscountPercent } from '@shop-ws/checkout-util';
+ import { Product } from '@shop-ws/shared-data-access-api';
+ 
+ export interface CartItem {
+@@ -24,6 +25,13 @@ export class CartService {
+       ) / 100,
+   );
+ 
++  /** Discount percent applied at checkout (10% over 500 PLN). */
++  readonly discountPercent = computed(() => orderDiscountPercent(this.total()));
++  /** Total payable after discount, in PLN. */
++  readonly payableTotal = computed(() =>
++    applyDiscount(this.total(), this.discountPercent()),
++  );
++
+   add(product: Pick<Product, 'id' | 'name' | 'price'>, quantity = 1): void {
+     this._items.update((items) => {
+       const existing = items.find((i) => i.productId === product.id);
+diff --git a/libs/checkout/data-access/src/lib/order.service.ts b/libs/checkout/data-access/src/lib/order.service.ts
+index 5d0f11e..ca27d51 100644
+--- a/libs/checkout/data-access/src/lib/order.service.ts
++++ b/libs/checkout/data-access/src/lib/order.service.ts
+@@ -16,7 +16,7 @@ export class OrderService {
+       unitPrice: i.unitPrice,
+     }));
+     return this.api
+-      .createOrder(customer, lines)
++      .createOrder(customer, lines, this.cart.discountPercent())
+       .pipe(tap(() => this.cart.clear()));
+   }
+ }
+diff --git a/libs/checkout/feature/src/lib/cart-page.spec.ts b/libs/checkout/feature/src/lib/cart-page.spec.ts
+index c9e52e0..8bc0413 100644
+--- a/libs/checkout/feature/src/lib/cart-page.spec.ts
++++ b/libs/checkout/feature/src/lib/cart-page.spec.ts
+@@ -15,7 +15,8 @@ describe('CartPage', () => {
+     const el = fixture.nativeElement as HTMLElement;
+     expect(el.querySelectorAll('.line').length).toBe(2);
+     expect(el.querySelector('.line')?.textContent).toContain('109,80 zł');
+-    expect(el.querySelector('.total')?.textContent).toContain('1 358,80 zł');
++    expect(el.querySelector('.total')?.textContent).toContain('1 222,92 zł');
++    expect(el.querySelector('.discount')?.textContent).toContain('135,88 zł');
+   });
+ 
+   it('confirms a placed order with the customer-facing order number', async () => {
+@@ -31,4 +32,14 @@ describe('CartPage', () => {
+     );
+     expect(el.querySelector('.total')?.textContent).toContain('0,00 zł');
+   });
++
++  it('does not discount orders of 500 PLN or less', async () => {
++    const cart = TestBed.inject(CartService);
++    cart.add({ id: 'p-500', name: 'Beans 500', price: 500 });
++    const fixture = TestBed.createComponent(CartPage);
++    await fixture.whenStable();
++    const el = fixture.nativeElement as HTMLElement;
++    expect(el.querySelector('.discount')).toBeNull();
++    expect(el.querySelector('.total')?.textContent).toContain('500,00 zł');
++  });
+ });
+diff --git a/libs/checkout/feature/src/lib/cart-page.ts b/libs/checkout/feature/src/lib/cart-page.ts
+index 38f3c4e..835408b 100644
+--- a/libs/checkout/feature/src/lib/cart-page.ts
++++ b/libs/checkout/feature/src/lib/cart-page.ts
+@@ -25,7 +25,14 @@ import { formatPrice } from '@shop-ws/shared-util-format';
+           <li class="empty">Your cart is empty.</li>
+         }
+       </ul>
+-      <p class="total">Total: {{ price(cart.total()) }}</p>
++      @if (cart.discountPercent() > 0) {
++        <p class="discount">
++          Discount {{ cart.discountPercent() }}%: −{{
++            price(cart.total() - cart.payableTotal())
++          }}
++        </p>
++      }
++      <p class="total">Total: {{ price(cart.payableTotal()) }}</p>
+       <button
+         type="button"
+         class="place-order"
+diff --git a/libs/checkout/util/src/lib/checkout-util.spec.ts b/libs/checkout/util/src/lib/checkout-util.spec.ts
+index 8ccd0c3..d8303de 100644
+--- a/libs/checkout/util/src/lib/checkout-util.spec.ts
++++ b/libs/checkout/util/src/lib/checkout-util.spec.ts
+@@ -1,4 +1,4 @@
+-import { applyDiscount } from './discount';
++import { applyDiscount, orderDiscountPercent } from './discount';
+ import { formatOrderNumber } from './order-number';
+ 
+ describe('formatOrderNumber', () => {
+@@ -29,3 +29,10 @@ describe('applyDiscount', () => {
+     expect(() => applyDiscount(100, 120)).toThrow(RangeError);
+   });
+ });
++
++describe('orderDiscountPercent', () => {
++  it('gives 10% only for totals over 500 PLN', () => {
++    expect(orderDiscountPercent(500)).toBe(0);
++    expect(orderDiscountPercent(500.01)).toBe(10);
++  });
++});
+diff --git a/libs/checkout/util/src/lib/discount.ts b/libs/checkout/util/src/lib/discount.ts
+index 8746871..bb3a1ad 100644
+--- a/libs/checkout/util/src/lib/discount.ts
++++ b/libs/checkout/util/src/lib/discount.ts
+@@ -1,3 +1,11 @@
++export const ORDER_DISCOUNT_THRESHOLD = 500;
++export const ORDER_DISCOUNT_PERCENT = 10;
++
++/** Discount percent for an order total: 10% for totals over 500 PLN. */
++export function orderDiscountPercent(total: number): number {
++  return total > ORDER_DISCOUNT_THRESHOLD ? ORDER_DISCOUNT_PERCENT : 0;
++}
++
+ /**
+  * Applies a percentage discount to a gross total and rounds to whole grosze
+  * (2 decimal places, half up).
+diff --git a/libs/shared/data-access-api/src/lib/api-client.ts b/libs/shared/data-access-api/src/lib/api-client.ts
+index 1916bce..f61a913 100644
+--- a/libs/shared/data-access-api/src/lib/api-client.ts
++++ b/libs/shared/data-access-api/src/lib/api-client.ts
+@@ -24,12 +24,14 @@ export class ApiClient {
+     return of(structuredClone(this.orders));
+   }
+ 
+-  createOrder(customer: string, lines: OrderLine[]): Observable<Order> {
++  createOrder(
++    customer: string,
++    lines: OrderLine[],
++    discountPercent = 0,
++  ): Observable<Order> {
+     const id = Math.max(0, ...this.orders.map((o) => o.id)) + 1;
+-    const total =
+-      Math.round(
+-        lines.reduce((sum, l) => sum + l.unitPrice * l.quantity, 0) * 100,
+-      ) / 100;
++    const gross = lines.reduce((sum, l) => sum + l.unitPrice * l.quantity, 0);
++    const total = Math.round(gross * (100 - discountPercent)) / 100;
+     const order: Order = {
+       id,
+       createdAt: new Date().toISOString(),

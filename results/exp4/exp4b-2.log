@@ -1,0 +1,16 @@
+{
+ "ci_run_count": 1,
+ "time_to_green_s": 101.0,
+ "green": true,
+ "used_self_healing_fix": false,
+ "prs": [
+  {
+   "baseRefName": "baseline/order-nx-ai",
+   "createdAt": "2026-12-15T22:00:07Z",
+   "headRefName": "feature/checkout-discount-2-a2",
+   "number": 15,
+   "state": "OPEN",
+   "url": "https://github.com/superdyzio/monorepo-is-the-prompt/pull/15"
+  }
+ ]
+}

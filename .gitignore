@@ -50,4 +50,4 @@ __screenshots__/
 vitest.config.*.timestamp*
 .vitest
 
-.nx/polygraph
+.nx/polygraph__pycache__/
