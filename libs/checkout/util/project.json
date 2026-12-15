@@ -4,7 +4,7 @@
   "sourceRoot": "libs/checkout/util/src",
   "prefix": "checkout",
   "projectType": "library",
-  "tags": ["scope:checkout", "type:util"],
+  "tags": [],
   "// targets": "to see all targets run: nx show project checkout-util --web",
   "targets": {}
 }

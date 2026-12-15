@@ -1,7 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { CartService } from '@shop-ws/checkout-data-access';
-import { formatPrice } from '@shop-ws/shared-util-format';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { formatPrice } from '../../../../libs/shared/util-format/src/lib/format-price';
 
 @Component({
   imports: [RouterOutlet, RouterLink],

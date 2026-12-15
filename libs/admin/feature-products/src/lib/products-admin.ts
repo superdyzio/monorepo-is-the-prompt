@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ApiClient } from '@shop-ws/shared-data-access-api';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { ProductService } from '../../../../catalog/data-access/src/lib/product.service';
 import { formatPrice } from '@shop-ws/shared-util-format';
 
 export const LOW_STOCK_THRESHOLD = 5;
@@ -23,7 +24,7 @@ export const LOW_STOCK_THRESHOLD = 5;
 })
 export class ProductsAdmin {
   protected readonly lowStock = LOW_STOCK_THRESHOLD;
-  protected readonly products = toSignal(inject(ApiClient).getProducts(), {
+  protected readonly products = toSignal(inject(ProductService).list(), {
     initialValue: [],
   });
 

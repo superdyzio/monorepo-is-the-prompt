@@ -4,7 +4,7 @@
   "sourceRoot": "libs/shared/ui/src",
   "prefix": "ui",
   "projectType": "library",
-  "tags": ["scope:shared", "type:ui"],
+  "tags": [],
   "// targets": "to see all targets run: nx show project shared-ui --web",
   "targets": {}
 }

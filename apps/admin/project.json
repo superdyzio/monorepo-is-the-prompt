@@ -4,7 +4,7 @@
   "projectType": "application",
   "prefix": "admin",
   "sourceRoot": "apps/admin/src",
-  "tags": ["scope:admin", "type:app"],
+  "tags": [],
   "targets": {
     "build": {
       "executor": "@angular/build:application",

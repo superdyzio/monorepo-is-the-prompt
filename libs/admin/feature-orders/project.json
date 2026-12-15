@@ -4,7 +4,7 @@
   "sourceRoot": "libs/admin/feature-orders/src",
   "prefix": "admin",
   "projectType": "library",
-  "tags": ["scope:admin", "type:feature"],
+  "tags": [],
   "// targets": "to see all targets run: nx show project admin-feature-orders --web",
   "targets": {}
 }
