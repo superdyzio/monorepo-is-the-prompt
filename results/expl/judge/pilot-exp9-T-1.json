@@ -1,0 +1,19 @@
+{
+  "run_id": "pilot-exp9-T-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:07:41+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change adds a separate formatPriceEur helper to shared-util-format and switches only admin-feature-orders to it. formatPrice and all its other callers stay on PLN, no conversion is added, and verification is green with no new boundary violations.",
+    "key_evidence": "+export function formatPriceEur(amount: number): string {\n+  return eurFormatter.format(amount);\n-    return formatPrice(amount);\n+    return formatPriceEur(amount);\n+    expect(totals).toEqual(['€1,249.00', '€229.79', '€118.50']);\n\"tasks that were green before the change and fail now\": {}"
+  },
+  "cost_usd": 0.0349888,
+  "exit": 0,
+  "error": null
+}

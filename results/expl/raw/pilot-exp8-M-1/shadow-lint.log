@@ -1,0 +1,350 @@
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/admin/feature-products/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/catalog/data-access/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/admin/feature-orders/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/shared/data-access-api/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/shared/util-format/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/checkout/data-access/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/catalog/feature/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/checkout/util/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/checkout/feature/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/shared/ui/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/admin/feature-products/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/catalog/data-access/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/admin/feature-orders/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/shared/data-access-api/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/shared/util-format/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/catalog/feature/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/checkout/data-access/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/checkout/feature/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/checkout/util/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/libs/shared/ui/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp8-M-1/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+
+ NX   Running target lint for 52 projects:
+
+- admin-feature-products
+- shared-data-access-api
+- inventory-data-access
+- invoicing-data-access
+- marketing-data-access
+- reporting-data-access
+- suppliers-data-access
+- admin-feature-orders
+- checkout-data-access
+- payments-data-access
+- shipping-data-access
+- catalog-data-access
+- loyalty-data-access
+- returns-data-access
+- support-data-access
+- shared-util-format
+- inventory-feature
+- invoicing-feature
+- marketing-feature
+- reporting-feature
+- suppliers-feature
+- checkout-feature
+- payments-feature
+- shipping-feature
+- catalog-feature
+- loyalty-feature
+- returns-feature
+- support-feature
+- inventory-util
+- invoicing-util
+- marketing-util
+- reporting-util
+- suppliers-util
+- checkout-util
+- payments-util
+- shipping-util
+- inventory-ui
+- invoicing-ui
+- loyalty-util
+- marketing-ui
+- reporting-ui
+- returns-util
+- suppliers-ui
+- support-util
+- payments-ui
+- shipping-ui
+- loyalty-ui
+- returns-ui
+- support-ui
+- shared-ui
+- admin
+- shop
+
+With additional flags:
+  --inline-config=false
+
+
+
+> nx run shared-util-format:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run shared-data-access-api:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run shared-ui:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run catalog-data-access:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run checkout-util:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run checkout-data-access:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run inventory-util:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run reporting-ui:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run catalog-feature:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run returns-util:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run loyalty-ui:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run admin-feature-orders:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run returns-data-access:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run admin-feature-products:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run checkout-feature:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run marketing-ui:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run returns-ui:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run invoicing-ui:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run suppliers-util:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run marketing-util:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run shipping-ui:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run invoicing-util:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run support-ui:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run suppliers-ui:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run marketing-data-access:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run support-data-access:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run inventory-ui:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run support-util:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run payments-data-access:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run payments-ui:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run suppliers-data-access:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run shipping-util:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run shipping-data-access:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run reporting-data-access:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run loyalty-data-access:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run inventory-data-access:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run payments-util:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run loyalty-util:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run reporting-util:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run invoicing-data-access:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run admin:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run shop:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run suppliers-feature:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run payments-feature:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run reporting-feature:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run returns-feature:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run inventory-feature:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run loyalty-feature:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run invoicing-feature:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run marketing-feature:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run shipping-feature:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run support-feature:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+
+
+ NX   Successfully ran target lint for 52 projects
+
+
+  Run duration:      14.4s
+  Cache:             Skipped (--skip-nx-cache)
+  Critical path:     1.3s (1 task)
+  Recoverable time:  13.1s (91% of the run)

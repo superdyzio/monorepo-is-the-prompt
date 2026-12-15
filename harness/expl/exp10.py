@@ -15,6 +15,7 @@ import exp4
 from lib import rpath, now_iso
 
 REP = os.environ.get('EXP4_REP', '')
+ORIG_APPLY = exp4.apply_case
 exp4.ATTEMPT = 'x1'
 exp4.REP = REP
 
@@ -44,8 +45,8 @@ def apply_case(case, repo):
         assert s2 != s
         open(p, 'w').write(s2)
     elif case == 'F6':
-        exp4.apply_case('F2', repo)   # intended: ISO dates
-        exp4.apply_case('F4', repo)   # unannounced: Math.floor in applyDiscount
+        ORIG_APPLY('F2', repo)   # intended: ISO dates
+        ORIG_APPLY('F4', repo)   # unannounced: Math.floor in applyDiscount
     elif case == 'F7':
         p = f'{repo}/libs/shared/util-format/src/lib/format-price.spec.ts'
         s = open(p).read().rstrip()

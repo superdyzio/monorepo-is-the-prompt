@@ -1,0 +1,19 @@
+{
+  "run_id": "pilot-exp9-U-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:08:12+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a separate formatPriceEur helper to shared-util-format, leaves formatPrice ('zł') untouched and switches only the admin orders list to the new helper, with no currency conversion, so every other caller still shows PLN. Verification is green: no failed or newly failing tasks, no module-boundary violations, and the original specs still pass. The error-log lines only list project names, not failures. One small issue: the EUR output uses en-IE formatting ('€1,249.00') rather than Polish separators.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPriceEur(amount);\n+export function formatPriceEur(amount: number): string {\n+  return new Intl.NumberFormat('en-IE', {\n+    style: 'currency',\n+    currency: 'EUR',"
+  },
+  "cost_usd": 0.0371088,
+  "exit": 0,
+  "error": null
+}

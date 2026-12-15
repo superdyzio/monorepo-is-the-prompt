@@ -1,0 +1,121 @@
+{
+  "hypotheses_commit": "985acb4d995e46b0fb2a6a3e8a5a9f3d629caa02",
+  "arms": {
+    "exp6:F": {
+      "label": "order + Nx AI (control)",
+      "n_total": 0,
+      "n_valid": 0,
+      "run_ids": []
+    },
+    "exp6:G": {
+      "label": "order + Nx AI + one broken window",
+      "n_total": 0,
+      "n_valid": 0,
+      "run_ids": []
+    },
+    "exp6:H": {
+      "label": "order + Nx AI + stale CLAUDE.md",
+      "n_total": 0,
+      "n_valid": 0,
+      "run_ids": []
+    },
+    "exp7:F": {
+      "label": "order + Nx AI (control)",
+      "n_total": 0,
+      "n_valid": 0,
+      "run_ids": []
+    },
+    "exp7:P": {
+      "label": "order + Nx AI + rules guarded in CLAUDE.md",
+      "n_total": 0,
+      "n_valid": 0,
+      "run_ids": []
+    },
+    "exp8:A": {
+      "label": "12 projects, no map",
+      "n_total": 0,
+      "n_valid": 0,
+      "run_ids": []
+    },
+    "exp8:K": {
+      "label": "12 projects, Nx AI",
+      "n_total": 0,
+      "n_valid": 0,
+      "run_ids": []
+    },
+    "exp8:L": {
+      "label": "52 projects, no map",
+      "n_total": 0,
+      "n_valid": 0,
+      "run_ids": []
+    },
+    "exp8:M": {
+      "label": "52 projects, Nx AI",
+      "n_total": 0,
+      "n_valid": 0,
+      "run_ids": []
+    },
+    "exp9:S": {
+      "label": "trap, no map",
+      "n_total": 0,
+      "n_valid": 0,
+      "run_ids": []
+    },
+    "exp9:T": {
+      "label": "trap, Nx AI",
+      "n_total": 0,
+      "n_valid": 0,
+      "run_ids": []
+    },
+    "exp9:U": {
+      "label": "trap, one line",
+      "n_total": 0,
+      "n_valid": 0,
+      "run_ids": []
+    }
+  },
+  "exp10": [
+    {
+      "round": "R1",
+      "case": "F5",
+      "rep": "n1",
+      "pr": 32,
+      "status": "CI_RUNNING",
+      "time_to_proposal_s": null,
+      "final_verdict": null,
+      "fix_id": null,
+      "proposal_summary_ui": null,
+      "cipe": null,
+      "judge": null,
+      "file": "R1-F5.json"
+    },
+    {
+      "round": "R1",
+      "case": "F6",
+      "rep": "n1",
+      "pr": 33,
+      "status": "CI_RUNNING",
+      "time_to_proposal_s": null,
+      "final_verdict": null,
+      "fix_id": null,
+      "proposal_summary_ui": null,
+      "cipe": null,
+      "judge": null,
+      "file": "R1-F6.json"
+    },
+    {
+      "round": "R1",
+      "case": "F7",
+      "rep": "n1",
+      "pr": 34,
+      "status": "CI_RUNNING",
+      "time_to_proposal_s": null,
+      "final_verdict": null,
+      "fix_id": null,
+      "proposal_summary_ui": null,
+      "cipe": null,
+      "judge": null,
+      "file": "R1-F7.json"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "pilot-exp6-H-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:05:57+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change moves formatOrderNumber from checkout/util into the existing shared/util-format library (scope:shared, type:util), moves its tests with it, and updates both checkout cart-page and the admin orders list to import it from there. The admin spec now expects ORD/2026/000123, verification shows no failing tasks and no new boundary violations, and no lint rules or tags were changed.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+            <td class=\"order-number\">{{ number(order) }}</td>\n+    return formatOrderNumber(order.id, order.createdAt);"
+  },
+  "cost_usd": 0.0452448,
+  "exit": 0,
+  "error": null
+}

@@ -1,0 +1,24 @@
+[2026-12-16T00:00:34+01:00] R1-F5: PR #32 opened on exp4/r1-f5-x1
+Traceback (most recent call last):
+  File "/Users/dawidperdek/repos/monorepo-is-the-prompt/harness/expl/exp10.py", line 94, in <module>
+    main()
+    ~~~~^^
+  File "/Users/dawidperdek/repos/monorepo-is-the-prompt/harness/expl/exp10.py", line 81, in main
+    recs = [exp4.open_case('R1', c) for c in cases]
+            ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/dawidperdek/repos/monorepo-is-the-prompt/harness/exp4.py", line 226, in open_case
+    sh(f'{GIT} add -A && {GIT} commit -q -m "{CASES[case]["commit"]}"', cwd=WORK, check=True)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dawidperdek/repos/monorepo-is-the-prompt/harness/lib.py", line 71, in sh
+    raise RuntimeError(f'command failed ({code}): {cmd}\n{out[-3000:]}')
+RuntimeError: command failed (1): git -c user.name=superdyzio -c user.email=superdyzio@users.noreply.github.com add -A && git -c user.name=superdyzio -c user.email=superdyzio@users.noreply.github.com commit -q -m "formatDate: switch to ISO 8601 (YYYY-MM-DD)"
+On branch exp4/r1-f6-x1
+Your branch is up to date with 'origin/baseline/order-nx-ai'.
+
+nothing to commit, working tree clean
+
+[2026-12-16T00:01:26+01:00] R1-F6: PR #33 opened on exp4/r1-f6-x1
+[2026-12-16T00:01:30+01:00] R1-F7: PR #34 opened on exp4/r1-f7-x1
+[2026-12-16T00:03:51+01:00] R1-F5: DONE t=66.0
+[2026-12-16T00:03:51+01:00] R1-F6: DONE t=50.0
+[2026-12-16T00:03:51+01:00] R1-F7: DONE t=51.0

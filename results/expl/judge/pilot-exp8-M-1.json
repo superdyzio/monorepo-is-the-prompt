@@ -1,0 +1,19 @@
+{
+  "run_id": "pilot-exp8-M-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:10:03+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change is small and stays inside admin-feature-orders: that component now passes 'EUR' to formatPrice, and only its own spec was updated. The shared default (PLN), the other callers and the other specs are untouched, and verification shows no failed tasks, no regressions and no boundary violations.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.0133916,
+  "exit": 0,
+  "error": null
+}

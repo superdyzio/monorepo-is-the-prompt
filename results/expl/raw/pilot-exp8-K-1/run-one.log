@@ -1,0 +1,4 @@
+[2026-12-16T00:08:12+01:00] pilot-exp8-K-1: preparing clone (order, setup=overlay-nx-ai)
+[2026-12-16T00:08:21+01:00] pilot-exp8-K-1: subject running
+[2026-12-16T00:08:46+01:00] pilot-exp8-K-1: verifying
+[2026-12-16T00:09:32+01:00] pilot-exp8-K-1: VALID victims=[] cost=$0.06005389999999999

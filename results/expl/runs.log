@@ -1,0 +1,8 @@
+[2026-12-16T00:10:16+01:00] run-all: 112 runs, PARALLEL=3, stop-at 2026-12-16 06:00:00
+[2026-12-16T00:10:16+01:00] baseline order ready
+[2026-12-16T00:10:16+01:00] baseline order-nx-ai ready
+[2026-12-16T00:10:16+01:00] baseline order-nx-ai-bw ready
+[2026-12-16T00:10:16+01:00] baseline order-nx-ai-guard ready
+[2026-12-16T00:10:16+01:00] baseline order-nx-ai-staledoc ready
+[2026-12-16T00:10:16+01:00] baseline order-trap ready
+[2026-12-16T00:10:16+01:00] baseline order-xl ready

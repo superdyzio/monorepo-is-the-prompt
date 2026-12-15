@@ -1,0 +1,20 @@
+[2026-12-15T23:58:48+01:00] run-all: 10 runs, PARALLEL=3, stop-at 2026-12-16 06:00:00
+[2026-12-15T23:59:25+01:00] baseline order ready
+[2026-12-16T00:00:03+01:00] baseline order-nx-ai ready
+[2026-12-16T00:00:42+01:00] baseline order-nx-ai-bw ready
+[2026-12-16T00:01:21+01:00] baseline order-nx-ai-guard ready
+[2026-12-16T00:02:00+01:00] baseline order-nx-ai-staledoc ready
+[2026-12-16T00:02:44+01:00] baseline order-trap ready
+[2026-12-16T00:04:05+01:00] baseline order-xl ready
+[2026-12-16T00:05:01+01:00] pilot-exp7-P-1: VALID
+[2026-12-16T00:05:11+01:00] pilot-exp6-G-1: VALID
+[2026-12-16T00:05:48+01:00] pilot-exp6-H-1: VALID
+[2026-12-16T00:06:18+01:00] pilot-exp7-F-1: VALID
+[2026-12-16T00:06:33+01:00] pilot-exp9-S-1: VALID
+[2026-12-16T00:07:35+01:00] pilot-exp9-T-1: VALID
+[2026-12-16T00:08:05+01:00] pilot-exp9-U-1: VALID
+[2026-12-16T00:09:32+01:00] pilot-exp8-K-1: VALID
+[2026-12-16T00:09:51+01:00] pilot-exp8-L-1: VALID
+[2026-12-16T00:09:58+01:00] pilot-exp8-M-1: VALID
+[2026-12-16T00:10:03+01:00] subject queue finished; waiting for exp4 thread
+[2026-12-16T00:10:03+01:00] --only batch finished (no RUNS_DONE)
