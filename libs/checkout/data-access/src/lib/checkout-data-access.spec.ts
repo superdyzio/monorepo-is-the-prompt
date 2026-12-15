@@ -17,6 +17,21 @@ describe('CartService', () => {
     expect(cart.total()).toBe(284.69);
   });
 
+  it('applies no discount at or below 500 PLN', () => {
+    const cart = TestBed.inject(CartService);
+    cart.add({ id: 'x', name: 'X', price: 500 });
+    expect(cart.discount()).toBe(0);
+    expect(cart.total()).toBe(500);
+  });
+
+  it('applies a 10% discount over 500 PLN', () => {
+    const cart = TestBed.inject(CartService);
+    cart.add({ id: 'x', name: 'X', price: 500.01 });
+    expect(cart.subtotal()).toBe(500.01);
+    expect(cart.discount()).toBe(50);
+    expect(cart.total()).toBe(450.01);
+  });
+
   it('removes products from the cart', () => {
     const cart = TestBed.inject(CartService);
     cart.add(BEANS);

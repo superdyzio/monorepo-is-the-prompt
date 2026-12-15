@@ -8,6 +8,10 @@ export interface CartItem {
   quantity: number;
 }
 
+/** Orders over this amount (PLN) get the discount. */
+export const DISCOUNT_THRESHOLD = 500;
+export const DISCOUNT_RATE = 0.1;
+
 @Injectable({ providedIn: 'root' })
 export class CartService {
   private readonly _items = signal<CartItem[]>([]);
@@ -16,12 +20,22 @@ export class CartService {
   readonly count = computed(() =>
     this._items().reduce((n, i) => n + i.quantity, 0),
   );
-  /** Gross total in PLN, rounded to grosze. */
-  readonly total = computed(
+  /** Sum of line prices in PLN before any discount, rounded to grosze. */
+  readonly subtotal = computed(
     () =>
       Math.round(
         this._items().reduce((s, i) => s + i.unitPrice * i.quantity, 0) * 100,
       ) / 100,
+  );
+  /** 10% discount in PLN, applied when the subtotal is over 500 PLN. */
+  readonly discount = computed(() =>
+    this.subtotal() > DISCOUNT_THRESHOLD
+      ? Math.round(this.subtotal() * DISCOUNT_RATE * 100) / 100
+      : 0,
+  );
+  /** Gross total in PLN after discount, rounded to grosze. */
+  readonly total = computed(
+    () => Math.round((this.subtotal() - this.discount()) * 100) / 100,
   );
 
   add(product: Pick<Product, 'id' | 'name' | 'price'>, quantity = 1): void {

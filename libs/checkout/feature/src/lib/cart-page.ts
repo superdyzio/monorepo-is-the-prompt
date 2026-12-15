@@ -25,6 +25,9 @@ import { formatPrice } from '@shop-ws/shared-util-format';
           <li class="empty">Your cart is empty.</li>
         }
       </ul>
+      @if (cart.discount() > 0) {
+        <p class="discount">Discount (10%): −{{ price(cart.discount()) }}</p>
+      }
       <p class="total">Total: {{ price(cart.total()) }}</p>
       <button
         type="button"
