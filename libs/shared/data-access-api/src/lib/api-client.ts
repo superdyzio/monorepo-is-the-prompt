@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
+import { calculateDiscount } from './discount';
 import { ORDERS, PRODUCTS } from './fixtures';
 import { Order, OrderLine, Product } from './models';
 
@@ -26,10 +27,12 @@ export class ApiClient {
 
   createOrder(customer: string, lines: OrderLine[]): Observable<Order> {
     const id = Math.max(0, ...this.orders.map((o) => o.id)) + 1;
-    const total =
+    const subtotal =
       Math.round(
         lines.reduce((sum, l) => sum + l.unitPrice * l.quantity, 0) * 100,
       ) / 100;
+    const total =
+      Math.round((subtotal - calculateDiscount(subtotal)) * 100) / 100;
     const order: Order = {
       id,
       createdAt: new Date().toISOString(),

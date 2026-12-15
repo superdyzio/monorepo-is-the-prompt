@@ -15,7 +15,8 @@ describe('CartPage', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelectorAll('.line').length).toBe(2);
     expect(el.querySelector('.line')?.textContent).toContain('109,80 zł');
-    expect(el.querySelector('.total')?.textContent).toContain('1 358,80 zł');
+    expect(el.querySelector('.total')?.textContent).toContain('1 222,92 zł');
+    expect(el.querySelector('.discount')?.textContent).toContain('135,88 zł');
   });
 
   it('confirms a placed order with the customer-facing order number', async () => {

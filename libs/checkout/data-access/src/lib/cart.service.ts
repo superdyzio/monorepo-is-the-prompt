@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { Product } from '@shop-ws/shared-data-access-api';
+import { Product, calculateDiscount } from '@shop-ws/shared-data-access-api';
 
 export interface CartItem {
   productId: string;
@@ -16,12 +16,18 @@ export class CartService {
   readonly count = computed(() =>
     this._items().reduce((n, i) => n + i.quantity, 0),
   );
-  /** Gross total in PLN, rounded to grosze. */
-  readonly total = computed(
+  /** Total before discount in PLN, rounded to grosze. */
+  readonly subtotal = computed(
     () =>
       Math.round(
         this._items().reduce((s, i) => s + i.unitPrice * i.quantity, 0) * 100,
       ) / 100,
+  );
+  /** 10% discount for subtotals over 500 PLN. */
+  readonly discount = computed(() => calculateDiscount(this.subtotal()));
+  /** Gross total in PLN after discount, rounded to grosze. */
+  readonly total = computed(
+    () => Math.round((this.subtotal() - this.discount()) * 100) / 100,
   );
 
   add(product: Pick<Product, 'id' | 'name' | 'price'>, quantity = 1): void {
