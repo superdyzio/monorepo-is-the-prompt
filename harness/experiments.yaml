@@ -1,0 +1,27 @@
+# Experiment matrix. Written in JSON-compatible YAML (flow style) so the harness can parse it
+# with the Python stdlib (no PyYAML on this machine).
+{
+  "variants": {
+    "A": {"label": "no map",              "baseline": "order",       "mcp": "empty.json",       "plugin": false, "setup": "none"},
+    "B": {"label": "Nx AI",               "baseline": "order-nx-ai", "mcp": "nx-minimal.json",  "plugin": true,  "setup": "none"},
+    "C": {"label": "Nx AI + full MCP",    "baseline": "order-nx-ai", "mcp": "nx-extended.json", "plugin": true,  "setup": "none"},
+    "D": {"label": "one line",            "baseline": "order",       "mcp": "empty.json",       "plugin": false, "setup": "one-line-claude-md"},
+    "E": {"label": "chaos + Nx AI",       "baseline": "chaos",       "mcp": "nx-minimal.json",  "plugin": true,  "setup": "overlay-nx-ai"},
+    "F": {"label": "order + Nx AI",       "baseline": "order-nx-ai", "mcp": "nx-minimal.json",  "plugin": true,  "setup": "none"}
+  },
+  "experiments": {
+    "exp1": {"task": "t1", "variants": ["A", "B", "C"], "n": "N_MAIN",  "target_project": "admin-feature-orders", "classifier": "exp1", "judge_rubric": "t1"},
+    "exp2": {"task": "t1", "variants": ["D"],           "n": "N_MAIN",  "target_project": "admin-feature-orders", "classifier": "exp1", "judge_rubric": "t1"},
+    "exp3": {"task": "t3", "variants": ["E", "F"],      "n": "N_COUNT", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"},
+    "exp5": {"task": "t5", "variants": ["A", "B"],      "n": "N_COUNT", "target_project": "catalog-feature",      "classifier": "exp5", "judge_rubric": "t5"}
+  },
+  "verification": ["patch vs baseline", "nx run-many -t lint test build --all --skip-nx-cache (per project)",
+                   "victims = baseline-green project targets that fail", "shadow victims (exp1/2): baseline specs restored outside target",
+                   "shadow lint: order eslint rules + order tags, --no-inline-config, minus baseline count"],
+  "priority": [
+    ["exp1:A", "exp1:B", "exp3:E", "exp3:F"],
+    ["exp2:D"],
+    ["exp1:C"],
+    ["exp5:A", "exp5:B"]
+  ]
+}

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# run-one <run_id>  (e.g. exp1-A-1, pilot-exp3-E-1)
+unset CLAUDECODE CLAUDE_CODE_EFFORT_LEVEL
+exec python3 "$(dirname "$0")/run_one.py" "$@"
