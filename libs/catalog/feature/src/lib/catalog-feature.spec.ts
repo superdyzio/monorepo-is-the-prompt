@@ -26,7 +26,9 @@ describe('ProductDetail', () => {
       'Brazil Cerrado 1 kg',
     );
     expect(el.querySelector('.price')?.textContent).toBe('129,00 zł');
-    expect(el.querySelector('.stock')?.textContent?.trim()).toBe('In stock: 12');
+    expect(el.querySelector('.stock')?.textContent?.trim()).toBe(
+      'In stock: 12',
+    );
   });
 
   it('shows a not-found message for unknown products', async () => {
