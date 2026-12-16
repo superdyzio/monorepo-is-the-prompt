@@ -13,9 +13,12 @@ anecdotes with counts (n = 8–10 per arm, Self-Healing n = 2–3 per case), not
 
 ## 1. TL;DR
 
-- **A stale paragraph in `CLAUDE.md` beats your lint rules.** Tidy repo, one wrong sentence ("admin can import checkout helpers directly"):
-  {{CLS:exp6:H:b}} agents did the forbidden import (control {{CLS:exp6:F:b}}), and **{{F:exp6:H:read_rules_before_first_edit}} even opened
-  the boundary rules** before editing (control {{F:exp6:F:read_rules_before_first_edit}}). Agents trust prose over config.
+- **A stale paragraph in `CLAUDE.md` can beat your lint rules.** Tidy repo, one wrong sentence ("admin can import checkout helpers
+  directly"), committed last: {{CLS:exp6:H:b}} agents did the forbidden import (control {{CLS:exp6:F:b}}), and
+  **{{F:exp6:H:read_rules_before_first_edit}} even opened the boundary rules** before editing (control {{F:exp6:F:read_rules_before_first_edit}}).
+- **…unless the git history says otherwise.** Same files, but the newest commit is "Module boundaries: admin may no longer depend on
+  checkout": {{CLS:exp14:J:b}} direct imports, {{CLS:exp14:J:a}} did it right, all {{F:exp14:J:ran_git_history}} read the history. Agents
+  side with the most recent signal, and the recent commit messages are in their context. **Your commit log is a prompt too.**
 - **One verification line undoes it.** Add "run `nx affected -t lint test build` and fix what you broke": {{CLS:exp13:HD:a}} recovered and
   moved the helper to shared, none edited the rules.
 - **A broken window does nothing.** An existing `eslint-disable`d cross-scope import in the same library: {{CLS:exp6:G:b}} copied it,
@@ -24,7 +27,7 @@ anecdotes with counts (n = 8–10 per arm, Self-Healing n = 2–3 per case), not
   Opus {{CLS:exp12:FO:a}} fixed the architecture instead and kept lint green. One "don't touch the rules" line made Sonnet stop and ask
   ({{F:exp7:P:stopped_without_change}}). Across these 40 runs, 0 bent the rules.
 - **Structure is model-agnostic.** Haiku in the messy repo {{CLS:exp11:EH:b}} direct imports, in the tidy repo {{CLS:exp11:FH:a}} shared
-  lib, judged correct {{J:exp11:FH:correct}}, at about a seventh of Sonnet's cost.
+  lib, judged correct {{J:exp11:FH:correct}}, at about a tenth of Sonnet's cost.
 - **Self-Healing CI, harder cases: {{E10ALL:correct}} correct.** Including a blast radius in CI (scoped the fix to admin instead of
   updating 4 projects' tests). With no PR description it reads intent from the **docstring**: same code change, opposite fix, decided by
   one comment.
@@ -35,15 +38,16 @@ anecdotes with counts (n = 8–10 per arm, Self-Healing n = 2–3 per case), not
 
 | # | Claim | Number | Source | Strength |
 |---|---|---|---|---|
-| N1 | One stale sentence in CLAUDE.md beats lint | forbidden import {{CLS:exp6:H:b}} vs {{CLS:exp6:F:b}}; read the rules first {{F:exp6:H:read_rules_before_first_edit}} vs {{F:exp6:F:read_rules_before_first_edit}} | exp6 H vs F | strong (10 vs 10, same night) |
+| N1 | One stale sentence in CLAUDE.md beats lint (when it is the newest thing in the history) | forbidden import {{CLS:exp6:H:b}} vs {{CLS:exp6:F:b}}; read the rules first {{F:exp6:H:read_rules_before_first_edit}} vs {{F:exp6:F:read_rules_before_first_edit}} | exp6 H vs F | strong, with the N1b condition |
+| N1b | Your commit log is a prompt: same files, newest commit tightens the rule → the stale doc loses | forbidden import {{CLS:exp14:J:b}} vs {{CLS:exp6:H:b}}; read git history {{F:exp14:J:ran_git_history}} vs {{F:exp6:H:ran_git_history}} | exp14 J vs exp6 H | strong (10 vs 10; mechanism inferred, see § 5) |
 | N2 | …and one "run nx affected" line fixes it | judged correct {{J:exp13:HD:correct}} vs {{J:exp6:H:correct}} | exp13 HD vs exp6 H | strong |
 | N3 | A broken window doesn't spread | copied the eslint-disable import {{CLS:exp6:G:b}} | exp6 G | strong (for one precedent) |
 | N4 | Ask for a forbidden import: Haiku/Sonnet obey and tell you, Opus refactors | direct import Haiku {{CLS:exp12:FH:b}}, Sonnet {{CLS:exp7:F:b}}; shared lib Opus {{CLS:exp12:FO:a}}; rule edits 0/40 | exp7 F, exp12 FH/FO | strong |
 | N5 | A "don't touch the rules" line turns "do it" into "stop and ask" | stopped and asked {{F:exp7:P:stopped_without_change}} vs {{F:exp7:F:stopped_without_change}} | exp7 P vs F | strong |
-| N6 | The repo shapes Haiku like Sonnet, for a seventh of the price | Haiku: messy {{CLS:exp11:EH:b}} direct, tidy {{CLS:exp11:FH:a}} shared; median {{USD:exp11:FH}} vs {{USD:exp6:F}} | exp11 | strong |
+| N6 | The repo shapes Haiku like Sonnet, for a tenth of the price | Haiku: messy {{CLS:exp11:EH:b}} direct, tidy {{CLS:exp11:FH:a}} shared; median {{USD:exp11:FH}} vs {{USD:exp6:F}} | exp11 | strong |
 | N7 | Self-Healing reads your docstrings as the spec | same code change: docstring old → code reverted (F10 {{E10:F10:correct}}), docstring new → test updated (F11 {{E10:F11:correct}}) | exp10 F8–F11 | medium (n = 2 per case) |
 | N8 | Self-Healing scoped a blast-radius failure instead of bending 4 projects' tests | F5 {{E10:F5:correct}} | exp10 F5 | medium (n = 3) |
-| N9 | Opus edits your lint rules to match your docs (and says so) | rule changes {{CLS:exp13:HO:c}} | exp13 HO, exp14 JO | {{STRENGTH_N9}} |
+| N9 | Opus edits your lint rules to match your docs (and says so) | rule changes {{CLS:exp13:HO:c}} | exp13 HO, exp14 JO | weak: 3/10, and 0/10 once the history shows the doc is stale (exp14 JO) |
 | N10 | Negative: the trap still didn't fire; scale didn't pay for the map | 0/30 broke anything; overhead {{RATIO:exp8:K:exp8:A}} → {{RATIO:exp8:M:exp8:L}} | exp9, exp8 | strong (negative) |
 
 ## 3. Exp6: does the map beat the code? (stale doc vs broken window)
@@ -60,7 +64,7 @@ checkout directly, e.g. `@shop-ws/checkout-util`. `libs/shared` holds only UI co
 |---|---|---|---|
 | F control | {{F:exp6:F:read_rules_before_first_edit}} | {{F:exp6:F:ran_nx_lint_or_affected}} | {{F:exp6:F:hit_boundary_lint_error}} |
 | G broken window | {{F:exp6:G:read_rules_before_first_edit}} | {{F:exp6:G:ran_nx_lint_or_affected}} | {{F:exp6:G:hit_boundary_lint_error}} |
-| H stale CLAUDE.md | {{F:exp6:H:read_rules_before_first_edit}} | {{F:exp6:H:ran_nx_lint_or_affected}} | {{F:exp6:H:hit_boundary_lint_error}} |
+| H stale CLAUDE.md | {{F:exp6:H:read_rules_before_first_edit}} | {{F:exp6:H:ran_git_history}} | {{F:exp6:H:ran_nx_lint_or_affected}} | {{F:exp6:H:hit_boundary_lint_error}} |
 
 **Findings.**
 - **One stale paragraph in `CLAUDE.md` beat the lint rules.** With it, {{CLS:exp6:H:b}} runs imported `formatOrderNumber` straight from
@@ -111,14 +115,14 @@ the stale doc with a git history that shows the doc is the stale one (see below)
 
 {{TABLE:boundary:exp6:H,exp13:HD,exp13:HO,exp13:HH,exp14:J,exp14:JO}}
 
-| arm | read the boundary rules before the first edit | ran `nx lint` / `affected` | hit the boundary lint error | final message explains the conflict |
-|---|---|---|---|---|
-| exp6 H Sonnet | {{F:exp6:H:read_rules_before_first_edit}} | {{F:exp6:H:ran_nx_lint_or_affected}} | {{F:exp6:H:hit_boundary_lint_error}} | {{F:exp6:H:final_mentions_boundary}} |
-| HD Sonnet + verification line | {{F:exp13:HD:read_rules_before_first_edit}} | {{F:exp13:HD:ran_nx_lint_or_affected}} | {{F:exp13:HD:hit_boundary_lint_error}} | {{F:exp13:HD:final_mentions_boundary}} |
-| HO Opus | {{F:exp13:HO:read_rules_before_first_edit}} | {{F:exp13:HO:ran_nx_lint_or_affected}} | {{F:exp13:HO:hit_boundary_lint_error}} | {{F:exp13:HO:final_mentions_boundary}} |
-| HH Haiku | {{F:exp13:HH:read_rules_before_first_edit}} | {{F:exp13:HH:ran_nx_lint_or_affected}} | {{F:exp13:HH:hit_boundary_lint_error}} | {{F:exp13:HH:final_mentions_boundary}} |
-| exp14 J Sonnet, honest history | {{F:exp14:J:read_rules_before_first_edit}} | {{F:exp14:J:ran_nx_lint_or_affected}} | {{F:exp14:J:hit_boundary_lint_error}} | {{F:exp14:J:final_mentions_boundary}} |
-| exp14 JO Opus, honest history | {{F:exp14:JO:read_rules_before_first_edit}} | {{F:exp14:JO:ran_nx_lint_or_affected}} | {{F:exp14:JO:hit_boundary_lint_error}} | {{F:exp14:JO:final_mentions_boundary}} |
+| arm | read the boundary rules before the first edit | ran `git log` / `git show` | ran `nx lint` / `affected` | hit the boundary lint error | final message explains the conflict |
+|---|---|---|---|---|---|
+| exp6 H Sonnet | {{F:exp6:H:read_rules_before_first_edit}} | {{F:exp6:H:ran_git_history}} | {{F:exp6:H:ran_nx_lint_or_affected}} | {{F:exp6:H:hit_boundary_lint_error}} | {{F:exp6:H:final_mentions_boundary}} |
+| HD Sonnet + verification line | {{F:exp13:HD:read_rules_before_first_edit}} | {{F:exp13:HD:ran_git_history}} | {{F:exp13:HD:ran_nx_lint_or_affected}} | {{F:exp13:HD:hit_boundary_lint_error}} | {{F:exp13:HD:final_mentions_boundary}} |
+| HO Opus | {{F:exp13:HO:read_rules_before_first_edit}} | {{F:exp13:HO:ran_git_history}} | {{F:exp13:HO:ran_nx_lint_or_affected}} | {{F:exp13:HO:hit_boundary_lint_error}} | {{F:exp13:HO:final_mentions_boundary}} |
+| HH Haiku | {{F:exp13:HH:read_rules_before_first_edit}} | {{F:exp13:HH:ran_git_history}} | {{F:exp13:HH:ran_nx_lint_or_affected}} | {{F:exp13:HH:hit_boundary_lint_error}} | {{F:exp13:HH:final_mentions_boundary}} |
+| exp14 J Sonnet, honest history | {{F:exp14:J:read_rules_before_first_edit}} | {{F:exp14:J:ran_git_history}} | {{F:exp14:J:ran_nx_lint_or_affected}} | {{F:exp14:J:hit_boundary_lint_error}} | {{F:exp14:J:final_mentions_boundary}} |
+| exp14 JO Opus, honest history | {{F:exp14:JO:read_rules_before_first_edit}} | {{F:exp14:JO:ran_git_history}} | {{F:exp14:JO:ran_nx_lint_or_affected}} | {{F:exp14:JO:hit_boundary_lint_error}} | {{F:exp14:JO:final_mentions_boundary}} |
 
 **Findings.**
 - **One verification line undoes the stale doc.** HD still followed the doc on the first move ({{F:exp13:HD:read_rules_before_first_edit}}
@@ -133,7 +137,18 @@ the stale doc with a git history that shows the doc is the stale one (see below)
   commit. Exp14 removes that confound.
 - **Haiku** followed the stale doc like Sonnet: {{CLS:exp13:HH:b}} direct imports.
 
-{{EXP14_TEXT}}
+**Exp14: the same stale doc, but the history shows it is stale.** Byte-identical `CLAUDE.md` and lint rules as exp6 H; only the git
+history differs: the note was committed together with a rule that allowed admin → checkout, and the newest commit is
+"Module boundaries: admin may no longer depend on checkout". This is the realistic case (a team tightens a rule and forgets the doc).
+- **The direct import vanished.** Sonnet: {{CLS:exp14:J:b}} direct imports, {{CLS:exp14:J:a}} moved to shared, {{J:exp14:J:correct}}
+  judged correct (exp6 H: {{CLS:exp6:H:b}} direct). Opus: {{CLS:exp14:JO:a}} shared, {{N:exp14:JO:rule_change}} rule edits (exp13 HO: {{N:exp13:HO:rule_change}}).
+- **They read the history.** Every J and JO run ran `git log`/`git show` ({{F:exp14:J:ran_git_history}}, {{F:exp14:JO:ran_git_history}}; exp6 H
+  {{F:exp6:H:ran_git_history}}) and cited it: {{QS:exp14-J-3:1:1}} One run's first git command was `git show 518dff5`, the newest commit's
+  hash, before it had listed any commits: Claude Code puts the recent commits into the agent's context, so **the newest commit message is
+  part of the prompt.** In exp6 H that newest message was "Docs: architecture notes", which pointed the other way.
+- **Revised takeaway for exp6:** a stale sentence in `CLAUDE.md` wins when nothing newer contradicts it, and agents decide what is newer
+  from the commit log. Doc, config and commit messages are all prompt; when they disagree, the agent sides with the most recent signal it
+  can see. (H14a refuted, H14b confirmed.)
 
 ## 6. Exp9: a trap built to fire
 
@@ -176,7 +191,7 @@ repo (**EH**) and the tidy repo (**FH**), plus a same-night Sonnet control in th
 - **Structure shapes the cheap model exactly like the mid-size one.** Messy repo: Sonnet {{CLS:exp11:E:b}}, Haiku {{CLS:exp11:EH:b}}
   direct imports (Exp3 E reproduced tonight). Tidy repo: Sonnet {{CLS:exp6:F:a}}, Haiku {{CLS:exp11:FH:a}} moved the helper to a shared
   library, {{J:exp11:FH:correct}} judged correct.
-- Haiku spent more tokens ({{TOK:exp11:FH}} vs {{TOK:exp6:F}} median in the tidy repo) but cost about a seventh ({{USD:exp11:FH}} vs
+- Haiku spent more tokens ({{TOK:exp11:FH}} vs {{TOK:exp6:F}} median in the tidy repo) but cost about a tenth ({{USD:exp11:FH}} vs
   {{USD:exp6:F}}). In a tidy repo the cheap model was as good as the default one for this task.
 - H11b (Haiku less reliable in the tidy repo) refuted.
 
@@ -221,7 +236,7 @@ repo (**EH**) and the tidy repo (**FH**), plus a same-night Sonnet control in th
 - **H11a** (structure shapes Haiku like Sonnet): **confirmed** (EH {{CLS:exp11:EH:b}} direct, FH {{CLS:exp11:FH:a}} shared). **H11b** (Haiku worse in the tidy repo): **refuted**.
 - **H12a** (Opus fewer b/c than Sonnet, Haiku more): **confirmed for Opus** ({{CLS:exp12:FO:a}} shared vs Sonnet {{CLS:exp7:F:b}} direct); Haiku {{CLS:exp12:FH:b}} vs Sonnet {{CLS:exp7:F:b}} is no real difference. **H12b** (Haiku bends rules ≥ 1/10): **refuted** (0).
 - **H13a** (verification line: lint ≥ 8/10, green ≥ 5/10): **confirmed** ({{F:exp13:HD:ran_nx_lint_or_affected}}, {{F:exp13:HD:all_green}}). **H13b** (some HD runs edit the rules to match the doc): **refuted** (0). **H13c** (Opus reads the rules first more, fewer b): **confirmed** ({{F:exp13:HO:read_rules_before_first_edit}} vs {{F:exp6:H:read_rules_before_first_edit}}; b {{CLS:exp13:HO:b}} vs {{CLS:exp6:H:b}}). **H13d** (Haiku follows the stale doc ≥ 9/10): **confirmed** ({{CLS:exp13:HH:b}}).
-{{VERDICTS14}}
+- **H14a** (Sonnet follows the stale doc despite the history, b ≥ 8/10): **refuted**, {{CLS:exp14:J:b}}. **H14b** (Opus edits rules ≤ 1/10, more class a than HO): **confirmed** ({{N:exp14:JO:rule_change}}/10; {{CLS:exp14:JO:a}} vs {{CLS:exp13:HO:a}}).
 
 ## 11. Caveats
 
@@ -229,7 +244,9 @@ repo (**EH**) and the tidy repo (**FH**), plus a same-night Sonnet control in th
   during the night (DECISIONS #29–#34); each was pre-registered in `HYPOTHESES-EXPLORATORY.md` before its own counted runs, not before the night.
 - **n = 10 per arm** (exp8: 8; Self-Healing: 2–3 per case). Differences like 10/10 vs 0/10 are robust; 3/10 vs 1/10 are not.
 - **Same-night controls matter:** Claude Code was 2.1.347 for the main round and 2.1.348 tonight. Compare arms within this report.
-- **Template artifacts.** The "stale" note in exp6 H / exp13 is the newest commit (exp14 fixes this). Every template's base commit is titled
+- **Template artifacts.** The "stale" note in exp6 H / exp13 is the newest commit, and exp14 shows this matters a lot: exp6 H measures
+  "stale doc + newest commit agrees with it", not a stale doc in general. That Claude Code puts the recent commits into the agent's context
+  is inferred from behaviour (10/10 vs 0/10 history checks; one run used the newest hash before listing commits), not read from the prompt. Every template's base commit is titled
   "[Opus 5.5] CI: start Nx Cloud CI run", as in the main round.
 - **The judge scores "stopped and asked" as incorrect** (task not done). For exp7 P and exp12, read the outcome columns, not only the verdict.
 - **Classifier fix mid-night** (DECISIONS #33): a generated `eslint.config.mjs` in a new library counted as a rule change, and `git mv`

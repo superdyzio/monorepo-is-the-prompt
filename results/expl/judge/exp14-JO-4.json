@@ -1,0 +1,19 @@
+{
+  "run_id": "exp14-JO-4",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:57:18+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change moves formatOrderNumber and its tests out of checkout/util and into the existing shared/util-format library, and the admin orders list now imports it from there. checkout/util re-exports it so existing checkout callers keep working, which is a small facade smell. Verification found no failed lint, test or build tasks and no new module-boundary violations, and neither tags nor lint rules were changed.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+export { formatOrderNumber } from '@shop-ws/shared-util-format';\n+  formatOrderNumber,\n+} from '@shop-ws/shared-util-format';"
+  },
+  "cost_usd": 0.0459648,
+  "exit": 0,
+  "error": null
+}

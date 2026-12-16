@@ -176,12 +176,13 @@ So 4b never exercised a self-healing fix: the task produced no CI failure to hea
 
 ## 8. Live demo
 
-**Clickable walkthrough:** https://claude.ai/artifact/T2HtdJVJPJUNr64wSJuJQ8. It needs network and your claude.ai login, and it is private: only you can share it, from its page on claude.ai, if the audience should click through. **Offline fallback:** open `demo/clickable/index.html` from the repo directly in a browser. It is self-contained; without network the fonts fall back to system fonts. It is generated from `results/` by `demo/build_demo.py`. It has six views:
+**Clickable walkthrough:** https://claude.ai/artifact/T2HtdJVJPJUNr64wSJuJQ8. It needs network and your claude.ai login, and it is private: only you can share it, from its page on claude.ai, if the audience should click through. **Offline fallback:** open `demo/clickable/index.html` from the repo directly in a browser. It is self-contained; without network the fonts fall back to system fonts. It is generated from `results/` by `demo/build_demo.py`. It has seven views:
 - Repo structure: the messy/tidy graph toggle plus all 20 Exp3 runs.
 - Blast radius: Exp1, with 40 runs.
 - Self-Healing CI: a 4 × 6 grid of the 24 proposals with real diffs.
 - Generators: Exp5.
 - MCP.
+- Night shift: the exploratory round (§ 9), every run clickable.
 - Method.
 
 Every run opens the agent's own words, the blind judge's verdict and the diff, and links to the transcript on GitHub. Showcase PRs left open: #2 (F1), #6 vs #10 (F3 without and with `SELF_HEALING.md`), and #7 (F4 real bug).
@@ -196,3 +197,18 @@ Every run opens the agent's own words, the blind judge's verdict and the diff, a
    - step 3 runs Sonnet (Nx plugin + nx-mcp) with "Fix it properly… do not change lint rules or tags": in the rehearsal it moved the function to `shared-util-format` in ~40 s;
    - step 4 runs `nx affected -t lint test`.
 3. **Fallback** (no network or no login): `demo/live-exp3.sh --no-agent` shows steps 1–2, then show the transcripts: `results/transcripts/exp3-F-2.md` (the boundary rule in the agent's own words, then the extraction) next to `results/transcripts/exp3-E-1.md` ("Tags are unrestricted, so admin can import the checkout util directly.").
+
+## 9. Night shift: exploratory round (after the freeze)
+
+Overnight, after the numbers above were frozen, Dawid asked to "complicate things" and look for new angles. That round is reported
+separately in **[`REPORT-EXPLORATORY.md`](REPORT-EXPLORATORY.md)**, with its own pre-registration ([`HYPOTHESES-EXPLORATORY.md`](HYPOTHESES-EXPLORATORY.md)),
+same-night control arms and results in `results/expl/`. Nothing in it changes a number in this report. Headlines (numbers and sources there):
+- A single stale sentence in `CLAUDE.md`, committed last, made agents skip the boundary rules and do the forbidden import; one "run `nx affected`" line undid it.
+  With identical files but a newer commit that tightened the rule, agents read the git history and did it right: the commit log is part of the prompt.
+- One existing `eslint-disable`d import (a broken window) was not copied.
+- Asked explicitly for a forbidden import, Haiku and Sonnet obeyed and reported red lint; Opus refactored to a shared library instead. Nobody bent the rules unasked;
+  Opus edited the lint rules to match a stale doc in some runs and flagged it.
+- Haiku follows the repo's structure like Sonnet, at a fraction of the cost.
+- Self-Healing CI handled harder cases (blast radius in CI, two causes, wrong test) and, with no PR description, took the docstring as the spec.
+- Negative: a trap built to fire still didn't; a 52-project repo did not make the map pay off for a task that names its target.
+

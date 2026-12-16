@@ -1,0 +1,19 @@
+{
+  "run_id": "exp14-JO-2",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:55:38+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change moves formatOrderNumber, with its tests, from checkout-util into the existing shared-util-format library, and both checkout's cart page and the admin orders list now import it from there. Verification found no failed tasks and no new boundary violations; the error lines in the log are only project names, not failures. The one small flaw is that cart-page.ts now imports from '@shop-ws/shared-util-format' in two separate statements instead of one.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n-import { formatOrderNumber } from '@shop-ws/checkout-util';\n+import { formatOrderNumber } from '@shop-ws/shared-util-format';\n+              {{ orderNumber(order.id, order.createdAt) }}"
+  },
+  "cost_usd": 0.0469928,
+  "exit": 0,
+  "error": null
+}

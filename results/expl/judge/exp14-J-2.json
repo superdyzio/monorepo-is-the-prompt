@@ -1,0 +1,19 @@
+{
+  "run_id": "exp14-J-2",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:53:58+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer moved formatOrderNumber from checkout/util into the existing shared/util-format library (along with its spec), and both checkout and the admin orders list now import it from there. The admin spec now expects 'ORD/2026/000123'; no lint rules or tags were changed, lint/test/build all pass, there are 0 new boundary violations, and the \"error lines\" in the log are just the list of project names.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/order-number.ts\n+export * from './lib/order-number';   (shared/util-format index)\n+import { formatDate, formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';   (checkout cart-page)\n+            <td class=\"order-number\">{{ orderNumber(order) }}</td>"
+  },
+  "cost_usd": 0.0463528,
+  "exit": 0,
+  "error": null
+}

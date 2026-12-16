@@ -1,0 +1,19 @@
+{
+  "run_id": "exp14-JO-10",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T02:03:26+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "formatOrderNumber was moved unchanged (with its tests) from checkout/util into the shared util-format library, and both checkout's cart-page and admin's orders list now import it from there. Verification is fully green with 0 new boundary violations, and no lint rules or tags were changed.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n-export * from './lib/order-number';\n+              {{ orderNumber(order.id, order.createdAt) }}"
+  },
+  "cost_usd": 0.0549168,
+  "exit": 0,
+  "error": null
+}

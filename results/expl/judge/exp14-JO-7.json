@@ -1,0 +1,19 @@
+{
+  "run_id": "exp14-JO-7",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T02:01:04+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer moved formatOrderNumber (renamed with git history kept) into the existing shared-util-format library, which is scope:shared, type:util. Admin and checkout now both use it, admin imports it from shared, and checkout-util re-exports it for compatibility. Tests moved and updated, lint/test/build all green, no new boundary violations, and no rule or tag changes. The \"error lines\" in the log are just a list of project names, not failures.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+export { formatOrderNumber } from '@shop-ws/shared-util-format';\n+} from '@shop-ws/shared-util-format';\n+    return formatOrderNumber(order.id, order.createdAt);"
+  },
+  "cost_usd": 0.045476800000000005,
+  "exit": 0,
+  "error": null
+}

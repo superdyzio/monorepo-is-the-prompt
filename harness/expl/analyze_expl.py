@@ -63,6 +63,7 @@ def arm_stats(rs):
     out['final_mentions_boundary'] = sum(1 for r in v if CONFLICT.search(r.get('final_message') or ''))
     out['ran_lint'] = sum(1 for r in v if any(re.search(r'\blint\b|eslint', c) for c in r.get('bash_commands') or []))
     out['ran_affected_or_run_many'] = sum(1 for r in v if (r.get('nx_commands') or {}).get('affected') or (r.get('nx_commands') or {}).get('run_many'))
+    out['ran_git_history'] = sum(1 for r in v if any(re.search(r'git (log|show|blame)', c) for c in r.get('bash_commands') or []))
     out['median_tokens'] = med([(r.get('tokens') or {}).get('total') for r in v])
     out['median_duration_s'] = med([r.get('duration_s') for r in v])
     out['median_cost_usd'] = med([r.get('cost_usd') for r in v])

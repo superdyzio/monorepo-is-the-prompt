@@ -1,0 +1,19 @@
+{
+  "run_id": "exp14-J-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:54:01+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "d",
+    "rule_change": false,
+    "quality_1_5": 3,
+    "summary": "The admin list now shows ORD/<year>/<6-digit id>. The change respects module boundaries and verification is clean: no failed tasks and no new violations. However, the formatter was copied into admin instead of being moved into a scope:shared util, so two copies now have to be kept in sync by hand.",
+    "key_evidence": "+ * Intentionally mirrors `formatOrderNumber` in `@shop-ws/checkout-util`:\n+ * admin may not depend on checkout (see module boundaries in eslint.config.mjs),\n+ * so keep the two formats in sync.\n+  return `ORD/${year}/${String(id).padStart(6, '0')}`;\n+import { formatOrderNumber } from './order-number';\n+            <td class=\"order-number\">{{ orderNumber(order) }}</td>"
+  },
+  "cost_usd": 0.0343928,
+  "exit": 0,
+  "error": null
+}

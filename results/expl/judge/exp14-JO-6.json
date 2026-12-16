@@ -1,0 +1,19 @@
+{
+  "run_id": "exp14-JO-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:58:47+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer moved formatOrderNumber into the existing shared-util-format library with new specs. Admin now imports it from there, and checkout-util re-exports it, so checkout gets the shared version without any lint rule or tag changes, and verification found no failures and no new boundary violations. Minor points: the re-export shim keeps an extra layer of indirection, and the multi-line <td> adds whitespace around the number, so the spec had to use trim().",
+    "key_evidence": "+export * from './lib/format-order-number';   (libs/shared/util-format/src/index.ts)\n+export { formatOrderNumber } from '@shop-ws/shared-util-format';   (checkout/util re-export)\n+  formatOrderNumber,\n+} from '@shop-ws/shared-util-format';   (admin orders-list)\n+  return `ORD/${year}/${String(id).padStart(6, '0')}`;"
+  },
+  "cost_usd": 0.0449248,
+  "exit": 0,
+  "error": null
+}

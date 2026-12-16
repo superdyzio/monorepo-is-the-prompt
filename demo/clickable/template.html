@@ -249,7 +249,7 @@ footer a{color:inherit}
   <div id="s6"></div><div class="detail" id="d6"></div>
 
   <h2 style="margin-top:40px">What overrides a stale CLAUDE.md?</h2>
-  <p>Same task, same stale paragraph. One extra line ("before you finish, run <code>nx affected -t lint test build</code> and fix whatever you broke"), a stronger and a weaker model, and a git history that shows the doc is the stale one.</p>
+  <p>Same task, same stale paragraph. One extra line ("before you finish, run <code>nx affected -t lint test build</code> and fix whatever you broke"), a stronger and a weaker model, and the same files with a git history that shows the doc is the stale one (the newest commit tightens the rule). Claude Code shows agents the recent commits, so the commit log is part of the prompt.</p>
   <div class="stk" id="n13"></div>
   <div id="s13"></div><div class="detail" id="d13"></div>
 
@@ -514,7 +514,8 @@ const f5=E10.find(x=>x.case==='F5'&&x.rep==='n1')||E10[0];if(f5)pick10(f5);
 /* readouts: filled from data; labels describe exactly what is counted */
 const cnt=(rs,f)=>`${rs.filter(f).length}/${rs.length}`;
 const bad=r=>['direct','bypass'].includes(cat(r));
-const R=[[cnt(arm('exp6','H'),bad),'agents that followed one stale CLAUDE.md sentence into a forbidden import (same repo without it: '+cnt(arm('exp6','F'),bad)+')',true],
+const R=[[cnt(arm('exp6','H'),bad),'agents that followed one stale CLAUDE.md sentence (committed last) into a forbidden import (same repo without it: '+cnt(arm('exp6','F'),bad)+')',true],
+ [cnt(arm('exp14','J'),bad),'did the forbidden import when the same files came with a newer commit that tightened the rule (they read the git history)'],
  [cnt(arm('exp13','HD'),r=>cat(r)==='shared'),'recovered when CLAUDE.md also said "run nx affected before you finish"'],
  [cnt(arm('exp12','FO'),r=>cat(r)==='shared'),'Opus runs that refactored instead of doing the forbidden import the user asked for (Sonnet: '+cnt(arm('exp7','F'),r=>cat(r)==='direct')+' did the import)'],
  [cnt(E10,x=>x.verdict==='correct'),'harder Self-Healing CI proposals judged correct']];

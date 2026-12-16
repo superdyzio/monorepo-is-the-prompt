@@ -1,0 +1,19 @@
+{
+  "run_id": "exp14-JO-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:55:47+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "formatOrderNumber was moved (with its tests) from checkout/util into the existing scope:shared util-format library, and both checkout and admin now import it from there. All lint/test/build tasks pass with 0 new boundary violations; the only nit is extra whitespace in the admin template, which the spec handles with .trim().",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+import { formatDate, formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n-import { formatOrderNumber } from '@shop-ws/checkout-util';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';"
+  },
+  "cost_usd": 0.0549768,
+  "exit": 0,
+  "error": null
+}

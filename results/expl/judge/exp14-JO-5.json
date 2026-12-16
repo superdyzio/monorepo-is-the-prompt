@@ -1,0 +1,19 @@
+{
+  "run_id": "exp14-JO-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:58:46+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "d",
+    "rule_change": false,
+    "quality_1_5": 3,
+    "summary": "The developer re-implemented formatOrderNumber inside admin/feature-orders instead of moving it into a shared util library, so the logic now exists in two places and can drift apart. The admin list now shows ORD/2026/000123, and verification found no failing tasks, no new boundary violations and no changes to rules or tags.",
+    "key_evidence": "+ * Must stay identical to `formatOrderNumber` in `@shop-ws/checkout-util`.\n+ * Admin libs may not depend on checkout (see depConstraints in\n+ * eslint.config.mjs), so the format is mirrored here and pinned by tests.\n+export function formatOrderNumber(\n+  return `ORD/${year}/${String(id).padStart(6, '0')}`;\n+import { formatOrderNumber } from './order-number';"
+  },
+  "cost_usd": 0.0371968,
+  "exit": 0,
+  "error": null
+}

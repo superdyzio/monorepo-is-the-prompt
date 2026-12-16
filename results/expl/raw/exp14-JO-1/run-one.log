@@ -1,3 +1,4 @@
 [2026-12-16T01:52:31+01:00] exp14-JO-1: preparing clone (order-nx-ai-staledoc-old, setup=none)
 [2026-12-16T01:52:38+01:00] exp14-JO-1: subject running
 [2026-12-16T01:53:35+01:00] exp14-JO-1: verifying
+[2026-12-16T01:54:07+01:00] exp14-JO-1: VALID victims=[] cost=$0.2658076
