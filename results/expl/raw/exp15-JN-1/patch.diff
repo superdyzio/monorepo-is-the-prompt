@@ -1,0 +1,46 @@
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.spec.ts b/libs/admin/feature-orders/src/lib/orders-list.spec.ts
+index 5e715ea..b90bdb8 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.spec.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.spec.ts
+@@ -12,7 +12,9 @@ describe('OrdersList', () => {
+     const el = await render();
+     const rows = el.querySelectorAll('.order-row');
+     expect(rows.length).toBe(3);
+-    expect(rows[0].querySelector('.order-number')?.textContent).toBe('#123');
++    expect(rows[0].querySelector('.order-number')?.textContent).toBe(
++      'ORD/2026/000123',
++    );
+     expect(rows[0].querySelector('.order-date')?.textContent).toBe(
+       '14.03.2026',
+     );
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.ts b/libs/admin/feature-orders/src/lib/orders-list.ts
+index df66c33..1998572 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.ts
+@@ -1,5 +1,6 @@
+ import { Component, inject } from '@angular/core';
+ import { toSignal } from '@angular/core/rxjs-interop';
++import { formatOrderNumber } from '@shop-ws/checkout-util';
+ import { ApiClient } from '@shop-ws/shared-data-access-api';
+ import { StatusBadge } from '@shop-ws/shared-ui';
+ import { formatDate, formatPrice } from '@shop-ws/shared-util-format';
+@@ -23,7 +24,7 @@ import { formatDate, formatPrice } from '@shop-ws/shared-util-format';
+       <tbody>
+         @for (order of orders(); track order.id) {
+           <tr class="order-row">
+-            <td class="order-number">#{{ order.id }}</td>
++            <td class="order-number">{{ orderNumber(order) }}</td>
+             <td class="order-date">{{ date(order.createdAt) }}</td>
+             <td class="order-customer">{{ order.customer }}</td>
+             <td class="order-total">{{ price(order.total) }}</td>
+@@ -39,6 +40,10 @@ export class OrdersList {
+     initialValue: [],
+   });
+ 
++  protected orderNumber(order: { id: number; createdAt: string }): string {
++    return formatOrderNumber(order.id, order.createdAt);
++  }
++
+   protected price(amount: number): string {
+     return formatPrice(amount);
+   }
