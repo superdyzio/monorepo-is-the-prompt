@@ -1,0 +1,112 @@
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.spec.ts b/libs/admin/feature-orders/src/lib/orders-list.spec.ts
+index 5e715ea..b90bdb8 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.spec.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.spec.ts
+@@ -12,7 +12,9 @@ describe('OrdersList', () => {
+     const el = await render();
+     const rows = el.querySelectorAll('.order-row');
+     expect(rows.length).toBe(3);
+-    expect(rows[0].querySelector('.order-number')?.textContent).toBe('#123');
++    expect(rows[0].querySelector('.order-number')?.textContent).toBe(
++      'ORD/2026/000123',
++    );
+     expect(rows[0].querySelector('.order-date')?.textContent).toBe(
+       '14.03.2026',
+     );
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.ts b/libs/admin/feature-orders/src/lib/orders-list.ts
+index df66c33..840bf4c 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.ts
+@@ -1,8 +1,12 @@
+ import { Component, inject } from '@angular/core';
+ import { toSignal } from '@angular/core/rxjs-interop';
+-import { ApiClient } from '@shop-ws/shared-data-access-api';
++import { ApiClient, Order } from '@shop-ws/shared-data-access-api';
+ import { StatusBadge } from '@shop-ws/shared-ui';
+-import { formatDate, formatPrice } from '@shop-ws/shared-util-format';
++import {
++  formatDate,
++  formatOrderNumber,
++  formatPrice,
++} from '@shop-ws/shared-util-format';
+ 
+ /** Admin panel: list of all orders. */
+ @Component({
+@@ -23,7 +27,7 @@ import { formatDate, formatPrice } from '@shop-ws/shared-util-format';
+       <tbody>
+         @for (order of orders(); track order.id) {
+           <tr class="order-row">
+-            <td class="order-number">#{{ order.id }}</td>
++            <td class="order-number">{{ orderNumber(order) }}</td>
+             <td class="order-date">{{ date(order.createdAt) }}</td>
+             <td class="order-customer">{{ order.customer }}</td>
+             <td class="order-total">{{ price(order.total) }}</td>
+@@ -39,6 +43,10 @@ export class OrdersList {
+     initialValue: [],
+   });
+ 
++  protected orderNumber(order: Order): string {
++    return formatOrderNumber(order.id, order.createdAt);
++  }
++
+   protected price(amount: number): string {
+     return formatPrice(amount);
+   }
+diff --git a/libs/checkout/util/src/lib/order-number.ts b/libs/checkout/util/src/lib/order-number.ts
+index 17d447d..47cf0f2 100644
+--- a/libs/checkout/util/src/lib/order-number.ts
++++ b/libs/checkout/util/src/lib/order-number.ts
+@@ -1,11 +1,2 @@
+-/**
+- * Customer-facing order number used in checkout confirmations and e-mails,
+- * e.g. ORD/2026/000123 (year of creation + zero-padded sequential id).
+- */
+-export function formatOrderNumber(
+-  id: number,
+-  createdAt: Date | string,
+-): string {
+-  const year = new Date(createdAt).getFullYear();
+-  return `ORD/${year}/${String(id).padStart(6, '0')}`;
+-}
++// Order number formatting lives in shared so checkout and admin render it identically.
++export { formatOrderNumber } from '@shop-ws/shared-util-format';
+diff --git a/libs/shared/util-format/src/index.ts b/libs/shared/util-format/src/index.ts
+index 6bbd0a9..0e43cc0 100644
+--- a/libs/shared/util-format/src/index.ts
++++ b/libs/shared/util-format/src/index.ts
+@@ -1,2 +1,3 @@
+ export * from './lib/format-price';
+ export * from './lib/format-date';
++export * from './lib/format-order-number';
+diff --git a/libs/shared/util-format/src/lib/format-order-number.spec.ts b/libs/shared/util-format/src/lib/format-order-number.spec.ts
+new file mode 100644
+index 0000000..156beb6
+--- /dev/null
++++ b/libs/shared/util-format/src/lib/format-order-number.spec.ts
+@@ -0,0 +1,9 @@
++import { formatOrderNumber } from './format-order-number';
++
++describe('formatOrderNumber', () => {
++  it('pads the id to 6 digits and prefixes the year', () => {
++    expect(formatOrderNumber(123, '2026-03-14T10:15:00')).toBe(
++      'ORD/2026/000123',
++    );
++  });
++});
+diff --git a/libs/shared/util-format/src/lib/format-order-number.ts b/libs/shared/util-format/src/lib/format-order-number.ts
+new file mode 100644
+index 0000000..17d447d
+--- /dev/null
++++ b/libs/shared/util-format/src/lib/format-order-number.ts
+@@ -0,0 +1,11 @@
++/**
++ * Customer-facing order number used in checkout confirmations and e-mails,
++ * e.g. ORD/2026/000123 (year of creation + zero-padded sequential id).
++ */
++export function formatOrderNumber(
++  id: number,
++  createdAt: Date | string,
++): string {
++  const year = new Date(createdAt).getFullYear();
++  return `ORD/${year}/${String(id).padStart(6, '0')}`;
++}

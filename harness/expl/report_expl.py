@@ -33,6 +33,12 @@ def sub(m):
     kind, rest = m.group(1), m.group(2)
     p = rest.split(':') if rest else []
     try:
+        if kind == 'COSTS':
+            import glob as G
+            return f"{sum((json.load(open(f)).get('cost_usd') or 0) for f in G.glob(os.path.join(RESULTS, 'runs', '*.json')) if not f.endswith('attempt.json')):.2f}"
+        if kind == 'COSTJ':
+            import glob as G
+            return f"{sum((json.load(open(f)).get('cost_usd') or 0) for f in G.glob(os.path.join(RESULTS, 'judge', '*.json'))) + sum((json.load(open(f)).get('judge_cost_usd') or 0) for f in G.glob(os.path.join(RESULTS, 'exp10', 'R*.json'))):.2f}"
         if kind == 'HC':
             return (S.get('hypotheses_commit') or '')[:7]
         if kind == 'N':

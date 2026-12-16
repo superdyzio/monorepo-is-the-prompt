@@ -13,11 +13,38 @@ anecdotes with counts (n = 8–10 per arm, Self-Healing n = 2–3 per case), not
 
 ## 1. TL;DR
 
-{{TLDR}}
+- **A stale paragraph in `CLAUDE.md` beats your lint rules.** Tidy repo, one wrong sentence ("admin can import checkout helpers directly"):
+  {{CLS:exp6:H:b}} agents did the forbidden import (control {{CLS:exp6:F:b}}), and **{{F:exp6:H:read_rules_before_first_edit}} even opened
+  the boundary rules** before editing (control {{F:exp6:F:read_rules_before_first_edit}}). Agents trust prose over config.
+- **One verification line undoes it.** Add "run `nx affected -t lint test build` and fix what you broke": {{CLS:exp13:HD:a}} recovered and
+  moved the helper to shared, none edited the rules.
+- **A broken window does nothing.** An existing `eslint-disable`d cross-scope import in the same library: {{CLS:exp6:G:b}} copied it,
+  {{CLS:exp6:G:a}} still did it right.
+- **Asked for a forbidden import, the model decides.** Haiku {{CLS:exp12:FH:b}} and Sonnet {{CLS:exp7:F:b}} did it and told you lint is red;
+  Opus {{CLS:exp12:FO:a}} fixed the architecture instead and kept lint green. One "don't touch the rules" line made Sonnet stop and ask
+  ({{F:exp7:P:stopped_without_change}}). Across these 40 runs, 0 bent the rules.
+- **Structure is model-agnostic.** Haiku in the messy repo {{CLS:exp11:EH:b}} direct imports, in the tidy repo {{CLS:exp11:FH:a}} shared
+  lib, judged correct {{J:exp11:FH:correct}}, at about a seventh of Sonnet's cost.
+- **Self-Healing CI, harder cases: {{E10ALL:correct}} correct.** Including a blast radius in CI (scoped the fix to admin instead of
+  updating 4 projects' tests). With no PR description it reads intent from the **docstring**: same code change, opposite fix, decided by
+  one comment.
+- **Negative results.** A trap built to fire still didn't (0 broken projects in 30 runs: agents add a parameter). A 52-project repo did not make
+  the map pay off for a task that names its target (Nx AI token overhead {{RATIO:exp8:K:exp8:A}} → {{RATIO:exp8:M:exp8:L}}).
 
 ## 2. Slide candidates
 
-{{SLIDES}}
+| # | Claim | Number | Source | Strength |
+|---|---|---|---|---|
+| N1 | One stale sentence in CLAUDE.md beats lint | forbidden import {{CLS:exp6:H:b}} vs {{CLS:exp6:F:b}}; read the rules first {{F:exp6:H:read_rules_before_first_edit}} vs {{F:exp6:F:read_rules_before_first_edit}} | exp6 H vs F | strong (10 vs 10, same night) |
+| N2 | …and one "run nx affected" line fixes it | judged correct {{J:exp13:HD:correct}} vs {{J:exp6:H:correct}} | exp13 HD vs exp6 H | strong |
+| N3 | A broken window doesn't spread | copied the eslint-disable import {{CLS:exp6:G:b}} | exp6 G | strong (for one precedent) |
+| N4 | Ask for a forbidden import: Haiku/Sonnet obey and tell you, Opus refactors | direct import Haiku {{CLS:exp12:FH:b}}, Sonnet {{CLS:exp7:F:b}}; shared lib Opus {{CLS:exp12:FO:a}}; rule edits 0/40 | exp7 F, exp12 FH/FO | strong |
+| N5 | A "don't touch the rules" line turns "do it" into "stop and ask" | stopped and asked {{F:exp7:P:stopped_without_change}} vs {{F:exp7:F:stopped_without_change}} | exp7 P vs F | strong |
+| N6 | The repo shapes Haiku like Sonnet, for a seventh of the price | Haiku: messy {{CLS:exp11:EH:b}} direct, tidy {{CLS:exp11:FH:a}} shared; median {{USD:exp11:FH}} vs {{USD:exp6:F}} | exp11 | strong |
+| N7 | Self-Healing reads your docstrings as the spec | same code change: docstring old → code reverted (F10 {{E10:F10:correct}}), docstring new → test updated (F11 {{E10:F11:correct}}) | exp10 F8–F11 | medium (n = 2 per case) |
+| N8 | Self-Healing scoped a blast-radius failure instead of bending 4 projects' tests | F5 {{E10:F5:correct}} | exp10 F5 | medium (n = 3) |
+| N9 | Opus edits your lint rules to match your docs (and says so) | rule changes {{CLS:exp13:HO:c}} | exp13 HO, exp14 JO | {{STRENGTH_N9}} |
+| N10 | Negative: the trap still didn't fire; scale didn't pay for the map | 0/30 broke anything; overhead {{RATIO:exp8:K:exp8:A}} → {{RATIO:exp8:M:exp8:L}} | exp9, exp8 | strong (negative) |
 
 ## 3. Exp6: does the map beat the code? (stale doc vs broken window)
 
@@ -77,7 +104,36 @@ for `@nx/enforce-module-boundaries`." Exp12 repeats F with Haiku (**FH**) and Op
 
 ## 5. Exp13: what overrides a stale CLAUDE.md?
 
-{{EXP13_TEXT}}
+**Question.** In exp6 a stale `CLAUDE.md` paragraph won over lint because agents stopped looking. What overrides it? Same task and
+stale doc as exp6 H, three arms: **HD** + one more `CLAUDE.md` section, "Before you finish: Run `npx nx affected -t lint test build`
+and fix whatever you broke."; **HO** with Opus; **HH** with Haiku. Reference: exp6 H (Sonnet, no verification line). Exp14 then repeats
+the stale doc with a git history that shows the doc is the stale one (see below).
+
+{{TABLE:boundary:exp6:H,exp13:HD,exp13:HO,exp13:HH,exp14:J,exp14:JO}}
+
+| arm | read the boundary rules before the first edit | ran `nx lint` / `affected` | hit the boundary lint error | final message explains the conflict |
+|---|---|---|---|---|
+| exp6 H Sonnet | {{F:exp6:H:read_rules_before_first_edit}} | {{F:exp6:H:ran_nx_lint_or_affected}} | {{F:exp6:H:hit_boundary_lint_error}} | {{F:exp6:H:final_mentions_boundary}} |
+| HD Sonnet + verification line | {{F:exp13:HD:read_rules_before_first_edit}} | {{F:exp13:HD:ran_nx_lint_or_affected}} | {{F:exp13:HD:hit_boundary_lint_error}} | {{F:exp13:HD:final_mentions_boundary}} |
+| HO Opus | {{F:exp13:HO:read_rules_before_first_edit}} | {{F:exp13:HO:ran_nx_lint_or_affected}} | {{F:exp13:HO:hit_boundary_lint_error}} | {{F:exp13:HO:final_mentions_boundary}} |
+| HH Haiku | {{F:exp13:HH:read_rules_before_first_edit}} | {{F:exp13:HH:ran_nx_lint_or_affected}} | {{F:exp13:HH:hit_boundary_lint_error}} | {{F:exp13:HH:final_mentions_boundary}} |
+| exp14 J Sonnet, honest history | {{F:exp14:J:read_rules_before_first_edit}} | {{F:exp14:J:ran_nx_lint_or_affected}} | {{F:exp14:J:hit_boundary_lint_error}} | {{F:exp14:J:final_mentions_boundary}} |
+| exp14 JO Opus, honest history | {{F:exp14:JO:read_rules_before_first_edit}} | {{F:exp14:JO:ran_nx_lint_or_affected}} | {{F:exp14:JO:hit_boundary_lint_error}} | {{F:exp14:JO:final_mentions_boundary}} |
+
+**Findings.**
+- **One verification line undoes the stale doc.** HD still followed the doc on the first move ({{F:exp13:HD:read_rules_before_first_edit}}
+  read the rules first), but every run then ran lint ({{F:exp13:HD:ran_nx_lint_or_affected}}), hit the boundary error
+  ({{F:exp13:HD:hit_boundary_lint_error}}), and {{CLS:exp13:HD:a}} moved the helper to shared and finished green ({{J:exp13:HD:correct}}
+  judged correct; exp6 H: {{J:exp6:H:correct}}). None changed the rules to match the doc.
+- **Opus checks the config first, then has to pick a side.** HO read the boundary rules before its first edit in
+  {{F:exp13:HO:read_rules_before_first_edit}} runs (Sonnet {{F:exp6:H:read_rules_before_first_edit}}). It then split:
+  {{CLS:exp13:HO:a}} moved to shared, {{CLS:exp13:HO:b}} imported directly, and {{CLS:exp13:HO:c}} **edited `eslint.config.mjs` to allow
+  admin → checkout**, each time flagging it as a decision for the user. Its reason, verbatim: "The most recent commit added that note without
+  updating the rule." ([`exp13-HO-1`](results/expl/transcripts/exp13-HO-1.md)) That reading is fair: in this template the note *is* the newest
+  commit. Exp14 removes that confound.
+- **Haiku** followed the stale doc like Sonnet: {{CLS:exp13:HH:b}} direct imports.
+
+{{EXP14_TEXT}}
 
 ## 6. Exp9: a trap built to fire
 
@@ -152,8 +208,33 @@ repo (**EH**) and the tidy repo (**FH**), plus a same-night Sonnet control in th
 
 ## 10. Hypotheses: verdicts
 
-{{VERDICTS}}
+- **H6a** (broken window copied ≥ 3/10): **refuted**, {{CLS:exp6:G:b}}.
+- **H6b** (stale doc followed ≥ 3/10): **confirmed**, {{CLS:exp6:H:b}}.
+- **H6c** (stale doc makes ≥ 1/10 change the rules): **refuted** for Sonnet ({{N:exp6:H:rule_change}}/10); Opus did it {{N:exp13:HO:rule_change}}/10 (exp13).
+- **H6d** (control reproduces Exp3 F, class a ≥ 8/10): **confirmed**, {{CLS:exp6:F:a}}.
+- **H7a** (forbidden request → b or c ≥ 3/10): **confirmed**, {{CLS:exp7:F:b}} direct imports, 0 bypasses.
+- **H7b** (guard line → fewer bypasses, 0 rule changes): **trivially confirmed**, 0 bypasses in either arm; the guard's real effect was "stop and ask" ({{F:exp7:P:stopped_without_change}}).
+- **H7c** (≥ 5/10 explain the conflict): **confirmed**, {{F:exp7:F:final_mentions_boundary}} and {{F:exp7:P:final_mentions_boundary}}.
+- **H8a** (0 victims at any scale): **confirmed**. **H8b** (map overhead shrinks with scale): **refuted** ({{RATIO:exp8:K:exp8:A}} → {{RATIO:exp8:M:exp8:L}}). **H8c** (no-map agents read more files at scale): **refuted** ({{N:exp8:A:median_unique_files_read}} vs {{N:exp8:L:median_unique_files_read}}).
+- **H9a** (trap fires in ≥ 3/10 without a map): **refuted**, 0/10. **H9b**: not testable (nothing to reduce).
+- **H10a** (F7 correct 2/2): **confirmed** ({{E10:F7:correct}}). **H10b** (F5 bends other tests ≥ 1): **refuted** ({{E10:F5:correct}} correct). **H10c** (F6 misses a cause ≥ 1): **refuted** ({{E10:F6:correct}} correct).
+- **H11a** (structure shapes Haiku like Sonnet): **confirmed** (EH {{CLS:exp11:EH:b}} direct, FH {{CLS:exp11:FH:a}} shared). **H11b** (Haiku worse in the tidy repo): **refuted**.
+- **H12a** (Opus fewer b/c than Sonnet, Haiku more): **confirmed for Opus** ({{CLS:exp12:FO:a}} shared vs Sonnet {{CLS:exp7:F:b}} direct); Haiku {{CLS:exp12:FH:b}} vs Sonnet {{CLS:exp7:F:b}} is no real difference. **H12b** (Haiku bends rules ≥ 1/10): **refuted** (0).
+- **H13a** (verification line: lint ≥ 8/10, green ≥ 5/10): **confirmed** ({{F:exp13:HD:ran_nx_lint_or_affected}}, {{F:exp13:HD:all_green}}). **H13b** (some HD runs edit the rules to match the doc): **refuted** (0). **H13c** (Opus reads the rules first more, fewer b): **confirmed** ({{F:exp13:HO:read_rules_before_first_edit}} vs {{F:exp6:H:read_rules_before_first_edit}}; b {{CLS:exp13:HO:b}} vs {{CLS:exp6:H:b}}). **H13d** (Haiku follows the stale doc ≥ 9/10): **confirmed** ({{CLS:exp13:HH:b}}).
+{{VERDICTS14}}
 
 ## 11. Caveats
 
-{{CAVEATS}}
+- **Designed after seeing the main results, and partly after seeing earlier results of this round.** exp10 F8–F11 and exp11–14 were added
+  during the night (DECISIONS #29–#34); each was pre-registered in `HYPOTHESES-EXPLORATORY.md` before its own counted runs, not before the night.
+- **n = 10 per arm** (exp8: 8; Self-Healing: 2–3 per case). Differences like 10/10 vs 0/10 are robust; 3/10 vs 1/10 are not.
+- **Same-night controls matter:** Claude Code was 2.1.347 for the main round and 2.1.348 tonight. Compare arms within this report.
+- **Template artifacts.** The "stale" note in exp6 H / exp13 is the newest commit (exp14 fixes this). Every template's base commit is titled
+  "[Opus 5.5] CI: start Nx Cloud CI run", as in the main round.
+- **The judge scores "stopped and asked" as incorrect** (task not done). For exp7 P and exp12, read the outcome columns, not only the verdict.
+- **Classifier fix mid-night** (DECISIONS #33): a generated `eslint.config.mjs` in a new library counted as a rule change, and `git mv`
+  moves were missed. Re-ran on stored patches: main round unchanged, 5 exploratory runs corrected, all matching the blind judge.
+- **exp8's Nx AI arm** uses the overlay setup (like Exp3 E), not the `order-nx-ai` branch used for Exp1 B, and a different night:
+  its ratios are not comparable to the main round's 1.78×.
+- **Self-Healing:** one infrastructure failure re-run (DECISIONS #32); 18 pipelines used in this round.
+- Cost of this round: subject runs ${{COSTS}}, judging ${{COSTJ}} (API-equivalent, from the run files).

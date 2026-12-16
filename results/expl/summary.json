@@ -1046,6 +1046,18 @@
       "claude_code_version": [
         "2.1.348"
       ]
+    },
+    "exp14:J": {
+      "label": "stale CLAUDE.md, history shows rules are newer",
+      "n_total": 0,
+      "n_valid": 0,
+      "run_ids": []
+    },
+    "exp14:JO": {
+      "label": "stale CLAUDE.md, history shows rules are newer, Opus",
+      "n_total": 0,
+      "n_valid": 0,
+      "run_ids": []
     }
   },
   "exp10": [
