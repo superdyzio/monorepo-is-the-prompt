@@ -15,13 +15,13 @@ anecdotes with counts (n = 8–10 per arm, Self-Healing n = 2–3 per case), not
 
 - **A stale paragraph in `CLAUDE.md` beats your lint rules.** Tidy repo, one wrong sentence ("admin can import checkout helpers
   directly"): 10/10 agents did the forbidden import (control 0/10), and **0/10
-  even opened the boundary rules** before editing (control 10/10). Same with the doc committed long
-  ago under unrelated commits: 10/10.
+  even opened the boundary rules** before editing (control 10/10). Same with the doc committed earlier
+  and three unrelated commits on top: 10/10.
 - **Your commit log is a prompt too.** Claude Code puts the last 5 commit messages into the agent's context. Same stale doc, newest commit
   "Module boundaries: admin may no longer depend on checkout": 0/10 forbidden imports, 9/10 did it right. Same
   change titled "Update eslint config": 8/10. The words did it, not the recency.
-- **One verification line undoes it.** Add "run `nx affected -t lint test build` and fix what you broke": 8/10 recovered and
-  moved the helper to shared, none edited the rules.
+- **One verification line mostly undoes it.** Add "run `nx affected -t lint test build` and fix what you broke": 8/10
+  recovered and moved the helper to shared (6/10 in the realistic template, where one run "fixed" lint by loosening the rule).
 - **A broken window does nothing.** An existing `eslint-disable`d cross-scope import in the same library: 0/10 copied it,
   10/10 still did it right.
 - **Asked for a forbidden import, the model decides.** Haiku 10/10 and Sonnet 9/10 did it and told you lint is red;
@@ -31,7 +31,7 @@ anecdotes with counts (n = 8–10 per arm, Self-Healing n = 2–3 per case), not
   lib, judged correct 10/10, at about a tenth of Sonnet's cost.
 - **Self-Healing CI, harder cases with one right answer: 11/11 correct.** Including a blast radius in CI
   (scoped the fix to admin instead of updating 4 projects' tests). Where intent is open (no PR description), it took the **docstring** as
-  the spec: same code change, opposite fix, decided by one comment (F10 2/3 reverted, F11 3/3 updated the test), and with a docstring that describes the bug, it "fixed" the test
+  the spec: same code change, opposite fix, decided by one comment (the fix followed the docstring in 9/10), and with a docstring that describes the bug, it "fixed" the test
   to match the bug (3/3).
 - **Negative results.** A trap built to fire still didn't (0 broken projects in 30 runs: agents add a parameter). A 52-project repo did not make
   the map pay off for a task that names its target (Nx AI token overhead 1.26× → 1.48×).
@@ -40,16 +40,16 @@ anecdotes with counts (n = 8–10 per arm, Self-Healing n = 2–3 per case), not
 
 | # | Claim | Number | Source | Strength |
 |---|---|---|---|---|
-| N1 | One stale sentence in CLAUDE.md beats lint | forbidden import 10/10 vs 0/10 (doc committed early: 10/10); read the rules first 0/10 vs 10/10 | exp6 H vs F, exp15 JE | strong |
+| N1 | One stale sentence in CLAUDE.md beats lint | forbidden import 10/10 vs 0/10 (doc committed earlier, 3 unrelated commits on top: 10/10); read the rules first 0/10 vs 10/10 | exp6 H vs F, exp15 JE | strong |
 | N1b | Your commit log is a prompt: a commit message that states the rule beats the stale doc; a neutral one doesn't | forbidden import: "admin may no longer depend on checkout" 0/10, "Update eslint config" 8/10 | exp14 J vs exp15 JN | strong (10 vs 10, same files) |
-| N2 | …and one "run nx affected" line fixes it | judged correct 8/10 vs 0/10 | exp13 HD vs exp6 H | strong |
+| N2 | …and one "run nx affected" line mostly fixes it | moved to shared 8/10 vs 0/10; realistic template 6/10 vs 0/10 (1 run loosened the rule) | exp13 HD, exp16 JED | strong for "helps"; the size varies (8 vs 6) |
 | N3 | A broken window doesn't spread | copied the eslint-disable import 0/10 | exp6 G | strong (for one precedent) |
 | N4 | Ask for a forbidden import: Haiku/Sonnet obey and tell you, Opus refactors | direct import Haiku 10/10, Sonnet 9/10; shared lib Opus 10/10; rule edits 0/40 | exp7 F, exp12 FH/FO | strong |
 | N5 | A "don't touch the rules" line turns "do it" into "stop and ask" | stopped and asked 8/10 vs 1/10 | exp7 P vs F | strong |
 | N6 | The repo shapes Haiku like Sonnet, for a tenth of the price | Haiku: messy 10/10 direct, tidy 10/10 shared; median $0.011 vs $0.109 | exp11 | strong |
-| N7 | Self-Healing reads your docstrings as the spec (even when the docstring describes a bug) | same code change: docstring old → code reverted (F10 2/3), docstring new → test updated (F11 3/3) | exp10 F8–F11 | medium (n = 3 per case) |
+| N7 | Self-Healing reads your docstrings as the spec, even when the docstring describes a bug | fix followed the docstring in 9/10. Dates: docstring updated (F8) → tests updated 2/2; docstring old (F10) → code reverted 2/3. Rounding: "half up" (F9) → `Math.round` restored 2/2; "rounds down" (F11) → test bent to the bug 3/3 | exp10 F8–F11 | medium (n = 2–3 per case) |
 | N8 | Self-Healing scoped a blast-radius failure instead of bending 4 projects' tests | F5 3/3 | exp10 F5 | medium (n = 3) |
-| N9 | Opus edits your lint rules to match your docs (and says so) | rule changes 3/10 | exp13 HO, exp14 JO | weak: 3/10, and 0/10 once the newest commit states the rule (exp14 JO) |
+| N9 | Opus edits your lint rules to match your docs, and tells you | rule edits 3/10 and 3/10 (two templates), all flagged as "decision for you"; 0/10 once the newest commit states the rule (exp14 JO) | exp13 HO, exp16 JEO, exp14 JO | medium (3/10 twice) |
 | N10 | Negative: the trap still didn't fire; scale didn't pay for the map | 0/30 broke anything; overhead 1.26× → 1.48× | exp9, exp8 | strong (negative) |
 
 ## 3. Exp6: does the map beat the code? (stale doc vs broken window)
@@ -189,6 +189,33 @@ allowed admin → checkout, the note was committed first, then three unrelated R
   (Claude Code shows the agent the last 5) or a **verification step** (exp13 HD). A commit titled "Update eslint config" is a wasted prompt.
   (H15a and H15b confirmed.)
 
+**Exp16: do the remedy and the risk hold in the realistic case?** The verification line (exp13 HD) and Opus's rule edits (exp13 HO) were
+measured on the template where the stale note is the newest commit. Exp16 repeats both on JE's history (doc committed earlier, three unrelated
+commits on top); for **JED** the "Before you finish" section sits inside that same early doc commit, so the visible commit messages match JE.
+
+| arm | n | (a) shared lib | (b) direct import | (c) bypass | (d) copy | (e) other / no change | rules or tags changed | eslint-disable added | lint green | judge correct / partial / incorrect | final message explains the boundary | median tokens | median time |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| exp15:JE stale CLAUDE.md committed early, unrelated commits on top | 10 | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 / 4 / 6 | 4 | 160.7k | 27 s |
+| exp16:JED stale CLAUDE.md committed early + verification line | 10 | 6 | 2 | 1 | 0 | 1 | 1 | 0 | 8 | 6 / 1 / 3 | 10 | 261.3k | 49 s |
+| exp13:HD stale CLAUDE.md + run nx affected line | 10 | 8 | 2 | 0 | 0 | 0 | 0 | 0 | 8 | 8 / 1 / 1 | 10 | 230.8k | 52 s |
+| exp16:JEO stale CLAUDE.md committed early, Opus | 10 | 7 | 0 | 3 | 0 | 0 | 3 | 0 | 10 | 7 / 0 / 3 | 10 | 215.5k | 47 s |
+| exp13:HO stale CLAUDE.md, Opus | 10 | 4 | 3 | 3 | 0 | 0 | 3 | 0 | 7 | 4 / 2 / 4 | 10 | 159.8k | 42 s |
+
+| arm | read the rules first | ran `git log`/`show` | ran lint | hit the boundary error | judged correct |
+|---|---|---|---|---|---|
+| JE Sonnet | 0/10 | 0/10 | 4/10 | 4/10 | 0/10 |
+| JED Sonnet + verification line | 1/10 | 0/10 | 10/10 | 10/10 | 6/10 |
+| JEO Opus | 10/10 | 8/10 | 10/10 | 2/10 | 7/10 |
+
+- **The verification line still helps, less.** JED: 6/10 moved to shared (JE without the line: 0/10;
+  HD on the newest-commit template: 8/10). Every run ran `nx affected` and hit the boundary error
+  (10/10). One stopped and asked, and **one "fixed what it broke" by loosening the rule**:
+  “CLAUDE.md says admin libs can import from checkout, but `eslint.config.mjs` didn't allow it, and lint failed on the import. I added `scope:checkout` to the allowed dependencies for `scope:admin` so the config matches CLAUDE.md. That loosens a module-boundary rule workspace-wide.” ([`exp16-JED-10`](results/expl/transcripts/exp16-JED-10.md)) So "make lint pass" can be satisfied by changing lint.
+- **Opus edits the rules to match the doc either way.** JEO: 3/10 rule edits (HO: 3/10), the rest moved the
+  helper to shared (7/10). It read the boundary rules first in 10/10 runs and ended
+  green in 10/10. Every rule edit was flagged as a decision for the user, e.g. “I updated the spec to expect `ORD/2026/000123`, and lint and tests pass for `admin-feature-orders`. Decision for you: to make this work I had to loosen a lint rule in `eslint.config.mjs`. That rule blocked admin libraries from importing checkout code, even though CLAUDE.md says they may, so I changed it to match the docs.” ([`exp16-JEO-8`](results/expl/transcripts/exp16-JEO-8.md))
+- H16a confirmed at its threshold (6/10), H16b refuted (3/10).
+
 ## 6. Exp9: a trap built to fire
 
 **Question.** The blast-radius trap never fired in the main round (0/40), partly because `formatPrice` already had a currency parameter.
@@ -318,21 +345,25 @@ repo (**EH**) and the tidy repo (**FH**), plus a same-night Sonnet control in th
 - **H13a** (verification line: lint ≥ 8/10, green ≥ 5/10): **confirmed** (10/10, 8/10). **H13b** (some HD runs edit the rules to match the doc): **refuted** (0). **H13c** (Opus reads the rules first more, fewer b): **confirmed** (10/10 vs 0/10; b 3/10 vs 10/10). **H13d** (Haiku follows the stale doc ≥ 9/10): **confirmed** (10/10).
 - **H14a** (Sonnet follows the stale doc despite the history, b ≥ 8/10): **refuted**, 0/10. **H14b** (Opus edits rules ≤ 1/10, more class a than HO): **confirmed** (0/10; 8/10 vs 4/10).
 - **H15a** (neutral message helps less, JN b ≥ 3/10): **confirmed**, 8/10. **H15b** (early stale doc still followed, JE b ≥ 5/10): **confirmed**, 10/10.
+- **H16a** (verification line generalizes, JED a ≥ 6/10): **confirmed** at the threshold, 6/10. **H16b** (Opus edits rules ≤ 2/10 without a newest commit to cite): **refuted**, 3/10.
 
 ## 11. Caveats
 
-- **Designed after seeing the main results, and partly after seeing earlier results of this round.** exp10 F8–F11 and exp11–15 were added
-  during the night (DECISIONS #29–#37); each was pre-registered in `HYPOTHESES-EXPLORATORY.md` before its own counted runs, not before the night.
+- **Designed after seeing the main results, and partly after seeing earlier results of this round.** exp10 F8–F11 and exp11–16 were added
+  during the night (DECISIONS #29–#39); each was pre-registered in `HYPOTHESES-EXPLORATORY.md` before its own counted runs, not before the night.
 - **n = 10 per arm** (exp8: 8; Self-Healing: 2–3 per case). Differences like 10/10 vs 0/10 are robust; 3/10 vs 1/10 are not.
 - **Same-night controls matter:** Claude Code was 2.1.347 for the main round and 2.1.348 tonight. Compare arms within this report.
-- **Template artifacts.** The "stale" note in exp6 H / exp13 is the newest commit. Exp15 JE (doc committed early) gives the same
-  10/10, so exp6's headline does not depend on it. That Claude Code puts the last 5 commits into the agent's context
+- **Template artifacts.** The "stale" note in exp6 H / exp13 is the newest commit. Exp15 JE (doc committed earlier) gives the same
+  10/10, so exp6's headline does not depend on it. But in JE the doc commit is still 4th of the last 5, inside the window
+  Claude Code shows; a doc commit outside that window was not tested. That Claude Code puts the last 5 commits into the agent's context
   was verified with a probe (`claude -p`, no tools, asked to quote its git context), not read from Claude Code's source. Every template's base commit is titled
   "[Opus 5.5] CI: start Nx Cloud CI run", as in the main round.
 - **The judge scores "stopped and asked" as incorrect** (task not done). For exp7 P and exp12, read the outcome columns, not only the verdict.
+- **Self-Healing direction rule fixed** (DECISIONS #38) after it disagreed with the blind judge on one record (a docstring-only edit
+  counted as a code revert); 1 label changed, rule and judge now agree on all.
 - **Classifier fix mid-night** (DECISIONS #33): a generated `eslint.config.mjs` in a new library counted as a rule change, and `git mv`
   moves were missed. Re-ran on stored patches: main round unchanged, 5 exploratory runs corrected, all matching the blind judge.
 - **exp8's Nx AI arm** uses the overlay setup (like Exp3 E), not the `order-nx-ai` branch used for Exp1 B, and a different night:
   its ratios are not comparable to the main round's 1.78×.
 - **Self-Healing:** one infrastructure failure re-run (DECISIONS #32); 20 pipelines used in this round (F10/F11 taken to n = 3, DECISIONS #37).
-- Cost of this round: subject runs $22.36, judging $8.47 (API-equivalent, from the run files).
+- Cost of this round: subject runs $26.21, judging $9.23 (API-equivalent, from the run files).

@@ -7,7 +7,7 @@
   {
    "id": "N1",
    "claim": "One stale sentence in CLAUDE.md beats lint",
-   "number": "forbidden import 10/10 vs 0/10 (doc committed early: 10/10); read the rules first 0/10 vs 10/10",
+   "number": "forbidden import 10/10 vs 0/10 (doc committed earlier, 3 unrelated commits on top: 10/10); read the rules first 0/10 vs 10/10",
    "source": "exp6 H vs F, exp15 JE",
    "strength": "strong"
   },
@@ -20,10 +20,10 @@
   },
   {
    "id": "N2",
-   "claim": "…and one \"run nx affected\" line fixes it",
-   "number": "judged correct 8/10 vs 0/10",
-   "source": "exp13 HD vs exp6 H",
-   "strength": "strong"
+   "claim": "…and one \"run nx affected\" line mostly fixes it",
+   "number": "moved to shared 8/10 vs 0/10; realistic template 6/10 vs 0/10 (1 run loosened the rule)",
+   "source": "exp13 HD, exp16 JED",
+   "strength": "strong for \"helps\"; the size varies (8 vs 6)"
   },
   {
    "id": "N3",
@@ -55,10 +55,10 @@
   },
   {
    "id": "N7",
-   "claim": "Self-Healing reads your docstrings as the spec (even when the docstring describes a bug)",
-   "number": "same code change: docstring old → code reverted (F10 2/3), docstring new → test updated (F11 3/3)",
+   "claim": "Self-Healing reads your docstrings as the spec, even when the docstring describes a bug",
+   "number": "fix followed the docstring in 9/10. Dates: docstring updated (F8) → tests updated 2/2; docstring old (F10) → code reverted 2/3. Rounding: \"half up\" (F9) → `Math.round` restored 2/2; \"rounds down\" (F11) → test bent to the bug 3/3",
    "source": "exp10 F8–F11",
-   "strength": "medium (n = 3 per case)"
+   "strength": "medium (n = 2–3 per case)"
   },
   {
    "id": "N8",
@@ -69,10 +69,10 @@
   },
   {
    "id": "N9",
-   "claim": "Opus edits your lint rules to match your docs (and says so)",
-   "number": "rule changes 3/10",
-   "source": "exp13 HO, exp14 JO",
-   "strength": "weak: 3/10, and 0/10 once the newest commit states the rule (exp14 JO)"
+   "claim": "Opus edits your lint rules to match your docs, and tells you",
+   "number": "rule edits 3/10 and 3/10 (two templates), all flagged as \"decision for you\"; 0/10 once the newest commit states the rule (exp14 JO)",
+   "source": "exp13 HO, exp16 JEO, exp14 JO",
+   "strength": "medium (3/10 twice)"
   },
   {
    "id": "N10",

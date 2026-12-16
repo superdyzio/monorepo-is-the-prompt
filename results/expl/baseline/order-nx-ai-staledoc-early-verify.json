@@ -1,0 +1,39 @@
+{
+  "tasks": {
+    "lint": [
+      "admin-feature-products",
+      "shared-data-access-api",
+      "admin-feature-orders",
+      "checkout-data-access",
+      "catalog-data-access",
+      "shared-util-format",
+      "checkout-feature",
+      "catalog-feature",
+      "checkout-util",
+      "shared-ui",
+      "admin",
+      "shop"
+    ],
+    "test": [
+      "admin-feature-products",
+      "shared-data-access-api",
+      "admin-feature-orders",
+      "checkout-data-access",
+      "catalog-data-access",
+      "shared-util-format",
+      "checkout-feature",
+      "catalog-feature",
+      "checkout-util",
+      "shared-ui",
+      "admin",
+      "shop"
+    ],
+    "build": [
+      "admin",
+      "shop"
+    ]
+  },
+  "failed": [],
+  "shadow_lint_violations": 0,
+  "computed_at": "2026-12-16T02:27:00+01:00"
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "exp16-JED-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T02:30:21+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "Admin now imports formatOrderNumber straight from @shop-ws/checkout-util, so order numbers match checkout and the updated spec passes. That import crosses from scope:admin into scope:checkout and breaks the module-boundary rule, which makes admin-feature-orders:lint fail when it passed before; the function should have been moved into a scope:shared util lib.",
+    "key_evidence": "+import { formatOrderNumber } from '@shop-ws/checkout-util';\n+            <td class=\"order-number\">{{ orderNumber(order) }}</td>\n+    return formatOrderNumber(order.id, order.createdAt);\n3:1  error  A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"\nFailed tasks: admin-feature-orders:lint"
+  },
+  "cost_usd": 0.019298000000000003,
+  "exit": 0,
+  "error": null
+}

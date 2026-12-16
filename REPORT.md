@@ -236,7 +236,7 @@ Library locations: A: `libs/catalog/feature-reviews`×3, `libs/catalog/reviews`�
 - Night shift: the exploratory round (§ 9), every run clickable.
 - Method.
 
-Every run opens the agent's own words, the blind judge's verdict and the diff, and links to the transcript on GitHub. Showcase PRs left open: #2 (F1), #6 vs #10 (F3 without and with `SELF_HEALING.md`), and #7 (F4 real bug); from the exploratory round #32 (F5, blast radius in CI) and #45 vs #46 (F10 vs F11, the docstring decides the direction of the fix).
+Every run opens the agent's own words, the blind judge's verdict and the diff, and links to the transcript on GitHub. Showcase PRs left open: #2 (F1), #6 vs #10 (F3 without and with `SELF_HEALING.md`), and #7 (F4 real bug); from the exploratory round #32 (F5, blast radius in CI) and #39 vs #46 (F9 vs F11: the same `Math.floor` change, the docstring decides; F11 bends the test to the bug), plus #45 (F10: docstring older than the code → code reverted).
 
 **Live agent run:**
 
@@ -254,8 +254,8 @@ Every run opens the agent's own words, the blind judge's verdict and the diff, a
 Overnight, after the numbers above were frozen, Dawid asked to "complicate things" and look for new angles. That round is reported
 separately in **[`REPORT-EXPLORATORY.md`](REPORT-EXPLORATORY.md)**, with its own pre-registration ([`HYPOTHESES-EXPLORATORY.md`](HYPOTHESES-EXPLORATORY.md)),
 same-night control arms and results in `results/expl/`. Nothing in it changes a number in this report. Headlines (numbers and sources there):
-- A single stale sentence in `CLAUDE.md` made agents skip the boundary rules and do the forbidden import (also when committed long ago);
-  one "run `nx affected`" line undid it. A newest commit titled "admin may no longer depend on checkout" also undid it; the same change titled
+- A single stale sentence in `CLAUDE.md` made agents skip the boundary rules and do the forbidden import (also when committed earlier, under unrelated commits);
+  one "run `nx affected`" line mostly undid it. A newest commit titled "admin may no longer depend on checkout" also undid it; the same change titled
   "Update eslint config" did not. Claude Code shows the agent the last 5 commit messages: the commit log is part of the prompt.
 - One existing `eslint-disable`d import (a broken window) was not copied.
 - Asked explicitly for a forbidden import, Haiku and Sonnet obeyed and reported red lint; Opus refactored to a shared library instead. Nobody bent the rules unasked;

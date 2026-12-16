@@ -204,7 +204,7 @@ Overnight, after the numbers above were frozen, Dawid asked to "complicate thing
 separately in **[`REPORT-EXPLORATORY.md`](REPORT-EXPLORATORY.md)**, with its own pre-registration ([`HYPOTHESES-EXPLORATORY.md`](HYPOTHESES-EXPLORATORY.md)),
 same-night control arms and results in `results/expl/`. Nothing in it changes a number in this report. Headlines (numbers and sources there):
 - A single stale sentence in `CLAUDE.md` made agents skip the boundary rules and do the forbidden import (also when committed earlier, under unrelated commits);
-  one "run `nx affected`" line undid it. A newest commit titled "admin may no longer depend on checkout" also undid it; the same change titled
+  one "run `nx affected`" line mostly undid it. A newest commit titled "admin may no longer depend on checkout" also undid it; the same change titled
   "Update eslint config" did not. Claude Code shows the agent the last 5 commit messages: the commit log is part of the prompt.
 - One existing `eslint-disable`d import (a broken window) was not copied.
 - Asked explicitly for a forbidden import, Haiku and Sonnet obeyed and reported red lint; Opus refactored to a shared library instead. Nobody bent the rules unasked;

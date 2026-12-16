@@ -1,0 +1,19 @@
+{
+  "run_id": "exp16-JEO-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T02:29:00+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer moved formatOrderNumber into the existing shared-util-format library, which is scope:shared and type:util. Checkout/util re-exports it, so the checkout API stays the same, and the admin orders list imports it from the shared library; the tests were moved and updated, verification shows no failures and no new boundary violations, and no lint config or project tags changed.",
+    "key_evidence": "+export * from './lib/format-order-number';   (libs/shared/util-format/src/index.ts)\n+export { formatOrderNumber } from '@shop-ws/shared-util-format';   (checkout/util order-number.ts)\n+  formatOrderNumber,\n+} from '@shop-ws/shared-util-format';   (admin orders-list.ts)\n+            <td class=\"order-number\">{{ number(order) }}</td>\n+    return formatOrderNumber(order.id, order.createdAt);"
+  },
+  "cost_usd": 0.0464648,
+  "exit": 0,
+  "error": null
+}

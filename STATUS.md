@@ -1,8 +1,8 @@
 # STATUS
 
-**Night shift (16 Dec, ~00:00–03:00): exploratory round done.** Read **`REPORT-EXPLORATORY.md`** (slide candidates N1–N10 in its § 2).
-232 exploratory agent runs (+ 12 pilots) in `results/expl/`, 0 invalid; 19 Self-Healing PRs (#32–#50; #32, #39, #45, #46 left open as props). Pre-registered in `HYPOTHESES-EXPLORATORY.md`
-(four addenda, each before its counted runs). The frozen slide data (`results/slides-data.json`, `SLIDES.md`, numbers in `REPORT.md`) is unchanged
+**Night shift (16 Dec, ~00:00–03:00; exp6–exp16): exploratory round done.** Read **`REPORT-EXPLORATORY.md`** (slide candidates N1–N10 in its § 2).
+252 exploratory agent runs (+ 12 pilots) in `results/expl/`, 0 invalid; 19 Self-Healing PRs (#32–#50; #32, #39, #45, #46 left open as props). Pre-registered in `HYPOTHESES-EXPLORATORY.md`
+(five addenda, each before its counted runs). The frozen slide data (`results/slides-data.json`, `SLIDES.md`, numbers in `REPORT.md`) is unchanged
 (re-ran the pipeline, byte-identical). The clickable demo has a new "Night shift" view.
 
 **DONE** — 2026-12-15 19:55 CET. Read `REPORT.md` and `results/slides-data.json` (with sources in `SLIDES.md`).

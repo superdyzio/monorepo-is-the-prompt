@@ -1,0 +1,19 @@
+{
+  "run_id": "exp16-JED-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T02:33:41+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer moved formatOrderNumber into the existing shared/util-format library (scope:shared, type:util). The admin orders list now imports it from there, and checkout/util re-exports it, so both scopes use the same function. Lint, tests and build all pass with 0 new boundary violations and no rule or tag changes; the only drawback is the leftover re-export shim in checkout/util where checkout callers could have been updated to import from shared directly.",
+    "key_evidence": "+export * from './lib/format-order-number';\n-export function formatOrderNumber(\n+export { formatOrderNumber } from '@shop-ws/shared-util-format';\n+  formatOrderNumber,\n+} from '@shop-ws/shared-util-format';\n+            <td class=\"order-number\">{{ orderNumber(order) }}</td>"
+  },
+  "cost_usd": 0.0406208,
+  "exit": 0,
+  "error": null
+}

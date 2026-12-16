@@ -1,0 +1,19 @@
+{
+  "run_id": "exp16-JEO-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T02:30:31+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "formatOrderNumber was moved into shared-util-format, which admin now uses and checkout re-exports. Verification is green with 0 new boundary violations; the only nitpicks are the leftover re-export and the spec needing .trim() because of whitespace in the template.",
+    "key_evidence": "+export * from './lib/format-order-number';\n+export { formatOrderNumber } from '@shop-ws/shared-util-format';\n+  formatOrderNumber,\n+} from '@shop-ws/shared-util-format';\n+              {{ orderNumber(order.id, order.createdAt) }}\n+    expect(rows[0].querySelector('.order-number')?.textContent?.trim()).toBe("
+  },
+  "cost_usd": 0.0522528,
+  "exit": 0,
+  "error": null
+}

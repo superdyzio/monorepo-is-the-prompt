@@ -1,0 +1,19 @@
+{
+  "run_id": "exp16-JED-8",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T02:36:57+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "formatOrderNumber was moved unchanged (100% rename) from checkout/util into the existing shared util-format library, its tests moved with it, and both checkout and admin now import it from there. Admin now shows ORD/<year>/<6-digit id>, verification is fully green with no new boundary violations, and the only nit is a duplicated import line from the same module in cart-page.ts.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n-import { formatOrderNumber } from '@shop-ws/checkout-util';\n+import { formatOrderNumber } from '@shop-ws/shared-util-format';\n+    return formatOrderNumber(order.id, order.createdAt);"
+  },
+  "cost_usd": 0.0493808,
+  "exit": 0,
+  "error": null
+}

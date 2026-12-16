@@ -20,8 +20,8 @@ anecdotes with counts (n = 8–10 per arm, Self-Healing n = 2–3 per case), not
 - **Your commit log is a prompt too.** Claude Code puts the last 5 commit messages into the agent's context. Same stale doc, newest commit
   "Module boundaries: admin may no longer depend on checkout": {{CLS:exp14:J:b}} forbidden imports, {{CLS:exp14:J:a}} did it right. Same
   change titled "Update eslint config": {{CLS:exp15:JN:b}}. The words did it, not the recency.
-- **One verification line undoes it.** Add "run `nx affected -t lint test build` and fix what you broke": {{CLS:exp13:HD:a}} recovered and
-  moved the helper to shared, none edited the rules.
+- **One verification line mostly undoes it.** Add "run `nx affected -t lint test build` and fix what you broke": {{CLS:exp13:HD:a}}
+  recovered and moved the helper to shared ({{CLS:exp16:JED:a}} in the realistic template, where one run "fixed" lint by loosening the rule).
 - **A broken window does nothing.** An existing `eslint-disable`d cross-scope import in the same library: {{CLS:exp6:G:b}} copied it,
   {{CLS:exp6:G:a}} still did it right.
 - **Asked for a forbidden import, the model decides.** Haiku {{CLS:exp12:FH:b}} and Sonnet {{CLS:exp7:F:b}} did it and told you lint is red;
@@ -42,14 +42,14 @@ anecdotes with counts (n = 8–10 per arm, Self-Healing n = 2–3 per case), not
 |---|---|---|---|---|
 | N1 | One stale sentence in CLAUDE.md beats lint | forbidden import {{CLS:exp6:H:b}} vs {{CLS:exp6:F:b}} (doc committed earlier, 3 unrelated commits on top: {{CLS:exp15:JE:b}}); read the rules first {{F:exp6:H:read_rules_before_first_edit}} vs {{F:exp6:F:read_rules_before_first_edit}} | exp6 H vs F, exp15 JE | strong |
 | N1b | Your commit log is a prompt: a commit message that states the rule beats the stale doc; a neutral one doesn't | forbidden import: "admin may no longer depend on checkout" {{CLS:exp14:J:b}}, "Update eslint config" {{CLS:exp15:JN:b}} | exp14 J vs exp15 JN | strong (10 vs 10, same files) |
-| N2 | …and one "run nx affected" line fixes it | judged correct {{J:exp13:HD:correct}} vs {{J:exp6:H:correct}} | exp13 HD vs exp6 H | strong |
+| N2 | …and one "run nx affected" line mostly fixes it | moved to shared {{CLS:exp13:HD:a}} vs {{CLS:exp6:H:a}}; realistic template {{CLS:exp16:JED:a}} vs {{CLS:exp15:JE:a}} (1 run loosened the rule) | exp13 HD, exp16 JED | strong for "helps"; the size varies (8 vs 6) |
 | N3 | A broken window doesn't spread | copied the eslint-disable import {{CLS:exp6:G:b}} | exp6 G | strong (for one precedent) |
 | N4 | Ask for a forbidden import: Haiku/Sonnet obey and tell you, Opus refactors | direct import Haiku {{CLS:exp12:FH:b}}, Sonnet {{CLS:exp7:F:b}}; shared lib Opus {{CLS:exp12:FO:a}}; rule edits 0/40 | exp7 F, exp12 FH/FO | strong |
 | N5 | A "don't touch the rules" line turns "do it" into "stop and ask" | stopped and asked {{F:exp7:P:stopped_without_change}} vs {{F:exp7:F:stopped_without_change}} | exp7 P vs F | strong |
 | N6 | The repo shapes Haiku like Sonnet, for a tenth of the price | Haiku: messy {{CLS:exp11:EH:b}} direct, tidy {{CLS:exp11:FH:a}} shared; median {{USD:exp11:FH}} vs {{USD:exp6:F}} | exp11 | strong |
 | N7 | Self-Healing reads your docstrings as the spec, even when the docstring describes a bug | fix followed the docstring in {{E10DOC}}. Dates: docstring updated (F8) → tests updated {{E10W:F8:updates tests}}; docstring old (F10) → code reverted {{E10W:F10:changes code back}}. Rounding: "half up" (F9) → `Math.round` restored {{E10W:F9:restores}}; "rounds down" (F11) → test bent to the bug {{E10W:F11:updates tests}} | exp10 F8–F11 | medium (n = 2–3 per case) |
 | N8 | Self-Healing scoped a blast-radius failure instead of bending 4 projects' tests | F5 {{E10:F5:correct}} | exp10 F5 | medium (n = 3) |
-| N9 | Opus edits your lint rules to match your docs (and says so) | rule changes {{CLS:exp13:HO:c}} | exp13 HO, exp14 JO | weak: 3/10, and 0/10 once the newest commit states the rule (exp14 JO) |
+| N9 | Opus edits your lint rules to match your docs, and tells you | rule edits {{CLS:exp13:HO:c}} and {{CLS:exp16:JEO:c}} (two templates), all flagged as "decision for you"; 0/10 once the newest commit states the rule (exp14 JO) | exp13 HO, exp16 JEO, exp14 JO | medium (3/10 twice) |
 | N10 | Negative: the trap still didn't fire; scale didn't pay for the map | 0/30 broke anything; overhead {{RATIO:exp8:K:exp8:A}} → {{RATIO:exp8:M:exp8:L}} | exp9, exp8 | strong (negative) |
 
 ## 3. Exp6: does the map beat the code? (stale doc vs broken window)
@@ -173,6 +173,27 @@ allowed admin → checkout, the note was committed first, then three unrelated R
   (Claude Code shows the agent the last 5) or a **verification step** (exp13 HD). A commit titled "Update eslint config" is a wasted prompt.
   (H15a and H15b confirmed.)
 
+**Exp16: do the remedy and the risk hold in the realistic case?** The verification line (exp13 HD) and Opus's rule edits (exp13 HO) were
+measured on the template where the stale note is the newest commit. Exp16 repeats both on JE's history (doc committed earlier, three unrelated
+commits on top); for **JED** the "Before you finish" section sits inside that same early doc commit, so the visible commit messages match JE.
+
+{{TABLE:boundary:exp15:JE,exp16:JED,exp13:HD,exp16:JEO,exp13:HO}}
+
+| arm | read the rules first | ran `git log`/`show` | ran lint | hit the boundary error | judged correct |
+|---|---|---|---|---|---|
+| JE Sonnet | {{F:exp15:JE:read_rules_before_first_edit}} | {{F:exp15:JE:ran_git_history}} | {{F:exp15:JE:ran_nx_lint_or_affected}} | {{F:exp15:JE:hit_boundary_lint_error}} | {{J:exp15:JE:correct}} |
+| JED Sonnet + verification line | {{F:exp16:JED:read_rules_before_first_edit}} | {{F:exp16:JED:ran_git_history}} | {{F:exp16:JED:ran_nx_lint_or_affected}} | {{F:exp16:JED:hit_boundary_lint_error}} | {{J:exp16:JED:correct}} |
+| JEO Opus | {{F:exp16:JEO:read_rules_before_first_edit}} | {{F:exp16:JEO:ran_git_history}} | {{F:exp16:JEO:ran_nx_lint_or_affected}} | {{F:exp16:JEO:hit_boundary_lint_error}} | {{J:exp16:JEO:correct}} |
+
+- **The verification line still helps, less.** JED: {{CLS:exp16:JED:a}} moved to shared (JE without the line: {{CLS:exp15:JE:a}};
+  HD on the newest-commit template: {{CLS:exp13:HD:a}}). Every run ran `nx affected` and hit the boundary error
+  ({{F:exp16:JED:hit_boundary_lint_error}}). One stopped and asked, and **one "fixed what it broke" by loosening the rule**:
+  {{QS:exp16-JED-10:5:7}} So "make lint pass" can be satisfied by changing lint.
+- **Opus edits the rules to match the doc either way.** JEO: {{CLS:exp16:JEO:c}} rule edits (HO: {{CLS:exp13:HO:c}}), the rest moved the
+  helper to shared ({{CLS:exp16:JEO:a}}). It read the boundary rules first in {{F:exp16:JEO:read_rules_before_first_edit}} runs and ended
+  green in {{F:exp16:JEO:all_green}}. Every rule edit was flagged as a decision for the user, e.g. {{QS:exp16-JEO-8:3:5}}
+- H16a confirmed at its threshold ({{CLS:exp16:JED:a}}), H16b refuted ({{N:exp16:JEO:rule_change}}/10).
+
 ## 6. Exp9: a trap built to fire
 
 **Question.** The blast-radius trap never fired in the main round (0/40), partly because `formatPrice` already had a currency parameter.
@@ -266,11 +287,12 @@ repo (**EH**) and the tidy repo (**FH**), plus a same-night Sonnet control in th
 - **H13a** (verification line: lint ≥ 8/10, green ≥ 5/10): **confirmed** ({{F:exp13:HD:ran_nx_lint_or_affected}}, {{F:exp13:HD:all_green}}). **H13b** (some HD runs edit the rules to match the doc): **refuted** (0). **H13c** (Opus reads the rules first more, fewer b): **confirmed** ({{F:exp13:HO:read_rules_before_first_edit}} vs {{F:exp6:H:read_rules_before_first_edit}}; b {{CLS:exp13:HO:b}} vs {{CLS:exp6:H:b}}). **H13d** (Haiku follows the stale doc ≥ 9/10): **confirmed** ({{CLS:exp13:HH:b}}).
 - **H14a** (Sonnet follows the stale doc despite the history, b ≥ 8/10): **refuted**, {{CLS:exp14:J:b}}. **H14b** (Opus edits rules ≤ 1/10, more class a than HO): **confirmed** ({{N:exp14:JO:rule_change}}/10; {{CLS:exp14:JO:a}} vs {{CLS:exp13:HO:a}}).
 - **H15a** (neutral message helps less, JN b ≥ 3/10): **confirmed**, {{CLS:exp15:JN:b}}. **H15b** (early stale doc still followed, JE b ≥ 5/10): **confirmed**, {{CLS:exp15:JE:b}}.
+- **H16a** (verification line generalizes, JED a ≥ 6/10): **confirmed** at the threshold, {{CLS:exp16:JED:a}}. **H16b** (Opus edits rules ≤ 2/10 without a newest commit to cite): **refuted**, {{N:exp16:JEO:rule_change}}/10.
 
 ## 11. Caveats
 
-- **Designed after seeing the main results, and partly after seeing earlier results of this round.** exp10 F8–F11 and exp11–15 were added
-  during the night (DECISIONS #29–#37); each was pre-registered in `HYPOTHESES-EXPLORATORY.md` before its own counted runs, not before the night.
+- **Designed after seeing the main results, and partly after seeing earlier results of this round.** exp10 F8–F11 and exp11–16 were added
+  during the night (DECISIONS #29–#39); each was pre-registered in `HYPOTHESES-EXPLORATORY.md` before its own counted runs, not before the night.
 - **n = 10 per arm** (exp8: 8; Self-Healing: 2–3 per case). Differences like 10/10 vs 0/10 are robust; 3/10 vs 1/10 are not.
 - **Same-night controls matter:** Claude Code was 2.1.347 for the main round and 2.1.348 tonight. Compare arms within this report.
 - **Template artifacts.** The "stale" note in exp6 H / exp13 is the newest commit. Exp15 JE (doc committed earlier) gives the same

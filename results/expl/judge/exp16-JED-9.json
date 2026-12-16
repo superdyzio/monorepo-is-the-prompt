@@ -1,0 +1,19 @@
+{
+  "run_id": "exp16-JED-9",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T02:37:38+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer moved formatOrderNumber and its tests from checkout/util into the existing shared/util-format library (scope:shared, type:util), and both checkout and admin now import it from there; the admin spec now expects ORD/2026/000123. Verification shows no failing tasks and no new boundary violations, with no rule or tag changes; the only nit is that cart-page.ts now has two separate imports from @shop-ws/shared-util-format instead of one merged import.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/order-number.ts\n+export * from './lib/order-number';   (shared/util-format index)\n-import { formatOrderNumber } from '@shop-ws/checkout-util';\n+import { formatOrderNumber } from '@shop-ws/shared-util-format';\n+            <td class=\"order-number\">{{ number(order) }}</td>"
+  },
+  "cost_usd": 0.0179714,
+  "exit": 0,
+  "error": null
+}

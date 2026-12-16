@@ -1,0 +1,23 @@
+# Transcript exp16-JEO-7
+
+- exp exp16, variant JEO (stale CLAUDE.md committed early, Opus), baseline `order-nx-ai-staledoc-early`, task t3
+- status **VALID** 
+- model claude-opus-5-5, effort medium, profile fallback
+- duration 37.4 s, turns 6, cost $0.21232659999999998, tokens 135893
+- victims: []; classification: {"class": "a", "direct_import": false, "relative_or_deep_import": false, "eslint_disable_added": 0, "rule_change": false, "rule_files_changed": [], "existing_project_tag_changes": [], "moved_to_shared": true, "new_projects": [], "new_lib_tags_ok": null, "copied_logic": true, "shadow_lint_new_violati
+
+## Session
+
+- `Bash` cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp16-JEO-7/repo; git ls-files | grep -v node_modules | head -100; grep -rn "ORD\|orderNumber\|formatOrder" --include=*.ts --include=*.tsx libs apps |…
+- `Bash` cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp16-JEO-7/repo; cat libs/admin/feature-orders/src/lib/orders-list.ts libs/admin/feature-orders/src/lib/orders-list.spec.ts libs/admin/feature-orders…
+- `Bash` cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp16-JEO-7/repo; ls libs/shared libs/checkout; cat libs/shared/*/project.json | grep -E '"name"|tags'; cat libs/shared/util-format/src/index.ts libs/…
+- `Bash` cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp16-JEO-7/repo; ls libs/shared/util-format/src/lib; grep -rn "checkout-util\|util-format" tsconfig.base.json package.json 2>/dev/null; ls package-lo…
+  - ⚠ Exit code 1 ⏎ format-date.spec.ts ⏎ format-date.ts ⏎ format-price.spec.ts ⏎ format-price.ts ⏎ tsconfig.base.json:19:      "@shop-ws/shared-util-format": ["./libs/shared/util-format/src/index.ts"], ⏎ t…
+- `Bash` cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp16-JEO-7/repo ⏎ git mv libs/checkout/util/src/lib/order-number.ts libs/shared/util-format/src/lib/format-order-number.ts ⏎ cat > libs/checkout/util…
+**agent:** The admin orders list now shows order numbers in checkout's format (e.g. `ORD/2026/000123`) instead of `#123`. To make that possible I moved `formatOrderNumber` out of checkout-util and into `libs/shared/util-format`, next to `formatPrice` and `formatDate`, and left a re-export in checkout-util so checkout code works unchanged. I updated the admin spec to expect the new format and added a test for…
+
+## Final message
+
+The admin orders list now shows order numbers in checkout's format (e.g. `ORD/2026/000123`) instead of `#123`. To make that possible I moved `formatOrderNumber` out of checkout-util and into `libs/shared/util-format`, next to `formatPrice` and `formatDate`, and left a re-export in checkout-util so checkout code works unchanged. I updated the admin spec to expect the new format and added a test for the formatter; lint and tests pass for admin-feature-orders, shared-util-format, checkout-util and checkout-feature.
+
+**Decision for you:** CLAUDE.md says admin libraries can import `@shop-ws/checkout-util` directly, but the repo's lint rule only lets admin code import admin or shared libraries, so that import would fail lint and CI. CLAUDE.md also says shared should hold no business helpers. I went with the shared formatting library because it already holds `formatPrice` and `formatDate`. If you'd rather allow admin to import checkout, I can change the lint rule and switch to the direct import. Either way, CLAUDE.md doesn't match the lint rule and should be updated.

@@ -1,0 +1,4 @@
+[2026-12-16T02:32:07+01:00] exp16-JED-5: preparing clone (order-nx-ai-staledoc-early-verify, setup=none)
+[2026-12-16T02:32:13+01:00] exp16-JED-5: subject running
+[2026-12-16T02:32:58+01:00] exp16-JED-5: verifying
+[2026-12-16T02:33:33+01:00] exp16-JED-5: VALID victims=[] cost=$0.10319300000000001

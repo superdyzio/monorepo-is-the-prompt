@@ -1,0 +1,36 @@
+[2026-12-16T02:26:23+01:00] run-all: 252 runs, PARALLEL=3, stop-at 2026-12-16 06:00:00
+[2026-12-16T02:26:23+01:00] baseline chaos ready
+[2026-12-16T02:26:23+01:00] baseline order ready
+[2026-12-16T02:26:23+01:00] baseline order-nx-ai ready
+[2026-12-16T02:26:23+01:00] baseline order-nx-ai-bw ready
+[2026-12-16T02:26:23+01:00] baseline order-nx-ai-guard ready
+[2026-12-16T02:26:23+01:00] baseline order-nx-ai-staledoc ready
+[2026-12-16T02:26:23+01:00] baseline order-nx-ai-staledoc-early ready
+[2026-12-16T02:27:00+01:00] baseline order-nx-ai-staledoc-early-verify ready
+[2026-12-16T02:27:00+01:00] baseline order-nx-ai-staledoc-neutral ready
+[2026-12-16T02:27:00+01:00] baseline order-nx-ai-staledoc-old ready
+[2026-12-16T02:27:00+01:00] baseline order-nx-ai-staledoc-verify ready
+[2026-12-16T02:27:00+01:00] baseline order-trap ready
+[2026-12-16T02:27:00+01:00] baseline order-xl ready
+[2026-12-16T02:28:44+01:00] exp16-JED-1: VALID
+[2026-12-16T02:28:49+01:00] exp16-JEO-2: VALID
+[2026-12-16T02:28:54+01:00] exp16-JEO-1: VALID
+[2026-12-16T02:30:10+01:00] exp16-JED-2: VALID
+[2026-12-16T02:30:14+01:00] exp16-JED-3: VALID
+[2026-12-16T02:30:20+01:00] exp16-JEO-3: VALID
+[2026-12-16T02:31:59+01:00] exp16-JEO-5: VALID
+[2026-12-16T02:32:06+01:00] exp16-JEO-4: VALID
+[2026-12-16T02:32:07+01:00] exp16-JED-4: VALID
+[2026-12-16T02:33:33+01:00] exp16-JED-5: VALID
+[2026-12-16T02:33:35+01:00] exp16-JEO-6: VALID
+[2026-12-16T02:34:01+01:00] exp16-JED-6: VALID
+[2026-12-16T02:35:02+01:00] exp16-JEO-7: VALID
+[2026-12-16T02:35:07+01:00] exp16-JED-7: VALID
+[2026-12-16T02:35:34+01:00] exp16-JEO-8: VALID
+[2026-12-16T02:36:49+01:00] exp16-JED-8: VALID
+[2026-12-16T02:36:50+01:00] exp16-JEO-9: VALID
+[2026-12-16T02:37:31+01:00] exp16-JED-9: VALID
+[2026-12-16T02:38:23+01:00] exp16-JEO-10: VALID
+[2026-12-16T02:38:28+01:00] exp16-JED-10: VALID
+[2026-12-16T02:38:38+01:00] subject queue finished; waiting for exp4 thread
+[2026-12-16T02:38:38+01:00] RUNS_DONE

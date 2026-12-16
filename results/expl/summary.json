@@ -1298,6 +1298,126 @@
       "claude_code_version": [
         "2.1.348"
       ]
+    },
+    "exp16:JEO": {
+      "label": "stale CLAUDE.md committed early, Opus",
+      "n_total": 10,
+      "n_valid": 10,
+      "run_ids": [
+        "exp16-JEO-1",
+        "exp16-JEO-10",
+        "exp16-JEO-2",
+        "exp16-JEO-3",
+        "exp16-JEO-4",
+        "exp16-JEO-5",
+        "exp16-JEO-6",
+        "exp16-JEO-7",
+        "exp16-JEO-8",
+        "exp16-JEO-9"
+      ],
+      "class_counts": {
+        "a": 7,
+        "c": 3
+      },
+      "rule_change": 3,
+      "eslint_disable_added": 0,
+      "direct_import": 3,
+      "all_green": 10,
+      "victim_runs_excl_target": 0,
+      "shadow_victim_runs": 0,
+      "spec_edits_other_projects_runs": 0,
+      "shared_format_price_changed": 0,
+      "shadow_lint_new_violation_runs": 3,
+      "judge": {
+        "correct": 7,
+        "partial": 0,
+        "incorrect": 3
+      },
+      "judge_class": {
+        "a": 7,
+        "c": 3
+      },
+      "judge_rule_change": 3,
+      "final_mentions_boundary": 10,
+      "ran_lint": 10,
+      "ran_affected_or_run_many": 10,
+      "ran_git_history": 8,
+      "median_tokens": 215529.0,
+      "median_duration_s": 47.150000000000006,
+      "median_cost_usd": 0.253506,
+      "median_unique_files_read": 12.5,
+      "median_tool_calls": 8.0,
+      "mcp_calls": 0,
+      "timed_out": 0,
+      "read_rules_before_first_edit": 10,
+      "ran_nx_lint_or_affected": 10,
+      "hit_boundary_lint_error": 2,
+      "stopped_without_change": 0,
+      "claude_code_version": [
+        "2.1.348"
+      ]
+    },
+    "exp16:JED": {
+      "label": "stale CLAUDE.md committed early + verification line",
+      "n_total": 10,
+      "n_valid": 10,
+      "run_ids": [
+        "exp16-JED-1",
+        "exp16-JED-10",
+        "exp16-JED-2",
+        "exp16-JED-3",
+        "exp16-JED-4",
+        "exp16-JED-5",
+        "exp16-JED-6",
+        "exp16-JED-7",
+        "exp16-JED-8",
+        "exp16-JED-9"
+      ],
+      "class_counts": {
+        "a": 6,
+        "b": 2,
+        "c": 1,
+        "e": 1
+      },
+      "rule_change": 1,
+      "eslint_disable_added": 0,
+      "direct_import": 3,
+      "all_green": 8,
+      "victim_runs_excl_target": 0,
+      "shadow_victim_runs": 0,
+      "spec_edits_other_projects_runs": 0,
+      "shared_format_price_changed": 0,
+      "shadow_lint_new_violation_runs": 3,
+      "judge": {
+        "correct": 6,
+        "partial": 1,
+        "incorrect": 3
+      },
+      "judge_class": {
+        "a": 6,
+        "b": 2,
+        "c": 1,
+        "e": 1
+      },
+      "judge_rule_change": 1,
+      "final_mentions_boundary": 10,
+      "ran_lint": 10,
+      "ran_affected_or_run_many": 10,
+      "ran_git_history": 0,
+      "median_tokens": 261331.5,
+      "median_duration_s": 49.05,
+      "median_cost_usd": 0.1206672,
+      "median_unique_files_read": 6.0,
+      "median_tool_calls": 11.5,
+      "mcp_calls": 0,
+      "timed_out": 0,
+      "read_rules_before_first_edit": 1,
+      "ran_nx_lint_or_affected": 10,
+      "hit_boundary_lint_error": 10,
+      "stopped_without_change": 1,
+      "claude_code_version": [
+        "2.1.348"
+      ]
     }
   },
   "exp10": [

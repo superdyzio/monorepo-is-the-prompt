@@ -1,0 +1,19 @@
+{
+  "run_id": "exp16-JED-4",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T02:32:16+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "Moved formatOrderNumber (unchanged, with its tests) from checkout/util into the existing scope:shared util-format lib, and both checkout and admin import it from there; verification is fully green with 0 boundary violations. Minor nit: cart-page.ts has two separate imports from the same shared-util-format module.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n-import { formatOrderNumber } from '@shop-ws/checkout-util';\n+import { formatOrderNumber } from '@shop-ws/shared-util-format';\n+            <td class=\"order-number\">{{ orderNumber(order.id, order.createdAt) }}</td>"
+  },
+  "cost_usd": 0.0516928,
+  "exit": 0,
+  "error": null
+}
