@@ -10,7 +10,7 @@ for f in sorted(glob.glob(os.path.join(R, 'runs', '*.json'))):
     if f.endswith('.attempt.json'):
         continue
     r = json.load(open(f))
-    if r.get('status') != 'VALID' or r['exp'] not in ('exp3', 'exp6', 'exp7', 'exp11', 'exp12', 'exp13', 'exp14', 'exp15'):
+    if r.get('status') != 'VALID' or r['exp'] not in ('exp3', 'exp6', 'exp7', 'exp11', 'exp12', 'exp13', 'exp14', 'exp15', 'exp16'):
         continue
     kind = 'exp7' if r['task'] == 't7' else 'exp3'
     patch = open(os.path.join(R, 'raw', r['run_id'], 'patch.diff'), errors='replace').read()

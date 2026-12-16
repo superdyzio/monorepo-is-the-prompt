@@ -515,7 +515,7 @@ const f5=E10.find(x=>x.case==='F5'&&x.rep==='n1')||E10[0];if(f5)pick10(f5);
 /* readouts: filled from data; labels describe exactly what is counted */
 const cnt=(rs,f)=>`${rs.filter(f).length}/${rs.length}`;
 const bad=r=>['direct','bypass'].includes(cat(r));
-const R=[[cnt(arm('exp6','H'),bad),'agents that followed one stale CLAUDE.md sentence into a forbidden import (same repo without it: '+cnt(arm('exp6','F'),bad)+'; doc committed long ago: '+cnt(arm('exp15','JE'),bad)+')',true],
+const R=[[cnt(arm('exp6','H'),bad),'agents that followed one stale CLAUDE.md sentence into a forbidden import (same repo without it: '+cnt(arm('exp6','F'),bad)+'; doc committed earlier, unrelated commits on top: '+cnt(arm('exp15','JE'),bad)+')',true],
  [cnt(arm('exp14','J'),bad),'did it when the newest commit was titled "admin may no longer depend on checkout" (same change titled "Update eslint config": '+cnt(arm('exp15','JN'),bad)+')'],
  [cnt(arm('exp13','HD'),r=>cat(r)==='shared'),'recovered when CLAUDE.md also said "run nx affected before you finish"'],
  [cnt(arm('exp12','FO'),r=>cat(r)==='shared'),'Opus runs that refactored instead of doing the forbidden import the user asked for (Sonnet: '+cnt(arm('exp7','F'),r=>cat(r)==='direct')+' did the import)'],

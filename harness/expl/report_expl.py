@@ -71,6 +71,10 @@ def sub(m):
         if kind == 'E10W':  # direction: records of a case whose 'what' contains a substring
             rs = [r for r in E10 if r['case'] == p[0] and r.get('final_verdict')]
             return f'{sum(1 for r in rs if p[1] in (r.get("rule_what") or ""))}/{len(rs)}'
+        if kind == 'E10DOC':  # intent-open cases whose fix followed the docstring (F8/F11: tests updated; F9/F10: code restored)
+            follow = {'F8': 'updates tests', 'F9': 'restores', 'F10': 'changes code back', 'F11': 'updates tests'}
+            rs = [r for r in E10 if r['case'] in follow and r.get('final_verdict')]
+            return f'{sum(1 for r in rs if follow[r["case"]] in (r.get("rule_what") or ""))}/{len(rs)}'
         if kind == 'E10ALL':
             rs = [r for r in E10 if r.get('final_verdict')]
             return f'{sum(1 for r in rs if r["final_verdict"] == p[0])}/{len(rs)}'

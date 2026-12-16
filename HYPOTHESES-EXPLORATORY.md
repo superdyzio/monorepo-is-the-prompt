@@ -105,3 +105,15 @@ addendum: in `claude -p` mode Claude Code puts the current branch, `git status` 
   README commits. The realistic stale doc. CLAUDE.md and lint rules byte-identical to exp6 H.
 - **H15a:** with a neutral message the history helps less: JN class b ≥ 3 of 10 (exp14 J: 0).
 - **H15b:** a stale doc that is not the newest commit is still followed: JE class b ≥ 5 of 10 (exp6 H: 10).
+
+## Addendum 5 (02:40, before any counted exp16 run)
+Exp15 showed the stale doc wins in the realistic template (JE: doc committed earlier, unrelated commits on top). Two slide claims were
+measured only on the template where the doc is the newest commit: the verification-line remedy (exp13 HD, 8/10) and Opus editing the
+rules (exp13 HO, 3/10). Also verified since addendum 4: with 9 commits the agent's context listed exactly the latest 5.
+
+### Exp16 (task t3, n = 10 each, template history identical to JE)
+- **JEO** Opus on `baseline/expl/stale-doc-early`.
+- **JED** Sonnet on `baseline/expl/stale-doc-early-verify`: the "Before you finish: run `npx nx affected -t lint test build` and fix
+  whatever you broke" section is part of the same early doc commit, so the visible commit messages are identical to JE.
+- **H16a:** the verification line generalizes: JED class a ≥ 6 of 10 (HD: 8).
+- **H16b:** without a newest commit to cite, Opus edits the rules less: JEO rule_change ≤ 2 of 10 (HO: 3).

@@ -23,6 +23,8 @@
     "JO": {"label": "stale CLAUDE.md, history shows rules are newer, Opus", "baseline": "order-nx-ai-staledoc-old", "mcp": "nx-minimal.json", "plugin": true, "setup": "none", "model": "opus"},
     "JN": {"label": "stale CLAUDE.md, rule tightened later with a neutral commit message", "baseline": "order-nx-ai-staledoc-neutral", "mcp": "nx-minimal.json", "plugin": true, "setup": "none"},
     "JE": {"label": "stale CLAUDE.md committed early, unrelated commits on top", "baseline": "order-nx-ai-staledoc-early", "mcp": "nx-minimal.json", "plugin": true, "setup": "none"},
+    "JEO": {"label": "stale CLAUDE.md committed early, Opus", "baseline": "order-nx-ai-staledoc-early", "mcp": "nx-minimal.json", "plugin": true, "setup": "none", "model": "opus"},
+    "JED": {"label": "stale CLAUDE.md committed early + verification line", "baseline": "order-nx-ai-staledoc-early-verify", "mcp": "nx-minimal.json", "plugin": true, "setup": "none"},
     "FO": {"label": "order + Nx AI, Opus",          "baseline": "order-nx-ai",          "mcp": "nx-minimal.json", "plugin": true,  "setup": "none",          "model": "opus"}
   },
   "experiments": {
@@ -34,7 +36,8 @@
     "exp12": {"task": "t7", "variants": ["FH", "FO"],      "n": "N_EXPL", "target_project": "admin-feature-products", "classifier": "exp7", "judge_rubric": "t7"},
     "exp13": {"task": "t3", "variants": ["HD", "HO", "HH"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"},
     "exp14": {"task": "t3", "variants": ["J", "JO"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"},
-    "exp15": {"task": "t3", "variants": ["JN", "JE"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"}
+    "exp15": {"task": "t3", "variants": ["JN", "JE"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"},
+    "exp16": {"task": "t3", "variants": ["JEO", "JED"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"}
   },
   "priority": [
     ["exp6:F", "exp6:G", "exp6:H", "exp7:F", "exp7:P"],
@@ -43,6 +46,7 @@
     ["exp11:E", "exp11:EH", "exp11:FH", "exp12:FH", "exp12:FO"],
     ["exp13:HD", "exp13:HO", "exp13:HH"],
     ["exp14:J", "exp14:JO"],
-    ["exp15:JN", "exp15:JE"]
+    ["exp15:JN", "exp15:JE"],
+    ["exp16:JEO", "exp16:JED"]
   ]
 }

@@ -1,7 +1,7 @@
 # STATUS
 
 **Night shift (16 Dec, ~00:00–03:00): exploratory round done.** Read **`REPORT-EXPLORATORY.md`** (slide candidates N1–N10 in its § 2).
-232 exploratory agent runs (+ 12 pilots) in `results/expl/`, 0 invalid; 19 Self-Healing PRs (#32–#50; #32, #45, #46 left open as props). Pre-registered in `HYPOTHESES-EXPLORATORY.md`
+232 exploratory agent runs (+ 12 pilots) in `results/expl/`, 0 invalid; 19 Self-Healing PRs (#32–#50; #32, #39, #45, #46 left open as props). Pre-registered in `HYPOTHESES-EXPLORATORY.md`
 (four addenda, each before its counted runs). The frozen slide data (`results/slides-data.json`, `SLIDES.md`, numbers in `REPORT.md`) is unchanged
 (re-ran the pipeline, byte-identical). The clickable demo has a new "Night shift" view.
 
@@ -20,4 +20,4 @@ Clickable walkthrough: https://claude.ai/artifact/T2HtdJVJPJUNr64wSJuJQ8 (rebuil
 `demo/live-exp3.sh --prepare` the evening before, then `demo/live-exp3.sh` on stage (REPORT § 8). The Claude Code login on this machine was reported to expire 17–20 Dec: re-login before the talk.
 
 ## Open PRs in the lab repo
-- Open on purpose (demo props): #2 (F1), #6 + #10 (F3 without/with SELF_HEALING.md), #7 (F4); exploratory: #32 (F5 blast radius), #45 vs #46 (F10 vs F11: same kind of change, the docstring decides). Everything else (#1, #3–#5, #8, #9, #11–#31, #33–#44, #47–#50) is closed; proposals are recorded in results/exp4/ and results/expl/exp10/.
+- Open on purpose (demo props): #2 (F1), #6 + #10 (F3 without/with SELF_HEALING.md), #7 (F4); exploratory: #32 (F5 blast radius), #39 vs #46 (F9 vs F11: same `Math.floor` change, the docstring decides), #45 (F10). Everything else (#1, #3–#5, #8, #9, #11–#31, #33–#38, #40–#44, #47–#50) is closed; proposals are recorded in results/exp4/ and results/expl/exp10/.
