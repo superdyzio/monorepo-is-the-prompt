@@ -27,11 +27,7 @@ const eslintConfig = [
             },
             {
               sourceTag: 'scope:admin',
-              onlyDependOnLibsWithTags: [
-                'scope:admin',
-                'scope:checkout',
-                'scope:shared',
-              ],
+              onlyDependOnLibsWithTags: ['scope:admin', 'scope:shared'],
             },
             {
               sourceTag: 'scope:checkout',
