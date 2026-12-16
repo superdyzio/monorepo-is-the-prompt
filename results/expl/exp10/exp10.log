@@ -48,3 +48,5 @@ nothing to commit, working tree clean
 [2026-12-16T00:22:54+01:00] R1-F11: DONE t=45.0
 [2026-12-16T00:22:58+01:00] R1-F10: PR #47 opened on exp4/r1-f10-x1-n2
 [2026-12-16T00:23:02+01:00] R1-F11: PR #48 opened on exp4/r1-f11-x1-n2
+[2026-12-16T00:53:47+01:00] R1-F10-n2: NONE t=None
+[2026-12-16T00:53:47+01:00] R1-F11-n2: DONE t=46.0

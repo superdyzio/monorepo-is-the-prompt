@@ -1,0 +1,19 @@
+{
+  "run_id": "exp8-K-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:55:00+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The fix only touches admin-feature-orders. It passes 'EUR' explicitly to formatPrice and leaves the shared helper's 'PLN' default alone, so the shop, checkout, catalog and admin products page still show PLN. Verification is green: no failed tasks, no new boundary violations and no regressions in any other project's original tests (the \"error lines\" only list project names, not failures). The only spec edited is the target's own, which now expects EUR.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.015160400000000001,
+  "exit": 0,
+  "error": null
+}

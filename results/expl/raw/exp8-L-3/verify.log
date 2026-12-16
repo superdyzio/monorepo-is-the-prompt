@@ -1,0 +1,1174 @@
+
+ NX   Running targets lint, test, build for 52 projects:
+
+- admin-feature-products
+- shared-data-access-api
+- inventory-data-access
+- invoicing-data-access
+- marketing-data-access
+- reporting-data-access
+- suppliers-data-access
+- admin-feature-orders
+- checkout-data-access
+- payments-data-access
+- shipping-data-access
+- catalog-data-access
+- loyalty-data-access
+- returns-data-access
+- support-data-access
+- shared-util-format
+- inventory-feature
+- invoicing-feature
+- marketing-feature
+- reporting-feature
+- suppliers-feature
+- checkout-feature
+- payments-feature
+- shipping-feature
+- catalog-feature
+- loyalty-feature
+- returns-feature
+- support-feature
+- inventory-util
+- invoicing-util
+- marketing-util
+- reporting-util
+- suppliers-util
+- checkout-util
+- payments-util
+- shipping-util
+- inventory-ui
+- invoicing-ui
+- loyalty-util
+- marketing-ui
+- reporting-ui
+- returns-util
+- suppliers-ui
+- support-util
+- payments-ui
+- shipping-ui
+- loyalty-ui
+- returns-ui
+- support-ui
+- shared-ui
+- admin
+- shop
+
+
+
+> nx run shared-util-format:lint
+
+> eslint .
+
+
+> nx run shared-data-access-api:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/shared/data-access-api
+
+ ✓ |shared-data-access-api| src/lib/api-client.spec.ts (2 tests) 3ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:54:41
+   Duration  1.34s (transform 96ms, setup 290ms, import 12ms, tests 3ms, environment 927ms)
+
+
+> nx run shared-util-format:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/shared/util-format
+
+ ✓ |shared-util-format| src/lib/format-date.spec.ts (2 tests) 2ms
+ ✓ |shared-util-format| src/lib/format-price.spec.ts (4 tests) 2ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  00:54:41
+   Duration  1.34s (transform 181ms, setup 589ms, import 13ms, tests 4ms, environment 1.85s)
+
+
+> nx run shared-data-access-api:lint
+
+> eslint .
+
+
+> nx run shared-ui:lint
+
+> eslint .
+
+
+> nx run checkout-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/checkout/util
+
+ ✓ |checkout-util| src/lib/checkout-util.spec.ts (5 tests) 2ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  00:54:45
+   Duration  1.08s (transform 126ms, setup 355ms, import 10ms, tests 2ms, environment 596ms)
+
+
+> nx run shared-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/shared/ui
+
+ ✓ |shared-ui| src/lib/ui.spec.ts (2 tests) 47ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:54:45
+   Duration  1.23s (transform 121ms, setup 349ms, import 20ms, tests 47ms, environment 696ms)
+
+
+> nx run catalog-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/catalog/data-access
+
+ ✓ |catalog-data-access| src/lib/product.service.spec.ts (2 tests) 11ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:54:46
+   Duration  767ms (transform 89ms, setup 219ms, import 22ms, tests 11ms, environment 401ms)
+
+
+> nx run checkout-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/checkout/data-access
+
+ ✓ |checkout-data-access| src/lib/checkout-data-access.spec.ts (3 tests) 10ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:54:47
+   Duration  853ms (transform 93ms, setup 269ms, import 21ms, tests 10ms, environment 456ms)
+
+
+> nx run checkout-util:lint
+
+> eslint .
+
+
+> nx run catalog-data-access:lint
+
+> eslint .
+
+
+> nx run checkout-data-access:lint
+
+> eslint .
+
+
+> nx run payments-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/payments/ui
+
+ ✓ |payments-ui| src/lib/payments-amount.spec.ts (1 test) 23ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:50
+   Duration  657ms (transform 88ms, setup 215ms, import 12ms, tests 23ms, environment 310ms)
+
+
+> nx run admin-feature-orders:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/admin/feature-orders
+
+ ✓ |admin-feature-orders| src/lib/orders-list.spec.ts (2 tests) 42ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:54:50
+   Duration  680ms (transform 100ms, setup 215ms, import 31ms, tests 42ms, environment 298ms)
+
+
+> nx run reporting-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/reporting/util
+
+ ✓ |reporting-util| src/lib/reporting-util.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:51
+   Duration  549ms (transform 61ms, setup 195ms, import 5ms, tests 2ms, environment 254ms)
+
+
+> nx run marketing-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/marketing/ui
+
+ ✓ |marketing-ui| src/lib/marketing-amount.spec.ts (1 test) 25ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:52
+   Duration  576ms (transform 75ms, setup 193ms, import 14ms, tests 25ms, environment 264ms)
+
+
+> nx run catalog-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/catalog/feature
+
+ ✓ |catalog-feature| src/lib/catalog-feature.spec.ts (3 tests) 55ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:54:52
+   Duration  639ms (transform 88ms, setup 186ms, import 54ms, tests 55ms, environment 248ms)
+
+
+> nx run invoicing-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/invoicing/ui
+
+ ✓ |invoicing-ui| src/lib/invoicing-amount.spec.ts (1 test) 25ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:52
+   Duration  524ms (transform 62ms, setup 165ms, import 10ms, tests 25ms, environment 250ms)
+
+
+> nx run returns-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/returns/ui
+
+ ✓ |returns-ui| src/lib/returns-amount.spec.ts (1 test) 22ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:54
+   Duration  619ms (transform 66ms, setup 175ms, import 11ms, tests 22ms, environment 328ms)
+
+
+> nx run checkout-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/checkout/feature
+
+ ✓ |checkout-feature| src/lib/cart-page.spec.ts (2 tests) 55ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:54:54
+   Duration  599ms (transform 87ms, setup 176ms, import 36ms, tests 55ms, environment 251ms)
+
+
+> nx run support-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/support/data-access
+
+ ✓ |support-data-access| src/lib/support-data.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:54
+   Duration  523ms (transform 71ms, setup 197ms, import 5ms, tests 2ms, environment 245ms)
+
+
+> nx run shipping-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/shipping/util
+
+ ✓ |shipping-util| src/lib/shipping-util.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:55
+   Duration  642ms (transform 63ms, setup 191ms, import 6ms, tests 2ms, environment 338ms)
+
+
+> nx run suppliers-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/suppliers/ui
+
+ ✓ |suppliers-ui| src/lib/suppliers-amount.spec.ts (1 test) 24ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:56
+   Duration  608ms (transform 68ms, setup 174ms, import 12ms, tests 24ms, environment 308ms)
+
+
+> nx run suppliers-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/suppliers/util
+
+ ✓ |suppliers-util| src/lib/suppliers-util.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:56
+   Duration  526ms (transform 59ms, setup 177ms, import 4ms, tests 2ms, environment 261ms)
+
+
+> nx run reporting-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/reporting/ui
+
+ ✓ |reporting-ui| src/lib/reporting-amount.spec.ts (1 test) 23ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:57
+   Duration  571ms (transform 69ms, setup 179ms, import 13ms, tests 23ms, environment 266ms)
+
+
+> nx run invoicing-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/invoicing/data-access
+
+ ✓ |invoicing-data-access| src/lib/invoicing-data.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:57
+   Duration  561ms (transform 74ms, setup 190ms, import 11ms, tests 2ms, environment 275ms)
+
+
+> nx run support-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/support/ui
+
+ ✓ |support-ui| src/lib/support-amount.spec.ts (1 test) 24ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:57
+   Duration  596ms (transform 78ms, setup 222ms, import 13ms, tests 24ms, environment 254ms)
+
+
+> nx run payments-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/payments/util
+
+ ✓ |payments-util| src/lib/payments-util.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:59
+   Duration  802ms (transform 82ms, setup 249ms, import 12ms, tests 2ms, environment 417ms)
+
+
+> nx run loyalty-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/loyalty/data-access
+
+ ✓ |loyalty-data-access| src/lib/loyalty-data.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:59
+   Duration  740ms (transform 69ms, setup 227ms, import 7ms, tests 2ms, environment 382ms)
+
+
+> nx run returns-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/returns/data-access
+
+ ✓ |returns-data-access| src/lib/returns-data.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:54:59
+   Duration  762ms (transform 81ms, setup 261ms, import 7ms, tests 2ms, environment 402ms)
+
+
+> nx run support-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/support/util
+
+ ✓ |support-util| src/lib/support-util.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:01
+   Duration  900ms (transform 95ms, setup 252ms, import 9ms, tests 2ms, environment 538ms)
+
+
+> nx run reporting-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/reporting/data-access
+
+ ✓ |reporting-data-access| src/lib/reporting-data.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:01
+   Duration  900ms (transform 97ms, setup 249ms, import 11ms, tests 2ms, environment 536ms)
+
+
+> nx run marketing-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/marketing/data-access
+
+ ✓ |marketing-data-access| src/lib/marketing-data.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:01
+   Duration  716ms (transform 95ms, setup 245ms, import 6ms, tests 2ms, environment 354ms)
+
+
+> nx run shipping-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/shipping/data-access
+
+ ✓ |shipping-data-access| src/lib/shipping-data.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:03
+   Duration  874ms (transform 118ms, setup 341ms, import 8ms, tests 2ms, environment 403ms)
+
+
+> nx run suppliers-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/suppliers/data-access
+
+ ✓ |suppliers-data-access| src/lib/suppliers-data.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:03
+   Duration  862ms (transform 122ms, setup 346ms, import 11ms, tests 2ms, environment 393ms)
+
+
+> nx run shipping-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/shipping/ui
+
+ ✓ |shipping-ui| src/lib/shipping-amount.spec.ts (1 test) 22ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:03
+   Duration  889ms (transform 135ms, setup 342ms, import 24ms, tests 22ms, environment 390ms)
+
+
+> nx run marketing-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/marketing/util
+
+ ✓ |marketing-util| src/lib/marketing-util.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:06
+   Duration  934ms (transform 167ms, setup 378ms, import 6ms, tests 2ms, environment 439ms)
+
+
+> nx run payments-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/payments/data-access
+
+ ✓ |payments-data-access| src/lib/payments-data.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:06
+   Duration  940ms (transform 190ms, setup 377ms, import 6ms, tests 2ms, environment 443ms)
+
+
+> nx run returns-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/returns/util
+
+ ✓ |returns-util| src/lib/returns-util.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:06
+   Duration  942ms (transform 169ms, setup 373ms, import 7ms, tests 2ms, environment 442ms)
+
+
+> nx run invoicing-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/invoicing/util
+
+ ✓ |invoicing-util| src/lib/invoicing-util.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:09
+   Duration  920ms (transform 88ms, setup 241ms, import 8ms, tests 2ms, environment 559ms)
+
+
+> nx run inventory-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/inventory/data-access
+
+ ✓ |inventory-data-access| src/lib/inventory-data.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:09
+   Duration  922ms (transform 108ms, setup 246ms, import 6ms, tests 2ms, environment 560ms)
+
+
+> nx run loyalty-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/loyalty/ui
+
+ ✓ |loyalty-ui| src/lib/loyalty-amount.spec.ts (1 test) 24ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:09
+   Duration  964ms (transform 117ms, setup 248ms, import 25ms, tests 24ms, environment 559ms)
+
+
+> nx run inventory-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/inventory/util
+
+ ✓ |inventory-util| src/lib/inventory-util.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:11
+   Duration  922ms (transform 130ms, setup 329ms, import 11ms, tests 2ms, environment 442ms)
+
+
+> nx run loyalty-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/loyalty/util
+
+ ✓ |loyalty-util| src/lib/loyalty-util.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:11
+   Duration  932ms (transform 154ms, setup 340ms, import 6ms, tests 2ms, environment 448ms)
+
+
+> nx run admin-feature-products:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/admin/feature-products
+
+ ✓ |admin-feature-products| src/lib/products-admin.spec.ts (2 tests) 39ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:55:11
+   Duration  918ms (transform 166ms, setup 339ms, import 32ms, tests 39ms, environment 398ms)
+
+
+> nx run inventory-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/inventory/ui
+
+ ✓ |inventory-ui| src/lib/inventory-amount.spec.ts (1 test) 24ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:13
+   Duration  719ms (transform 82ms, setup 222ms, import 15ms, tests 24ms, environment 367ms)
+
+
+> nx run admin-feature-orders:lint
+
+> eslint .
+
+
+> nx run reporting-ui:lint
+
+> eslint .
+
+
+> nx run catalog-feature:lint
+
+> eslint .
+
+
+> nx run inventory-util:lint
+
+> eslint .
+
+
+> nx run admin-feature-products:lint
+
+> eslint .
+
+
+> nx run checkout-feature:lint
+
+> eslint .
+
+
+> nx run returns-data-access:lint
+
+> eslint .
+
+
+> nx run suppliers-data-access:lint
+
+> eslint .
+
+
+> nx run loyalty-ui:lint
+
+> eslint .
+
+
+> nx run returns-util:lint
+
+> eslint .
+
+
+> nx run shipping-util:lint
+
+> eslint .
+
+
+> nx run payments-data-access:lint
+
+> eslint .
+
+
+> nx run inventory-data-access:lint
+
+> eslint .
+
+
+> nx run marketing-ui:lint
+
+> eslint .
+
+
+> nx run payments-ui:lint
+
+> eslint .
+
+
+> nx run suppliers-util:lint
+
+> eslint .
+
+
+> nx run reporting-data-access:lint
+
+> eslint .
+
+
+> nx run invoicing-ui:lint
+
+> eslint .
+
+
+> nx run support-util:lint
+
+> eslint .
+
+
+> nx run support-ui:lint
+
+> eslint .
+
+
+> nx run suppliers-ui:lint
+
+> eslint .
+
+
+> nx run shipping-data-access:lint
+
+> eslint .
+
+
+> nx run support-data-access:lint
+
+> eslint .
+
+
+> nx run invoicing-data-access:lint
+
+> eslint .
+
+
+> nx run shipping-ui:lint
+
+> eslint .
+
+
+> nx run inventory-ui:lint
+
+> eslint .
+
+
+> nx run returns-ui:lint
+
+> eslint .
+
+
+> nx run invoicing-util:lint
+
+> eslint .
+
+
+> nx run marketing-data-access:lint
+
+> eslint .
+
+
+> nx run marketing-util:lint
+
+> eslint .
+
+
+> nx run loyalty-data-access:lint
+
+> eslint .
+
+
+> nx run payments-util:lint
+
+> eslint .
+
+
+> nx run reporting-util:lint
+
+> eslint .
+
+
+> nx run loyalty-util:lint
+
+> eslint .
+
+
+> nx run inventory-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/inventory/feature
+
+ ✓ |inventory-feature| src/lib/inventory-page.spec.ts (1 test) 41ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:30
+   Duration  2.05s (transform 185ms, setup 290ms, import 78ms, tests 41ms, environment 1.51s)
+
+
+> nx run shop:test
+
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+spec-app-app.js      | spec-app-app      |  10.35 kB | 
+chunk-RSTWSNOR.js    | -                 |   4.80 kB | 
+init-testbed.js      | init-testbed      |   2.27 kB | 
+vitest-mock-patch.js | vitest-mock-patch |   1.02 kB | 
+init-compiler.js     | init-compiler     | 166 bytes | 
+styles.css           | styles            |  66 bytes | 
+
+                     | Initial total     |  18.68 kB
+
+Application bundle generation complete. [1.163 seconds] - 2026-12-15T23:55:29.973Z
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:55:30
+   Duration  1.67s (transform 81ms, setup 338ms, import 98ms, tests 27ms, environment 1.09s)
+
+
+> nx run admin:test
+
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+chunk-CGZBV6BD.js    | -                 |   4.12 kB | 
+spec-app-app.js      | spec-app-app      |   2.84 kB | 
+init-testbed.js      | init-testbed      |   2.27 kB | 
+vitest-mock-patch.js | vitest-mock-patch |   1.02 kB | 
+init-compiler.js     | init-compiler     | 166 bytes | 
+styles.css           | styles            |  67 bytes | 
+
+                     | Initial total     |  10.49 kB
+
+Application bundle generation complete. [0.712 seconds] - 2026-12-15T23:55:31.282Z
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:55:31
+   Duration  920ms (transform 68ms, setup 201ms, import 95ms, tests 32ms, environment 466ms)
+
+
+> nx run marketing-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/marketing/feature
+
+ ✓ |marketing-feature| src/lib/marketing-page.spec.ts (1 test) 46ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:34
+   Duration  983ms (transform 183ms, setup 301ms, import 56ms, tests 46ms, environment 463ms)
+
+
+> nx run suppliers-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/suppliers/feature
+
+ ✓ |suppliers-feature| src/lib/suppliers-page.spec.ts (1 test) 44ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:34
+   Duration  989ms (transform 178ms, setup 331ms, import 42ms, tests 44ms, environment 460ms)
+
+
+> nx run returns-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/returns/feature
+
+ ✓ |returns-feature| src/lib/returns-page.spec.ts (1 test) 44ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:34
+   Duration  972ms (transform 167ms, setup 327ms, import 43ms, tests 44ms, environment 451ms)
+
+
+> nx run invoicing-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/invoicing/feature
+
+ ✓ |invoicing-feature| src/lib/invoicing-page.spec.ts (1 test) 34ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:36
+   Duration  752ms (transform 130ms, setup 270ms, import 38ms, tests 34ms, environment 320ms)
+
+
+> nx run support-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/support/feature
+
+ ✓ |support-feature| src/lib/support-page.spec.ts (1 test) 35ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:36
+   Duration  772ms (transform 130ms, setup 274ms, import 44ms, tests 35ms, environment 326ms)
+
+
+> nx run loyalty-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/loyalty/feature
+
+ ✓ |loyalty-feature| src/lib/loyalty-page.spec.ts (1 test) 35ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:36
+   Duration  773ms (transform 137ms, setup 277ms, import 42ms, tests 35ms, environment 327ms)
+
+
+> nx run admin:build:production
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-Y3DVQLL4.js    | main          | 221.09 kB |                60.26 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+
+                    | Initial total | 221.09 kB |                60.26 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-CbSA8-JB.js   | -             |   3.08 kB |                 1.35 kB
+chunk-BHmKFKq2.js   | index         |   1.76 kB |               809 bytes
+chunk-T6ihq5Wq.js   | index         | 919 bytes |               919 bytes
+
+Application bundle generation complete. [1.306 seconds] - 2026-12-15T23:55:39.293Z
+
+Output location: /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/dist/apps/admin
+
+
+> nx run payments-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/payments/feature
+
+ ✓ |payments-feature| src/lib/payments-page.spec.ts (1 test) 35ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:38
+   Duration  806ms (transform 97ms, setup 213ms, import 33ms, tests 35ms, environment 402ms)
+
+
+> nx run reporting-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/reporting/feature
+
+ ✓ |reporting-feature| src/lib/reporting-page.spec.ts (1 test) 35ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:38
+   Duration  811ms (transform 101ms, setup 212ms, import 35ms, tests 35ms, environment 399ms)
+
+
+> nx run shop:build:production
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-2KJVECL2.js    | main          | 226.65 kB |                61.70 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+
+                    | Initial total | 226.65 kB |                61.70 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-Cp0a1snv.js   | index         |   3.12 kB |                 1.34 kB
+chunk-BG0qmcY8.js   | index         |   1.80 kB |               891 bytes
+chunk-BnaTBhwu.js   | -             | 563 bytes |               563 bytes
+
+Application bundle generation complete. [1.372 seconds] - 2026-12-15T23:55:41.495Z
+
+Output location: /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/dist/apps/shop
+
+
+> nx run shipping-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp8-L-3/repo/libs/shipping/feature
+
+ ✓ |shipping-feature| src/lib/shipping-page.spec.ts (1 test) 34ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:55:40
+   Duration  1.12s (transform 121ms, setup 322ms, import 41ms, tests 34ms, environment 606ms)
+
+
+> nx run suppliers-feature:lint
+
+> eslint .
+
+
+> nx run shop:lint
+
+> eslint .
+
+
+> nx run admin:lint
+
+> eslint .
+
+
+> nx run payments-feature:lint
+
+> eslint .
+
+
+> nx run loyalty-feature:lint
+
+> eslint .
+
+
+> nx run invoicing-feature:lint
+
+> eslint .
+
+
+> nx run inventory-feature:lint
+
+> eslint .
+
+
+> nx run returns-feature:lint
+
+> eslint .
+
+
+> nx run reporting-feature:lint
+
+> eslint .
+
+
+> nx run support-feature:lint
+
+> eslint .
+
+
+> nx run shipping-feature:lint
+
+> eslint .
+
+
+> nx run marketing-feature:lint
+
+> eslint .
+
+
+
+
+ NX   Successfully ran targets lint, test, build for 52 projects
+
+
+  Run duration:      1m 8s
+  Cache:             Skipped (--skip-nx-cache)
+  Critical path:     4.7s (1 task)
+  Recoverable time:  1m 3s (93% of the run)
+
+  Recommendations:
+    - Increase parallelism to recover up to 50.9s → https://nx.dev/docs/concepts/ci-concepts/parallelization-distribution?utm_source=nx-cli&utm_medium=cli&utm_campaign=performance-report&utm_content=parallelization.
+    - Cache: drop --skip-nx-cache to restore unchanged tasks instantly.

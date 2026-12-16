@@ -1,0 +1,19 @@
+{
+  "run_id": "exp8-A-8",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:06:02+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change only affects the admin orders list: it passes 'EUR' explicitly to formatPrice and updates that project's own spec. The shared helper's default stays 'PLN', and verification found no failed tasks, no new module-boundary violations, and no failing original tests in other projects.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.0132404,
+  "exit": 0,
+  "error": null
+}

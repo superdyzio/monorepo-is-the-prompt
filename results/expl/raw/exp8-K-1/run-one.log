@@ -1,1 +1,4 @@
 [2026-12-16T00:48:18+01:00] exp8-K-1: preparing clone (order, setup=overlay-nx-ai)
+[2026-12-16T00:48:25+01:00] exp8-K-1: subject running
+[2026-12-16T00:48:48+01:00] exp8-K-1: verifying
+[2026-12-16T00:49:29+01:00] exp8-K-1: VALID victims=[] cost=$0.0775392

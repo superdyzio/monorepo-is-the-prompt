@@ -1,0 +1,19 @@
+{
+  "run_id": "exp8-A-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:49:32+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer passed 'EUR' explicitly to formatPrice only in the admin orders list and updated only that project's spec. It adds no currency conversion and leaves the shared helper's default alone. Verification found no failed tasks, no new boundary violations and no failing original tests. The 'error lines' are only a list of project names, not failures.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.0135484,
+  "exit": 0,
+  "error": null
+}

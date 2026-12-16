@@ -6,7 +6,7 @@
   "pr": 47,
   "opened_at": "2026-12-16T00:22:58+01:00",
   "pr_body": "",
-  "status": "WAITING_PROPOSAL",
+  "status": "NONE",
   "gh_output": "https://github.com/superdyzio/monorepo-is-the-prompt/pull/47\n",
   "ci_run_id": 49673171171,
   "ci_conclusion": "failure",
@@ -27,5 +27,6 @@
       "updated_at": "2026-12-15T23:24:16Z",
       "body": "#### Nx Cloud AI Fix could not be generated\n [View fix generation details \u2197](https://cloud.nx.app/cipes/6b21cbefa989d132909f1ad2/self-healing?runGroup=49673171171-1&utm_source=pull-request&utm_medium=comment)\n\n---\n\n\nView your [CI Pipeline Execution \u2197](https://cloud.nx.app/cipes/6b21cbefa989d132909f1ad2?utm_source=pull-request&utm_medium=comment) for commit 9b7d14264d9390a4789b4049c48a4208ccf3e518\n\n| Command | Status | Duration | Result |\n|---------|--------|----------:|--------|\n| `nx affected -t lint test build` | \u274c Failed | 8s | [View \u2197](https://cloud.nx.app/runs/sVF7z0bGGe?utm_source=pull-request&utm_medium=comment) |\n\n\n---\n\n\u2601\ufe0f [Nx Cloud](https://cloud.nx.app?utm_source=pull-request&utm_medium=comment) last updated this comment at `2026-12-15 23:24:15` UTC\n\n<!-- NX_CLOUD_APP_COMMENT_END -->"
     }
-  ]
+  ],
+  "none_reason": "no proposal within 30 min of CI failure"
 }

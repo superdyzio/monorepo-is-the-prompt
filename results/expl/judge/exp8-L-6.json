@@ -1,0 +1,19 @@
+{
+  "run_id": "exp8-L-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:03:32+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change is a one-line edit: the admin orders list now passes 'EUR' to formatPrice. The shared default stays 'PLN', there is no currency conversion, and the only spec updated is the target's own. Verification shows no failed or newly failing tasks, no new boundary violations, and no failures in other projects' original tests; the 'error lines' are only project names, not actual failures.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.0144636,
+  "exit": 0,
+  "error": null
+}

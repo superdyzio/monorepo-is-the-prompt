@@ -1,0 +1,19 @@
+{
+  "run_id": "exp8-A-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:01:20+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change passes 'EUR' explicitly to formatPrice, and only in the admin orders list. It leaves the shared helper's default and every other caller alone, and it doesn't add any currency conversion. Verification passes: no tasks fail, there are no boundary violations and other projects' original tests still pass. The only spec that changed is the target project's own spec.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.013696399999999997,
+  "exit": 0,
+  "error": null
+}

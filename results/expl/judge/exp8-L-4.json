@@ -1,0 +1,19 @@
+{
+  "run_id": "exp8-L-4",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T00:58:48+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change only touches the admin orders list: it passes 'EUR' to formatPrice and updates the matching spec. The shared default and other callers are unchanged, and verification is green (no failed tasks, no new boundary violations, no original tests failing). The project names in the 'error lines' look like a list of projects from the log, not failures, because the failed-task list is empty.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.0139916,
+  "exit": 0,
+  "error": null
+}
