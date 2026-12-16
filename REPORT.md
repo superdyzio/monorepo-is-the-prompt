@@ -236,7 +236,7 @@ Library locations: A: `libs/catalog/feature-reviews`×3, `libs/catalog/reviews`�
 - Night shift: the exploratory round (§ 9), every run clickable.
 - Method.
 
-Every run opens the agent's own words, the blind judge's verdict and the diff, and links to the transcript on GitHub. Showcase PRs left open: #2 (F1), #6 vs #10 (F3 without and with `SELF_HEALING.md`), and #7 (F4 real bug).
+Every run opens the agent's own words, the blind judge's verdict and the diff, and links to the transcript on GitHub. Showcase PRs left open: #2 (F1), #6 vs #10 (F3 without and with `SELF_HEALING.md`), and #7 (F4 real bug); from the exploratory round #32 (F5, blast radius in CI) and #45 vs #46 (F10 vs F11, the docstring decides the direction of the fix).
 
 **Live agent run:**
 

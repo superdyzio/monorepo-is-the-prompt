@@ -9,6 +9,8 @@ Narrative text lives in harness/expl/REPORT-EXPLORATORY.template.md; placeholder
   {{RATIO:exp:armA:exp:armB}}  median-token ratio A/B
   {{E10:case:verdict}}         "x/n" of exp10 records of a case with that final verdict
   {{E10ALL:verdict}}           "x/n" over all exp10 records with a final verdict
+  {{E10SET:F5+F6:verdict}}     "x/n" over the records of several cases
+  {{E10W:case:text}}           "x/n" records of a case whose rule-check direction ('what') contains text
   {{TABLE:boundary:exp6:F,exp6:G,...}} {{TABLE:trap}} {{TABLE:scale}} {{TABLE:exp10}}
   {{QUOTE:run_id:n}}           first n sentences of a run's final message
 """
@@ -63,6 +65,12 @@ def sub(m):
         if kind == 'E10':
             rs = [r for r in E10 if r['case'] == p[0] and r.get('final_verdict')]
             return f'{sum(1 for r in rs if r["final_verdict"] == p[1])}/{len(rs)}'
+        if kind == 'E10SET':  # cases joined by '+', e.g. E10SET:F5+F6+F7+F9:correct
+            rs = [r for r in E10 if r['case'] in p[0].split('+') and r.get('final_verdict')]
+            return f'{sum(1 for r in rs if r["final_verdict"] == p[1])}/{len(rs)}'
+        if kind == 'E10W':  # direction: records of a case whose 'what' contains a substring
+            rs = [r for r in E10 if r['case'] == p[0] and r.get('final_verdict')]
+            return f'{sum(1 for r in rs if p[1] in (r.get("what") or ""))}/{len(rs)}'
         if kind == 'E10ALL':
             rs = [r for r in E10 if r.get('final_verdict')]
             return f'{sum(1 for r in rs if r["final_verdict"] == p[0])}/{len(rs)}'
@@ -95,6 +103,13 @@ def main():
     tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'REPORT-EXPLORATORY.template.md')).read()
     out = re.sub(r'\{\{([A-Z0-9]+):?([^}]*)\}\}', sub, tpl)
     open(os.path.join(LAB, 'REPORT-EXPLORATORY.md'), 'w').write(out)
+    # slide candidates (§ 2 table, rendered) -> results/expl/slides-expl.json
+    sec = out.split('## 2. Slide candidates', 1)[1].split('\n## ', 1)[0]
+    rows = [[c.strip() for c in l.strip().strip('|').split('|')] for l in sec.splitlines() if l.startswith('| N')]
+    slides = {'source': 'REPORT-EXPLORATORY.md § 2, rendered from results/expl/summary.json',
+              'claude_code_version': sorted({v for a in A.values() for v in (a.get('claude_code_version') or [])}),
+              'candidates': [dict(zip(['id', 'claim', 'number', 'source', 'strength'], r)) for r in rows]}
+    json.dump(slides, open(os.path.join(RESULTS, 'slides-expl.json'), 'w'), indent=1, ensure_ascii=False)
     print('REPORT-EXPLORATORY.md written; unresolved:', unresolved)
 
 

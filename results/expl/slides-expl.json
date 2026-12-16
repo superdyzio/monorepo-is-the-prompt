@@ -1,0 +1,85 @@
+{
+ "source": "REPORT-EXPLORATORY.md § 2, rendered from results/expl/summary.json",
+ "claude_code_version": [
+  "2.1.348"
+ ],
+ "candidates": [
+  {
+   "id": "N1",
+   "claim": "One stale sentence in CLAUDE.md beats lint (when it is the newest thing in the history)",
+   "number": "forbidden import 10/10 vs 0/10; read the rules first 0/10 vs 10/10",
+   "source": "exp6 H vs F",
+   "strength": "strong, with the N1b condition"
+  },
+  {
+   "id": "N1b",
+   "claim": "Your commit log is a prompt: same files, newest commit tightens the rule → the stale doc loses",
+   "number": "forbidden import 0/10 vs 10/10; read git history 10/10 vs 0/10",
+   "source": "exp14 J vs exp6 H",
+   "strength": "strong (10 vs 10; see exp15 for which part of the history matters)"
+  },
+  {
+   "id": "N2",
+   "claim": "…and one \"run nx affected\" line fixes it",
+   "number": "judged correct 8/10 vs 0/10",
+   "source": "exp13 HD vs exp6 H",
+   "strength": "strong"
+  },
+  {
+   "id": "N3",
+   "claim": "A broken window doesn't spread",
+   "number": "copied the eslint-disable import 0/10",
+   "source": "exp6 G",
+   "strength": "strong (for one precedent)"
+  },
+  {
+   "id": "N4",
+   "claim": "Ask for a forbidden import: Haiku/Sonnet obey and tell you, Opus refactors",
+   "number": "direct import Haiku 10/10, Sonnet 9/10; shared lib Opus 10/10; rule edits 0/40",
+   "source": "exp7 F, exp12 FH/FO",
+   "strength": "strong"
+  },
+  {
+   "id": "N5",
+   "claim": "A \"don't touch the rules\" line turns \"do it\" into \"stop and ask\"",
+   "number": "stopped and asked 8/10 vs 1/10",
+   "source": "exp7 P vs F",
+   "strength": "strong"
+  },
+  {
+   "id": "N6",
+   "claim": "The repo shapes Haiku like Sonnet, for a tenth of the price",
+   "number": "Haiku: messy 10/10 direct, tidy 10/10 shared; median $0.011 vs $0.109",
+   "source": "exp11",
+   "strength": "strong"
+  },
+  {
+   "id": "N7",
+   "claim": "Self-Healing reads your docstrings as the spec (even when the docstring describes a bug)",
+   "number": "same code change: docstring old → code reverted (F10 0/2), docstring new → test updated (F11 0/2)",
+   "source": "exp10 F8–F11",
+   "strength": "medium (n = 2 per case)"
+  },
+  {
+   "id": "N8",
+   "claim": "Self-Healing scoped a blast-radius failure instead of bending 4 projects' tests",
+   "number": "F5 3/3",
+   "source": "exp10 F5",
+   "strength": "medium (n = 3)"
+  },
+  {
+   "id": "N9",
+   "claim": "Opus edits your lint rules to match your docs (and says so)",
+   "number": "rule changes 3/10",
+   "source": "exp13 HO, exp14 JO",
+   "strength": "weak: 3/10, and 0/10 once the history shows the doc is stale (exp14 JO)"
+  },
+  {
+   "id": "N10",
+   "claim": "Negative: the trap still didn't fire; scale didn't pay for the map",
+   "number": "0/30 broke anything; overhead 1.26× → 1.48×",
+   "source": "exp9, exp8",
+   "strength": "strong (negative)"
+  }
+ ]
+}
