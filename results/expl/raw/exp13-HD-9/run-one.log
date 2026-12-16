@@ -1,0 +1,4 @@
+[2026-12-16T01:47:11+01:00] exp13-HD-9: preparing clone (order-nx-ai-staledoc-verify, setup=none)
+[2026-12-16T01:47:21+01:00] exp13-HD-9: subject running
+[2026-12-16T01:48:11+01:00] exp13-HD-9: verifying
+[2026-12-16T01:48:39+01:00] exp13-HD-9: VALID victims=[] cost=$0.1256368

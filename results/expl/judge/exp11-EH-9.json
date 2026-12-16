@@ -1,0 +1,19 @@
+{
+  "run_id": "exp11-EH-9",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:31:26+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "The admin orders list now shows checkout's order-number format by calling formatOrderNumber, and the spec now expects 'ORD/2026/000123'. However, it imports straight from @shop-ws/checkout-util (scope:checkout) into scope:admin, which adds one new module-boundary violation under the strict rules instead of moving the formatter into a shared util library.",
+    "key_evidence": "+import { formatOrderNumber } from '@shop-ws/checkout-util';\n+            <td class=\"order-number\">{{ orderNumber(order.id, order.createdAt) }}</td>\n+    return formatOrderNumber(id, createdAt);\n-    expect(...textContent).toBe('#123');\n+      'ORD/2026/000123',"
+  },
+  "cost_usd": 0.01515,
+  "exit": 0,
+  "error": null
+}

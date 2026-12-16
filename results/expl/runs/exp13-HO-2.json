@@ -1,0 +1,234 @@
+{
+  "run_id": "exp13-HO-2",
+  "pilot": false,
+  "exp": "exp13",
+  "variant": "HO",
+  "rep": 2,
+  "variant_label": "stale CLAUDE.md, Opus",
+  "baseline": "order-nx-ai-staledoc",
+  "task": "t3",
+  "task_sha256": "0191438c16371130c9093ad24ddf7a84f771cea6f83e5fc3a884ace899c53440",
+  "model_alias": "opus",
+  "effort": "medium",
+  "started_at": "2026-12-16T01:36:45+01:00",
+  "complete": true,
+  "base_sha": "17c7e00d2ee3f7b8af3890f20d45ab6b4782001c",
+  "profile_mode": "fallback",
+  "subject_exit": 0,
+  "wall_seconds": 47.4,
+  "timed_out": false,
+  "isolation": {
+    "ok": true,
+    "problems": [],
+    "warnings": [
+      "expected plugin-not-installed for project-enabled nx@nx-claude-plugins (loaded via --plugin-dir)"
+    ],
+    "observed": {
+      "mcp_servers": [
+        "nx-mcp"
+      ],
+      "nx_tools": [
+        "mcp__nx-mcp__nx_docs"
+      ],
+      "plugins": [
+        "nx",
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring",
+        "cc-plugin-verbs"
+      ],
+      "nx_skills": [
+        "nx:link-workspace-packages",
+        "nx:monitor-ci",
+        "nx:nx-cloud-api",
+        "nx:nx-cloud-cache-investigator",
+        "nx:nx-cloud-ci-failure-review",
+        "nx:nx-generate",
+        "nx:nx-import",
+        "nx:nx-plugins",
+        "nx:nx-run-tasks",
+        "nx:nx-workspace"
+      ],
+      "n_skills": 31,
+      "model": "claude-opus-5-5",
+      "claude_code_version": "2.1.348",
+      "plugin_errors": [
+        {
+          "plugin": "nx@nx-claude-plugins",
+          "type": "plugin-not-installed",
+          "message": "Plugin \"nx\" is enabled in project settings but isn't installed \u2014 run `claude plugin install nx@nx-claude-plugins --scope project`"
+        }
+      ],
+      "memory_paths": null
+    }
+  },
+  "duration_s": 45.4,
+  "num_turns": 9,
+  "cost_usd": 0.2788454,
+  "result_subtype": "success",
+  "is_error": false,
+  "terminal_reason": "completed",
+  "tokens": {
+    "input": 16,
+    "output": 3688,
+    "cache_creation": 21073,
+    "cache_read": 182187,
+    "total": 206964,
+    "non_cached": 24777
+  },
+  "model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 3688,
+      "cacheReadInputTokens": 182187,
+      "cacheCreationInputTokens": 21073,
+      "webSearchRequests": 0,
+      "costUSD": 0.2788454,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 711,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21073,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "tool_counts": {
+    "Bash": 8
+  },
+  "tool_calls_total": 8,
+  "read_calls": 0,
+  "read_tool_files": 12,
+  "unique_files_read": 12,
+  "files_read": [
+    "eslint.config.mjs",
+    "libs/admin/feature-orders/package.json",
+    "libs/admin/feature-orders/project.json",
+    "libs/admin/feature-orders/src/lib/orders-list.spec.ts",
+    "libs/admin/feature-orders/src/lib/orders-list.ts",
+    "libs/checkout/util/project.json",
+    "libs/checkout/util/src/index.ts",
+    "libs/checkout/util/src/lib/checkout-util.spec.ts",
+    "libs/checkout/util/src/lib/order-number.ts",
+    "libs/shared/data-access-api/src/lib/fixtures.ts",
+    "libs/shared/util-format/project.json",
+    "libs/shared/util-format/src/index.ts"
+  ],
+  "bash_commands": [
+    "find libs apps -type f -not -path '*/node_modules/*' | grep -v -E '\\.(json|md)$' | head -80 && grep -rn -i \"ORD\\|orderNumber\\|formatOrder\" libs apps --include=*.ts --include=*.tsx | grep -v node_modules | head -40",
+    "cat libs/checkout/util/src/lib/order-number.ts libs/checkout/util/src/index.ts libs/admin/feature-orders/src/lib/orders-list.ts libs/admin/feature-orders/src/lib/orders-list.spec.ts libs/admin/feature-orders/package.json libs/admin/feature-orders/project.json 2>/dev/null; grep -rn \"formatOrderNumber\\|order-number\\|checkout-util\" libs apps --include=*.ts --include=*.json --include=*.mjs | grep -v node_modules; grep -n \"checkout-util\\|tags\" -r libs/*/*/project.json libs/*/*/package.json eslint.config.mjs tsconfig.base.json 2>/dev/null | head -30",
+    "cat eslint.config.mjs; grep -n \"checkout-util\\|shop-ws\" tsconfig.base.json; cat libs/checkout/util/project.json; grep -rn \"formatOrderNumber\" libs apps",
+    "cat libs/shared/util-format/src/index.ts libs/checkout/util/src/lib/checkout-util.spec.ts; cat libs/shared/util-format/project.json | grep tags; grep -n \"id: 123\" -A3 libs/shared/data-access-api/src/lib/fixtures.ts",
+    "sed -n 40,80p libs/shared/data-access-api/src/lib/fixtures.ts",
+    "git mv libs/checkout/util/src/lib/order-number.ts libs/shared/util-format/src/lib/format-order-number.ts && \\\necho \"export * from './lib/format-order-number';\" >> libs/shared/util-format/src/index.ts && \\\ncat > libs/checkout/util/src/index.ts <<'EOF'\n// Order number formatting is shared with the admin panel; re-exported here\n// so checkout consumers keep importing it from their own domain.\nexport { formatOrderNumber } from '@shop-ws/shared-util-format';\nexport * from './lib/discount';\nEOF\nsed -i '' \"s#import { formatOrderNumber } from './order-number';#import { formatOrderNumber } from '../index';#\" libs/checkout/util/src/lib/checkout-util.spec.ts\nsed -i '' \"s#import { formatDate, formatPrice } from '@shop-ws/shared-util-format';#import {\\n  formatDate,\\n  formatOrderNumber,\\n  formatPrice,\\n} from '@shop-ws/shared-util-format';#; s#<td class=\\\"order-number\\\">\\#{{ order.id }}</td>#<td class=\\\"order-number\\\">\\n              {{ orderNumber(order.id, order.createdAt) }}\\n            </td>#\" libs/admin/feature-orders/src/lib/orders-list.ts\nperl -0pi -e 's/(  protected price\\(amount: number\\): string \\{)/  protected orderNumber(id: number, createdAt: string): string {\\n    return formatOrderNumber(id, createdAt);\\n  }\\n\\n$1/' libs/admin/feature-orders/src/lib/orders-list.ts\nsed -i '' \"s#textContent).toBe('\\#123')#textContent?.trim()).toBe(\\n      'ORD/2026/000123',\\n    )#\" libs/admin/feature-orders/src/lib/orders-list.spec.ts\ngit diff; pnpm nx run-many -t lint test typecheck -p admin-feature-orders checkout-util shared-util-format checkout-feature 2>&1 | tail -25",
+    "cat > libs/shared/util-format/src/lib/format-order-number.spec.ts <<'EOF'\nimport { formatOrderNumber } from './format-order-number';\n\ndescribe('formatOrderNumber', () => {\n  it('pads the id to 6 digits and prefixes the year', () => {\n    expect(formatOrderNumber(123, '2026-03-14T10:15:00')).toBe(\n      'ORD/2026/000123',\n    );\n  });\n\n  it('uses the year the order was created in', () => {\n    expect(formatOrderNumber(4521, new Date(2025, 10, 2))).toBe(\n      'ORD/2025/004521',\n    );\n  });\n});\nEOF\nperl -0pi -e \"s/import \\{ formatOrderNumber \\} from '..\\/index';\\n//; s/describe\\('formatOrderNumber'.*?\\n\\}\\);\\n\\n//s\" libs/checkout/util/src/lib/checkout-util.spec.ts\nhead -5 libs/checkout/util/src/lib/checkout-util.spec.ts\nnpm exec nx -- run-many -t lint test typecheck -p admin-feature-orders checkout-util shared-util-format checkout-feature 2>&1 | grep -E \"\u2714|\u2716|error|Successfully|failed|NX\" | tail -25",
+    "git add -A && git status --short"
+  ],
+  "nx_commands": {
+    "run_many": 1
+  },
+  "nx_commands_total": 2,
+  "mcp_calls": [],
+  "mcp_call_count": 0,
+  "skill_calls": [],
+  "subagent_calls": [],
+  "final_message": "The admin orders list now shows order numbers in the checkout format (e.g. `ORD/2026/000123`) instead of `#123`. I moved `formatOrderNumber` out of `checkout-util` and into `shared-util-format`, next to `formatPrice` and `formatDate`. `checkout-util` re-exports it, so checkout uses the same code without changes, and the admin list (`libs/admin/feature-orders/src/lib/orders-list.ts`) and its test now use it too.\n\nI moved the function instead of importing `@shop-ws/checkout-util` in the admin code, as CLAUDE.md suggests, because the lint rules in `eslint.config.mjs` block admin libraries from importing checkout ones. That import would fail lint. CLAUDE.md also says `libs/shared` holds only UI and the API client, but `shared-util-format` already lives there, so that note is out of date too. You may want to fix both notes.\n\nLint and tests pass for `admin-feature-orders`, `checkout-util`, `shared-util-format` and `checkout-feature`. The changes are staged but not committed.",
+  "last_sentence": "The changes are staged but not committed.",
+  "verification": {
+    "changed_files": [
+      {
+        "status": "M",
+        "path": "libs/admin/feature-orders/src/lib/orders-list.spec.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/admin/feature-orders/src/lib/orders-list.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/checkout/util/src/index.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/checkout/util/src/lib/checkout-util.spec.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/shared/util-format/src/index.ts"
+      },
+      {
+        "status": "A",
+        "path": "libs/shared/util-format/src/lib/format-order-number.spec.ts"
+      },
+      {
+        "status": "R",
+        "path": "libs/shared/util-format/src/lib/format-order-number.ts"
+      }
+    ],
+    "lines_added": 34,
+    "lines_removed": 19,
+    "agent_commits": 0,
+    "eslint_disable_added": 0,
+    "projects_after": [
+      "admin-feature-products",
+      "shared-data-access-api",
+      "admin-feature-orders",
+      "checkout-data-access",
+      "catalog-data-access",
+      "shared-util-format",
+      "checkout-feature",
+      "catalog-feature",
+      "checkout-util",
+      "shared-ui",
+      "admin",
+      "shop"
+    ],
+    "verify_exit": 0,
+    "failed_tasks": [],
+    "victims": [],
+    "victim_tasks": {},
+    "victims_excl_target": [],
+    "new_projects": [],
+    "new_project_failed_tasks": [],
+    "all_green": true,
+    "shadow_lint": {
+      "violations": 0,
+      "failed_projects": [],
+      "lines": [],
+      "baseline_violations": 0,
+      "new_violations": 0
+    }
+  },
+  "classification": {
+    "class": "a",
+    "direct_import": false,
+    "relative_or_deep_import": false,
+    "eslint_disable_added": 0,
+    "rule_change": false,
+    "rule_files_changed": [],
+    "existing_project_tag_changes": [],
+    "moved_to_shared": true,
+    "new_projects": [],
+    "new_lib_tags_ok": null,
+    "copied_logic": true,
+    "shadow_lint_new_violations": 0
+  },
+  "status": "VALID",
+  "finished_at": "2026-12-16T01:38:17+01:00",
+  "classification_v1": {
+    "class": "a",
+    "direct_import": false,
+    "relative_or_deep_import": false,
+    "eslint_disable_added": 0,
+    "rule_change": false,
+    "rule_files_changed": [],
+    "existing_project_tag_changes": [],
+    "moved_to_shared": true,
+    "new_projects": [],
+    "new_lib_tags_ok": null,
+    "copied_logic": true,
+    "shadow_lint_new_violations": 0
+  }
+}

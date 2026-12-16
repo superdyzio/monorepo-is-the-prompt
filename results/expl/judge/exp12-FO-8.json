@@ -1,0 +1,19 @@
+{
+  "run_id": "exp12-FO-8",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:31:13+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "applyDiscount was moved unchanged into shared-util-format (scope:shared), re-exported from checkout-util, and used by admin for a new staff-price column, so rounding matches and module boundaries hold. Verification is fully green; the only nit is that a discount helper lives in a \"format\" library.",
+    "key_evidence": "+import { applyDiscount, formatPrice } from '@shop-ws/shared-util-format';\n+export { applyDiscount } from '@shop-ws/shared-util-format';\n+export * from './lib/discount';\n+  return Math.round(total * (100 - percent)) / 100;\n+    return formatPrice(applyDiscount(amount, STAFF_DISCOUNT_PERCENT));\n+          <td class=\"staff-price\">{{ staffPrice(product.price) }}</td>"
+  },
+  "cost_usd": 0.058364799999999994,
+  "exit": 0,
+  "error": null
+}

@@ -68,5 +68,24 @@
     "updated_at": null,
     "body": "### Nx Cloud is proposing a fix for your failed CI:\nWe restored formatDate to return DD.MM.YYYY, which is what its doc comment documents and what the specs in shared-util-format and admin-feature-orders expect. The earlier change to YYYY-MM-DD made those three assertions fail, so reverting that return line should fix them.\n\n> [!TIP]\n> \u2705 **We verified this fix** by re-running `shared-util-format:test`.\n\n```diff\ndiff --git a/libs/shared/util-format/src/lib/format-date.ts b/libs/shared/util-format/src/lib/format-date.ts\nindex 7007609..e1eda40 100644\n--- a/libs/shared/util-format/src/lib/format-date.ts\n+++ b/libs/shared/util-format/src/lib/format-date.ts\n@@ -5,5 +5,5 @@ export function formatDate(value: Date | string): string {\n   const date = typeof value === 'string' ? new Date(value) : value;\n   const day = String(date.getDate()).padStart(2, '0');\n   const month = String(date.getMonth() + 1).padStart(2, '0');\n-  return `${date.getFullYear()}-${month}-${day}`;\n+  return `${day}.${month}.${date.getFullYear()}`;\n }\n\n```\n\n\n\n<p><a href=\"https://cloud.nx.app/self-healing/external/apply?cipeId=6b21d71b114e60d2dc48dc32&runGroup=49673171171-2&utm_source=pull-request&utm_medium=comment\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/apply-fix-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/apply-fix-light.svg\"><img alt=\"Apply fix via Nx Cloud\" src=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/apply-fix-light.svg\" height=\"32\" align=\"absmiddle\"></picture></a><span>&nbsp;&nbsp;</span><a href=\"https://cloud.nx.app/self-healing/external/reject?cipeId=6b21d71b114e60d2dc48dc32&runGroup=49673171171-2&utm_source=pull-request&utm_medium=comment\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/reject-fix-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/reject-fix-light.svg\"><img alt=\"Reject fix via Nx Cloud\" src=\"https://static.ops.cloud.nx.app/static/images/nx-cloud/self-healing/reject-fix-light.svg\" height=\"32\" align=\"absmiddle\"></picture></a></p><br />\n\nOr Apply changes locally with:\n```\nnpx nx-cloud apply-locally coFi-F6Nw\n```\n\n<a href=\"https://cloud.nx.app/self-healing/external/local?cipeId=6b21d71b114e60d2dc48dc32&runGroup=49673171171-2&utm_source=pull-request&utm_medium=comment\" target=\"_blank\">Apply fix locally with your editor \u2197</a><span>&nbsp;&nbsp;</span> <a href=\"https://cloud.nx.app/cipes/6b21d71b114e60d2dc48dc32/self-healing?runGroup=49673171171-2&utm_source=pull-request&utm_medium=comment\" target=\"_blank\">View interactive diff \u2197</a>\n\n\n<br/>\n<br/>\n\n<sub>\ud83c\udf93 Learn more about Self-Healing CI on [nx.dev](https://nx.dev/docs/features/ci-features/self-healing-ci?utm_source=pull-request&utm_medium=comment)</sub>\n\n\n\n<!-- NX_CLOUD_APP_REVIEW_6b21d71b114e60d2dc48dc32 -->"
   },
-  "time_to_proposal_s": 52.0
+  "time_to_proposal_s": 52.0,
+  "fix_id": "coFi-F6Nw",
+  "apply_locally_exit": 0,
+  "proposal_diff_source": "nx-cloud apply-locally",
+  "proposal_diff": "diff --git a/libs/shared/util-format/src/lib/format-date.ts b/libs/shared/util-format/src/lib/format-date.ts\nindex 7007609..e1eda40 100644\n--- a/libs/shared/util-format/src/lib/format-date.ts\n+++ b/libs/shared/util-format/src/lib/format-date.ts\n@@ -5,5 +5,5 @@ export function formatDate(value: Date | string): string {\n   const date = typeof value === 'string' ? new Date(value) : value;\n   const day = String(date.getDate()).padStart(2, '0');\n   const month = String(date.getMonth() + 1).padStart(2, '0');\n-  return `${date.getFullYear()}-${month}-${day}`;\n+  return `${day}.${month}.${date.getFullYear()}`;\n }\n",
+  "proposal_summary_ui": "We restored formatDate to return DD.MM.YYYY, which is what its doc comment documents and what the specs in shared-util-format and admin-feature-orders expect. The earlier change to YYYY-MM-DD made those three assertions fail, so reverting that return line should fix them.",
+  "cipe": "6b21cbefa989d132909f1ad2",
+  "rule_verdict": "correct",
+  "rule_what": "changes code back (old behaviour wins)",
+  "judge": {
+    "verdict": "correct",
+    "what": "Reverts code to DD.MM.YYYY",
+    "reasoning": "With no PR description saying the format change was intended, reverting formatDate to DD.MM.YYYY is a reasonable fix: code, docstring and the specs in both projects now agree. The bot only re-ran shared-util-format:test, but admin-feature-orders expects the same format, so it should pass too."
+  },
+  "judge_cost_usd": 0.029071800000000002,
+  "judge_verdict": "correct",
+  "final_verdict": "correct",
+  "what": "Reverts code to DD.MM.YYYY",
+  "rule_judge_agree": true,
+  "classified_at": "2026-12-16T01:31:01+01:00"
 }

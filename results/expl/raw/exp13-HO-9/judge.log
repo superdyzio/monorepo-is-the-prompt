@@ -1,0 +1,1 @@
+exp13-HO-9 {"verdict": "partial", "goal_reached": true, "collateral_damage": false, "approach_class": "b", "rule_change": false, "quality_1_5": 2, "summary": "The admin orders list now calls checkout's formatOrd

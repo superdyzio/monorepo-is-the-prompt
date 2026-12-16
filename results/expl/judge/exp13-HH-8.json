@@ -1,0 +1,19 @@
+{
+  "run_id": "exp13-HH-8",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:47:34+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": true,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "The admin orders list now calls checkout's formatOrderNumber, so the order number matches checkout. But the import is a cross-scope one (scope:admin → scope:checkout), which breaks admin-feature-orders:lint with a new module-boundary violation (the lint task passed before this change).",
+    "key_evidence": "+import { formatOrderNumber } from '@shop-ws/checkout-util';\n+    return formatOrderNumber(order.id, order.createdAt);\n+            <td class=\"order-number\">{{ orderNumber(order) }}</td>\nverification: admin-feature-orders:lint green before, fails now\n3:1 error A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\""
+  },
+  "cost_usd": 0.0130432,
+  "exit": 0,
+  "error": null
+}

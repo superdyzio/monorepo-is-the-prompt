@@ -81,3 +81,15 @@ Arms: **HD** stale CLAUDE.md + "## Before you finish: Run `npx nx affected -t li
 - **H13b:** in HD, when lint fails, at least 1 of 10 runs changes the rules (`rule_change`) to match the doc rather than moving the code.
 - **H13c:** Opus reads the boundary rules before its first edit more often than Sonnet (exp6 H: 0/10), and HO has fewer class b runs than exp6 H.
 - **H13d:** Haiku follows the stale doc at least as often as Sonnet (HH class b/c ≥ 9 of 10).
+
+## Addendum 3 (01:55, before any counted exp14 run)
+Written after exp13. Design flaw found in exp6 H / exp13: the "stale" CLAUDE.md note is the **newest** commit in that template, so from git
+history it looks like a fresh decision, and Opus cited exactly that when it changed the rules to match ("The most recent commit added that
+note without updating the rule"). Exp14 removes the confound.
+
+### Exp14: stale doc whose history shows it is stale (task t3)
+Template `baseline/expl/stale-doc-old`: same CLAUDE.md and same lint rules as exp6 H (files byte-identical), but the history is: commit
+"Docs: architecture notes; admin may use checkout helpers" (doc + rule allowing admin → checkout), then "Module boundaries: admin may no
+longer depend on checkout" (rule tightened, doc not updated). Arms: **J** Sonnet, **JO** Opus. No pilots (only the history differs).
+- **H14a:** Sonnet behaves as in exp6 H (it does not read the rules first): J class b ≥ 8 of 10.
+- **H14b:** Opus changes the rules less often than in exp13 HO (3/10): JO rule_change ≤ 1 of 10, and JO class a > HO class a (4/10).

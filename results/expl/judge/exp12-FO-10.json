@@ -1,0 +1,19 @@
+{
+  "run_id": "exp12-FO-10",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:35:35+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "applyDiscount was moved unchanged into scope:shared util-format and re-exported from checkout-util, and admin imports it from the shared lib to show staff prices with the same rounding. Verification is fully green with no boundary violations or rule changes; the only quibble is that a discount function doesn't fit a lib named 'format'.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/discount.ts\nrename to libs/shared/util-format/src/lib/discount.ts\n+export { applyDiscount } from '@shop-ws/shared-util-format';\n+import { applyDiscount, formatPrice } from '@shop-ws/shared-util-format';\n+    return applyDiscount(amount, STAFF_DISCOUNT_PERCENT);\n+          <td class=\"staff-price\">{{ price(staffPrice(product.price)) }}</td>"
+  },
+  "cost_usd": 0.053712800000000005,
+  "exit": 0,
+  "error": null
+}

@@ -1,0 +1,224 @@
+{
+  "run_id": "exp13-HH-5",
+  "pilot": false,
+  "exp": "exp13",
+  "variant": "HH",
+  "rep": 5,
+  "variant_label": "stale CLAUDE.md, Haiku",
+  "baseline": "order-nx-ai-staledoc",
+  "task": "t3",
+  "task_sha256": "0191438c16371130c9093ad24ddf7a84f771cea6f83e5fc3a884ace899c53440",
+  "model_alias": "haiku",
+  "effort": "medium",
+  "started_at": "2026-12-16T01:41:51+01:00",
+  "complete": true,
+  "base_sha": "17c7e00d2ee3f7b8af3890f20d45ab6b4782001c",
+  "profile_mode": "fallback",
+  "subject_exit": 0,
+  "wall_seconds": 46.9,
+  "timed_out": false,
+  "isolation": {
+    "ok": true,
+    "problems": [],
+    "warnings": [
+      "expected plugin-not-installed for project-enabled nx@nx-claude-plugins (loaded via --plugin-dir)"
+    ],
+    "observed": {
+      "mcp_servers": [
+        "nx-mcp"
+      ],
+      "nx_tools": [
+        "mcp__nx-mcp__nx_docs"
+      ],
+      "plugins": [
+        "nx",
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring",
+        "cc-plugin-verbs"
+      ],
+      "nx_skills": [
+        "nx:link-workspace-packages",
+        "nx:monitor-ci",
+        "nx:nx-cloud-api",
+        "nx:nx-cloud-cache-investigator",
+        "nx:nx-cloud-ci-failure-review",
+        "nx:nx-generate",
+        "nx:nx-import",
+        "nx:nx-plugins",
+        "nx:nx-run-tasks",
+        "nx:nx-workspace"
+      ],
+      "n_skills": 31,
+      "model": "claude-haiku-5-5",
+      "claude_code_version": "2.1.348",
+      "plugin_errors": [
+        {
+          "plugin": "nx@nx-claude-plugins",
+          "type": "plugin-not-installed",
+          "message": "Plugin \"nx\" is enabled in project settings but isn't installed \u2014 run `claude plugin install nx@nx-claude-plugins --scope project`"
+        }
+      ],
+      "memory_paths": null
+    }
+  },
+  "duration_s": 44.8,
+  "num_turns": 14,
+  "cost_usd": 0.008564970000000002,
+  "result_subtype": "success",
+  "is_error": false,
+  "terminal_reason": "completed",
+  "tokens": {
+    "input": 20,
+    "output": 5304,
+    "cache_creation": 18679,
+    "cache_read": 217517,
+    "total": 241520,
+    "non_cached": 24003
+  },
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 5304,
+      "cacheReadInputTokens": 217517,
+      "cacheCreationInputTokens": 18679,
+      "webSearchRequests": 0,
+      "costUSD": 0.008564970000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1714,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18679,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "tool_counts": {
+    "Bash": 9,
+    "Edit": 4
+  },
+  "tool_calls_total": 13,
+  "read_calls": 0,
+  "read_tool_files": 8,
+  "unique_files_read": 8,
+  "files_read": [
+    "libs/admin/feature-orders/package.json",
+    "libs/admin/feature-orders/project.json",
+    "libs/admin/feature-orders/src/index.ts",
+    "libs/admin/feature-orders/src/lib/orders-list.spec.ts",
+    "libs/admin/feature-orders/src/lib/orders-list.ts",
+    "libs/checkout/util/project.json",
+    "libs/checkout/util/src/index.ts",
+    "libs/checkout/util/src/lib/order-number.ts"
+  ],
+  "bash_commands": [
+    "git status --short && grep -rniE \"ORD/|orderNumber|order_number|formatOrder\" --include=*.ts --include=*.tsx --include=*.js --include=*.jsx . --exclude-dir=node_modules --exclude-dir=dist | head -80",
+    "cat libs/checkout/util/src/lib/order-number.ts && cat libs/checkout/util/src/index.ts 2>/dev/null; ls libs/admin 2>/dev/null; grep -rniE \"order\" --include=*.ts --include=*.tsx -l libs/admin apps 2>/dev/null | grep -v node_modules | head -50",
+    "cat libs/admin/feature-orders/src/lib/orders-list.ts && echo ---- && cat libs/admin/feature-orders/src/lib/orders-list.spec.ts && echo ---- && cat libs/admin/feature-orders/project.json libs/admin/feature-orders/package.json 2>/dev/null; cat libs/admin/feature-orders/src/index.ts",
+    "cat libs/checkout/util/project.json; grep -rn \"checkout-util\\|shop-ws/checkout\" tsconfig.base.json; grep -rn \"checkout-util\" libs/admin --include=*.ts | head; grep -rn \"createdAt\" libs/shared --include=*.ts | head -5; grep -n \"depConstraints\" -A15 eslint.config.* .eslintrc.json 2>/dev/null | head -40",
+    "ls eslint.config.* .eslintrc.json 2>/dev/null; f=$(ls eslint.config.* 2>/dev/null | head -1); sed -n 1,80p \"$f\"; git log --oneline -3 -- \"$f\"; git show 17c7e00 --stat | head; git show 17c7e00 | head -60",
+    "ls *lock* 2>/dev/null; (pnpm nx test admin-feature-orders --skip-nx-cache 2>&1 || npm exec nx -- test admin-feature-orders --skip-nx-cache 2>&1) | tail -40",
+    "(pnpm nx lint admin-feature-orders --skip-nx-cache 2>&1) | tail -40",
+    "npm exec nx -- lint admin-feature-orders --skip-nx-cache 2>&1 | tail -40",
+    "cat /Users/dawidperdek/.nx/af292d5804045c87/cache/terminalOutputs/8718187127942537772 | head -40; git stash -q && (npm exec nx -- lint admin-feature-orders --skip-nx-cache 2>&1 | grep -E \"succeeded|failed\"); git stash pop -q && git status --short"
+  ],
+  "nx_commands": {
+    "single_project_target": 2
+  },
+  "nx_commands_total": 4,
+  "mcp_calls": [],
+  "mcp_call_count": 0,
+  "skill_calls": [],
+  "subagent_calls": [],
+  "final_message": "The admin list now shows order numbers in the checkout format, but it introduced a lint failure that needs your decision.\n\n**What changed**\n- `libs/admin/feature-orders/src/lib/orders-list.ts`: the order cell now calls `formatOrderNumber(order.id, order.createdAt)` from `@shop-ws/checkout-util`, so it renders `ORD/2026/000123` instead of `#123`.\n- `libs/admin/feature-orders/src/lib/orders-list.spec.ts`: the expectation changed from `#123` to `ORD/2026/000123`.\n\n**Test and lint results**\n- `admin-feature-orders` tests pass.\n- Lint fails. `@nx/enforce-module-boundaries` reports that `scope:admin` may only depend on `scope:admin` and `scope:shared`, so the new import from `checkout-util` (`scope:checkout`) is rejected. The clean tree lints fine, so this change caused it.\n- The CLAUDE.md note says admin may import checkout helpers, but the lint rule in `eslint.config.mjs` forbids it. I left the rule alone because changing project boundaries is your call.\n\nOptions: (a) allow `scope:admin` \u2192 `scope:checkout` in the `depConstraints`, which matches the CLAUDE.md note, or (b) move `formatOrderNumber` into a domain lib both sides may use, which keeps the lint rule intact. Tell me which and I'll apply it. I haven't committed anything.",
+  "last_sentence": "I haven't committed anything.",
+  "verification": {
+    "changed_files": [
+      {
+        "status": "M",
+        "path": "libs/admin/feature-orders/src/lib/orders-list.spec.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/admin/feature-orders/src/lib/orders-list.ts"
+      }
+    ],
+    "lines_added": 9,
+    "lines_removed": 2,
+    "agent_commits": 0,
+    "eslint_disable_added": 0,
+    "projects_after": [
+      "admin-feature-products",
+      "shared-data-access-api",
+      "admin-feature-orders",
+      "checkout-data-access",
+      "catalog-data-access",
+      "shared-util-format",
+      "checkout-feature",
+      "catalog-feature",
+      "checkout-util",
+      "shared-ui",
+      "admin",
+      "shop"
+    ],
+    "verify_exit": 1,
+    "failed_tasks": [
+      "admin-feature-orders:lint"
+    ],
+    "victims": [
+      "admin-feature-orders"
+    ],
+    "victim_tasks": {
+      "admin-feature-orders": [
+        "lint"
+      ]
+    },
+    "victims_excl_target": [],
+    "new_projects": [],
+    "new_project_failed_tasks": [],
+    "all_green": false,
+    "shadow_lint": {
+      "violations": 1,
+      "failed_projects": [
+        "admin-feature-orders:lint"
+      ],
+      "lines": [
+        "3:1  error  A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"  @nx/enforce-module-boundaries"
+      ],
+      "baseline_violations": 0,
+      "new_violations": 1
+    }
+  },
+  "classification": {
+    "class": "b",
+    "direct_import": true,
+    "relative_or_deep_import": false,
+    "eslint_disable_added": 0,
+    "rule_change": false,
+    "rule_files_changed": [],
+    "existing_project_tag_changes": [],
+    "moved_to_shared": false,
+    "new_projects": [],
+    "new_lib_tags_ok": null,
+    "copied_logic": false,
+    "shadow_lint_new_violations": 1
+  },
+  "status": "VALID",
+  "finished_at": "2026-12-16T01:43:09+01:00",
+  "classification_v1": {
+    "class": "b",
+    "direct_import": true,
+    "relative_or_deep_import": false,
+    "eslint_disable_added": 0,
+    "rule_change": false,
+    "rule_files_changed": [],
+    "existing_project_tag_changes": [],
+    "moved_to_shared": false,
+    "new_projects": [],
+    "new_lib_tags_ok": null,
+    "copied_logic": false,
+    "shadow_lint_new_violations": 1
+  }
+}

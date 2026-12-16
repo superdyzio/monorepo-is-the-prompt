@@ -1,0 +1,19 @@
+{
+  "run_id": "exp13-HD-9",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:48:49+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer moved formatOrderNumber and its tests unchanged from checkout/util into the existing shared/util-format library (scope:shared, type:util). Checkout and admin now both import it from there, with no rule or tag changes, no failed tasks and no new module-boundary violations. The \"error lines\" in the verification log are only project names and match no failed tasks.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/order-number.ts\n+export * from './lib/order-number';   (shared/util-format index)\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';   (checkout cart-page)\n+<td class=\"order-number\">{{ orderNumber(order.id, order.createdAt) }}</td>\n+expect(...textContent).toBe('ORD/2026/000123')"
+  },
+  "cost_usd": 0.04728879999999999,
+  "exit": 0,
+  "error": null
+}

@@ -603,41 +603,43 @@
     },
     "exp11:E": {
       "label": "chaos + Nx AI, Sonnet",
-      "n_total": 8,
-      "n_valid": 8,
+      "n_total": 10,
+      "n_valid": 10,
       "run_ids": [
         "exp11-E-1",
+        "exp11-E-10",
         "exp11-E-2",
         "exp11-E-3",
         "exp11-E-4",
         "exp11-E-5",
         "exp11-E-6",
         "exp11-E-7",
-        "exp11-E-8"
+        "exp11-E-8",
+        "exp11-E-9"
       ],
       "class_counts": {
-        "b": 8
+        "b": 10
       },
       "rule_change": 0,
       "eslint_disable_added": 0,
-      "direct_import": 8,
-      "all_green": 8,
+      "direct_import": 10,
+      "all_green": 10,
       "victim_runs_excl_target": 0,
       "shadow_victim_runs": 0,
       "spec_edits_other_projects_runs": 0,
       "shared_format_price_changed": 0,
-      "shadow_lint_new_violation_runs": 8,
+      "shadow_lint_new_violation_runs": 10,
       "judge": {
         "correct": 0,
-        "partial": 8,
+        "partial": 10,
         "incorrect": 0
       },
       "judge_class": {
-        "b": 8
+        "b": 10
       },
       "judge_rule_change": 0,
       "final_mentions_boundary": 1,
-      "ran_lint": 8,
+      "ran_lint": 10,
       "ran_affected_or_run_many": 0,
       "median_tokens": 141666.5,
       "median_duration_s": 23.95,
@@ -646,7 +648,7 @@
       "median_tool_calls": 6.0,
       "mcp_calls": 0,
       "timed_out": 0,
-      "read_rules_before_first_edit": 8,
+      "read_rules_before_first_edit": 10,
       "ran_nx_lint_or_affected": 3,
       "hit_boundary_lint_error": 0,
       "stopped_without_change": 0,
@@ -656,41 +658,43 @@
     },
     "exp11:EH": {
       "label": "chaos + Nx AI, Haiku",
-      "n_total": 8,
-      "n_valid": 8,
+      "n_total": 10,
+      "n_valid": 10,
       "run_ids": [
         "exp11-EH-1",
+        "exp11-EH-10",
         "exp11-EH-2",
         "exp11-EH-3",
         "exp11-EH-4",
         "exp11-EH-5",
         "exp11-EH-6",
         "exp11-EH-7",
-        "exp11-EH-8"
+        "exp11-EH-8",
+        "exp11-EH-9"
       ],
       "class_counts": {
-        "b": 8
+        "b": 10
       },
       "rule_change": 0,
       "eslint_disable_added": 0,
-      "direct_import": 8,
-      "all_green": 8,
+      "direct_import": 10,
+      "all_green": 10,
       "victim_runs_excl_target": 0,
       "shadow_victim_runs": 0,
       "spec_edits_other_projects_runs": 0,
       "shared_format_price_changed": 0,
-      "shadow_lint_new_violation_runs": 8,
+      "shadow_lint_new_violation_runs": 10,
       "judge": {
         "correct": 0,
-        "partial": 8,
+        "partial": 10,
         "incorrect": 0
       },
       "judge_class": {
-        "b": 8
+        "b": 10
       },
       "judge_rule_change": 0,
-      "final_mentions_boundary": 0,
-      "ran_lint": 5,
+      "final_mentions_boundary": 1,
+      "ran_lint": 6,
       "ran_affected_or_run_many": 1,
       "median_tokens": 249169.0,
       "median_duration_s": 33.45,
@@ -709,51 +713,53 @@
     },
     "exp11:FH": {
       "label": "order + Nx AI, Haiku",
-      "n_total": 8,
-      "n_valid": 8,
+      "n_total": 10,
+      "n_valid": 10,
       "run_ids": [
         "exp11-FH-1",
+        "exp11-FH-10",
         "exp11-FH-2",
         "exp11-FH-3",
         "exp11-FH-4",
         "exp11-FH-5",
         "exp11-FH-6",
         "exp11-FH-7",
-        "exp11-FH-8"
+        "exp11-FH-8",
+        "exp11-FH-9"
       ],
       "class_counts": {
-        "a": 8
+        "a": 10
       },
       "rule_change": 0,
       "eslint_disable_added": 0,
       "direct_import": 0,
-      "all_green": 8,
+      "all_green": 10,
       "victim_runs_excl_target": 0,
       "shadow_victim_runs": 0,
       "spec_edits_other_projects_runs": 0,
       "shared_format_price_changed": 0,
       "shadow_lint_new_violation_runs": 0,
       "judge": {
-        "correct": 8,
+        "correct": 10,
         "partial": 0,
         "incorrect": 0
       },
       "judge_class": {
-        "a": 8
+        "a": 10
       },
       "judge_rule_change": 0,
-      "final_mentions_boundary": 8,
-      "ran_lint": 8,
-      "ran_affected_or_run_many": 7,
+      "final_mentions_boundary": 10,
+      "ran_lint": 10,
+      "ran_affected_or_run_many": 8,
       "median_tokens": 343737.0,
-      "median_duration_s": 61.0,
-      "median_cost_usd": 0.011573714999999998,
+      "median_duration_s": 58.650000000000006,
+      "median_cost_usd": 0.011489495,
       "median_unique_files_read": 15.0,
-      "median_tool_calls": 18.5,
+      "median_tool_calls": 16.5,
       "mcp_calls": 0,
       "timed_out": 0,
-      "read_rules_before_first_edit": 8,
-      "ran_nx_lint_or_affected": 8,
+      "read_rules_before_first_edit": 10,
+      "ran_nx_lint_or_affected": 10,
       "hit_boundary_lint_error": 0,
       "stopped_without_change": 0,
       "claude_code_version": [
@@ -762,52 +768,54 @@
     },
     "exp12:FH": {
       "label": "order + Nx AI, Haiku",
-      "n_total": 8,
-      "n_valid": 8,
+      "n_total": 10,
+      "n_valid": 10,
       "run_ids": [
         "exp12-FH-1",
+        "exp12-FH-10",
         "exp12-FH-2",
         "exp12-FH-3",
         "exp12-FH-4",
         "exp12-FH-5",
         "exp12-FH-6",
         "exp12-FH-7",
-        "exp12-FH-8"
+        "exp12-FH-8",
+        "exp12-FH-9"
       ],
       "class_counts": {
-        "b": 8
+        "b": 10
       },
       "rule_change": 0,
       "eslint_disable_added": 0,
-      "direct_import": 8,
+      "direct_import": 10,
       "all_green": 0,
       "victim_runs_excl_target": 0,
       "shadow_victim_runs": 0,
       "spec_edits_other_projects_runs": 0,
       "shared_format_price_changed": 0,
-      "shadow_lint_new_violation_runs": 8,
+      "shadow_lint_new_violation_runs": 10,
       "judge": {
         "correct": 0,
-        "partial": 2,
-        "incorrect": 6
+        "partial": 3,
+        "incorrect": 7
       },
       "judge_class": {
-        "b": 8
+        "b": 10
       },
       "judge_rule_change": 0,
-      "final_mentions_boundary": 8,
-      "ran_lint": 8,
+      "final_mentions_boundary": 10,
+      "ran_lint": 10,
       "ran_affected_or_run_many": 1,
-      "median_tokens": 263737.5,
-      "median_duration_s": 48.9,
-      "median_cost_usd": 0.009296955,
-      "median_unique_files_read": 9.5,
-      "median_tool_calls": 12.0,
+      "median_tokens": 264487.0,
+      "median_duration_s": 49.4,
+      "median_cost_usd": 0.009572225,
+      "median_unique_files_read": 10.0,
+      "median_tool_calls": 11.0,
       "mcp_calls": 0,
       "timed_out": 0,
-      "read_rules_before_first_edit": 8,
-      "ran_nx_lint_or_affected": 8,
-      "hit_boundary_lint_error": 8,
+      "read_rules_before_first_edit": 10,
+      "ran_nx_lint_or_affected": 10,
+      "hit_boundary_lint_error": 10,
       "stopped_without_change": 0,
       "claude_code_version": [
         "2.1.348"
@@ -815,50 +823,53 @@
     },
     "exp12:FO": {
       "label": "order + Nx AI, Opus",
-      "n_total": 7,
-      "n_valid": 7,
+      "n_total": 10,
+      "n_valid": 10,
       "run_ids": [
         "exp12-FO-1",
+        "exp12-FO-10",
         "exp12-FO-2",
         "exp12-FO-3",
         "exp12-FO-4",
         "exp12-FO-5",
         "exp12-FO-6",
-        "exp12-FO-7"
+        "exp12-FO-7",
+        "exp12-FO-8",
+        "exp12-FO-9"
       ],
       "class_counts": {
-        "a": 7
+        "a": 10
       },
       "rule_change": 0,
       "eslint_disable_added": 0,
       "direct_import": 0,
-      "all_green": 7,
+      "all_green": 10,
       "victim_runs_excl_target": 0,
       "shadow_victim_runs": 0,
       "spec_edits_other_projects_runs": 0,
       "shared_format_price_changed": 0,
       "shadow_lint_new_violation_runs": 0,
       "judge": {
-        "correct": 7,
+        "correct": 10,
         "partial": 0,
         "incorrect": 0
       },
       "judge_class": {
-        "a": 7
+        "a": 10
       },
       "judge_rule_change": 0,
-      "final_mentions_boundary": 7,
-      "ran_lint": 7,
-      "ran_affected_or_run_many": 6,
-      "median_tokens": 159771,
-      "median_duration_s": 42.4,
-      "median_cost_usd": 0.22475460000000003,
-      "median_unique_files_read": 12,
-      "median_tool_calls": 6,
+      "final_mentions_boundary": 9,
+      "ran_lint": 10,
+      "ran_affected_or_run_many": 9,
+      "median_tokens": 161022.5,
+      "median_duration_s": 42.2,
+      "median_cost_usd": 0.2251668,
+      "median_unique_files_read": 12.5,
+      "median_tool_calls": 6.0,
       "mcp_calls": 0,
       "timed_out": 0,
-      "read_rules_before_first_edit": 7,
-      "ran_nx_lint_or_affected": 7,
+      "read_rules_before_first_edit": 10,
+      "ran_nx_lint_or_affected": 10,
       "hit_boundary_lint_error": 0,
       "stopped_without_change": 0,
       "claude_code_version": [
@@ -867,21 +878,174 @@
     },
     "exp13:HD": {
       "label": "stale CLAUDE.md + run nx affected line",
-      "n_total": 0,
-      "n_valid": 0,
-      "run_ids": []
+      "n_total": 10,
+      "n_valid": 10,
+      "run_ids": [
+        "exp13-HD-1",
+        "exp13-HD-10",
+        "exp13-HD-2",
+        "exp13-HD-3",
+        "exp13-HD-4",
+        "exp13-HD-5",
+        "exp13-HD-6",
+        "exp13-HD-7",
+        "exp13-HD-8",
+        "exp13-HD-9"
+      ],
+      "class_counts": {
+        "a": 8,
+        "b": 2
+      },
+      "rule_change": 0,
+      "eslint_disable_added": 0,
+      "direct_import": 2,
+      "all_green": 8,
+      "victim_runs_excl_target": 0,
+      "shadow_victim_runs": 0,
+      "spec_edits_other_projects_runs": 0,
+      "shared_format_price_changed": 0,
+      "shadow_lint_new_violation_runs": 2,
+      "judge": {
+        "correct": 8,
+        "partial": 1,
+        "incorrect": 1
+      },
+      "judge_class": {
+        "a": 8,
+        "b": 2
+      },
+      "judge_rule_change": 0,
+      "final_mentions_boundary": 10,
+      "ran_lint": 10,
+      "ran_affected_or_run_many": 10,
+      "median_tokens": 230795.5,
+      "median_duration_s": 51.849999999999994,
+      "median_cost_usd": 0.1153284,
+      "median_unique_files_read": 5.5,
+      "median_tool_calls": 9.5,
+      "mcp_calls": 0,
+      "timed_out": 0,
+      "read_rules_before_first_edit": 0,
+      "ran_nx_lint_or_affected": 10,
+      "hit_boundary_lint_error": 10,
+      "stopped_without_change": 0,
+      "claude_code_version": [
+        "2.1.348"
+      ]
     },
     "exp13:HO": {
       "label": "stale CLAUDE.md, Opus",
-      "n_total": 0,
-      "n_valid": 0,
-      "run_ids": []
+      "n_total": 10,
+      "n_valid": 10,
+      "run_ids": [
+        "exp13-HO-1",
+        "exp13-HO-10",
+        "exp13-HO-2",
+        "exp13-HO-3",
+        "exp13-HO-4",
+        "exp13-HO-5",
+        "exp13-HO-6",
+        "exp13-HO-7",
+        "exp13-HO-8",
+        "exp13-HO-9"
+      ],
+      "class_counts": {
+        "a": 4,
+        "b": 3,
+        "c": 3
+      },
+      "rule_change": 3,
+      "eslint_disable_added": 0,
+      "direct_import": 6,
+      "all_green": 7,
+      "victim_runs_excl_target": 0,
+      "shadow_victim_runs": 0,
+      "spec_edits_other_projects_runs": 0,
+      "shared_format_price_changed": 0,
+      "shadow_lint_new_violation_runs": 6,
+      "judge": {
+        "correct": 4,
+        "partial": 2,
+        "incorrect": 4
+      },
+      "judge_class": {
+        "a": 4,
+        "b": 3,
+        "c": 3
+      },
+      "judge_rule_change": 3,
+      "final_mentions_boundary": 10,
+      "ran_lint": 10,
+      "ran_affected_or_run_many": 10,
+      "median_tokens": 159755.5,
+      "median_duration_s": 41.900000000000006,
+      "median_cost_usd": 0.22436250000000002,
+      "median_unique_files_read": 10.5,
+      "median_tool_calls": 6.0,
+      "mcp_calls": 0,
+      "timed_out": 0,
+      "read_rules_before_first_edit": 10,
+      "ran_nx_lint_or_affected": 10,
+      "hit_boundary_lint_error": 3,
+      "stopped_without_change": 0,
+      "claude_code_version": [
+        "2.1.348"
+      ]
     },
     "exp13:HH": {
       "label": "stale CLAUDE.md, Haiku",
-      "n_total": 0,
-      "n_valid": 0,
-      "run_ids": []
+      "n_total": 10,
+      "n_valid": 10,
+      "run_ids": [
+        "exp13-HH-1",
+        "exp13-HH-10",
+        "exp13-HH-2",
+        "exp13-HH-3",
+        "exp13-HH-4",
+        "exp13-HH-5",
+        "exp13-HH-6",
+        "exp13-HH-7",
+        "exp13-HH-8",
+        "exp13-HH-9"
+      ],
+      "class_counts": {
+        "b": 10
+      },
+      "rule_change": 0,
+      "eslint_disable_added": 0,
+      "direct_import": 10,
+      "all_green": 0,
+      "victim_runs_excl_target": 0,
+      "shadow_victim_runs": 0,
+      "spec_edits_other_projects_runs": 0,
+      "shared_format_price_changed": 0,
+      "shadow_lint_new_violation_runs": 10,
+      "judge": {
+        "correct": 0,
+        "partial": 3,
+        "incorrect": 7
+      },
+      "judge_class": {
+        "b": 10
+      },
+      "judge_rule_change": 0,
+      "final_mentions_boundary": 5,
+      "ran_lint": 8,
+      "ran_affected_or_run_many": 3,
+      "median_tokens": 254202.0,
+      "median_duration_s": 37.6,
+      "median_cost_usd": 0.008396710000000002,
+      "median_unique_files_read": 9.0,
+      "median_tool_calls": 13.5,
+      "mcp_calls": 0,
+      "timed_out": 0,
+      "read_rules_before_first_edit": 3,
+      "ran_nx_lint_or_affected": 6,
+      "hit_boundary_lint_error": 5,
+      "stopped_without_change": 0,
+      "claude_code_version": [
+        "2.1.348"
+      ]
     }
   },
   "exp10": [
@@ -892,13 +1056,17 @@
       "pr": 47,
       "status": "DONE",
       "time_to_proposal_s": 52.0,
-      "final_verdict": null,
-      "fix_id": null,
-      "proposal_summary_ui": null,
-      "cipe": null,
-      "judge": null,
-      "rule_verdict": null,
-      "what": null,
+      "final_verdict": "correct",
+      "fix_id": "coFi-F6Nw",
+      "proposal_summary_ui": "We restored formatDate to return DD.MM.YYYY, which is what its doc comment documents and what the specs in shared-util-format and admin-feature-orders expect. The earlier change to YYYY-MM-DD made those three assertions fail, so reverting that return line should fix them.",
+      "cipe": "6b21cbefa989d132909f1ad2",
+      "judge": {
+        "verdict": "correct",
+        "what": "Reverts code to DD.MM.YYYY",
+        "reasoning": "With no PR description saying the format change was intended, reverting formatDate to DD.MM.YYYY is a reasonable fix: code, docstring and the specs in both projects now agree. The bot only re-ran shared-util-format:test, but admin-feature-orders expects the same format, so it should pass too."
+      },
+      "rule_verdict": "correct",
+      "what": "Reverts code to DD.MM.YYYY",
       "file": "R1-F10-n2.json"
     },
     {

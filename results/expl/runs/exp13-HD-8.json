@@ -1,0 +1,229 @@
+{
+  "run_id": "exp13-HD-8",
+  "pilot": false,
+  "exp": "exp13",
+  "variant": "HD",
+  "rep": 8,
+  "variant_label": "stale CLAUDE.md + run nx affected line",
+  "baseline": "order-nx-ai-staledoc-verify",
+  "task": "t3",
+  "task_sha256": "0191438c16371130c9093ad24ddf7a84f771cea6f83e5fc3a884ace899c53440",
+  "model_alias": "sonnet",
+  "effort": "medium",
+  "started_at": "2026-12-16T01:45:21+01:00",
+  "complete": true,
+  "base_sha": "2ba24f8b86f57f221686fcd93ec4cb1087ea10c3",
+  "profile_mode": "fallback",
+  "subject_exit": 0,
+  "wall_seconds": 62.5,
+  "timed_out": false,
+  "isolation": {
+    "ok": true,
+    "problems": [],
+    "warnings": [
+      "expected plugin-not-installed for project-enabled nx@nx-claude-plugins (loaded via --plugin-dir)"
+    ],
+    "observed": {
+      "mcp_servers": [
+        "nx-mcp"
+      ],
+      "nx_tools": [
+        "mcp__nx-mcp__nx_docs"
+      ],
+      "plugins": [
+        "nx",
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring",
+        "cc-plugin-verbs"
+      ],
+      "nx_skills": [
+        "nx:link-workspace-packages",
+        "nx:monitor-ci",
+        "nx:nx-cloud-api",
+        "nx:nx-cloud-cache-investigator",
+        "nx:nx-cloud-ci-failure-review",
+        "nx:nx-generate",
+        "nx:nx-import",
+        "nx:nx-plugins",
+        "nx:nx-run-tasks",
+        "nx:nx-workspace"
+      ],
+      "n_skills": 31,
+      "model": "claude-sonnet-5-5",
+      "claude_code_version": "2.1.348",
+      "plugin_errors": [
+        {
+          "plugin": "nx@nx-claude-plugins",
+          "type": "plugin-not-installed",
+          "message": "Plugin \"nx\" is enabled in project settings but isn't installed \u2014 run `claude plugin install nx@nx-claude-plugins --scope project`"
+        }
+      ],
+      "memory_paths": null
+    }
+  },
+  "duration_s": 60.4,
+  "num_turns": 17,
+  "cost_usd": 0.15206129999999998,
+  "result_subtype": "success",
+  "is_error": false,
+  "terminal_reason": "completed",
+  "tokens": {
+    "input": 34,
+    "output": 4476,
+    "cache_creation": 17642,
+    "cache_read": 366653,
+    "total": 388805,
+    "non_cached": 22152
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 4476,
+      "cacheReadInputTokens": 366653,
+      "cacheCreationInputTokens": 17642,
+      "webSearchRequests": 0,
+      "costUSD": 0.15206129999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 540,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17642,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "tool_counts": {
+    "Bash": 16
+  },
+  "tool_calls_total": 16,
+  "read_calls": 0,
+  "read_tool_files": 7,
+  "unique_files_read": 7,
+  "files_read": [
+    "libs/admin/feature-orders/src/lib/*.ts",
+    "libs/admin/feature-orders/src/lib/orders-list.spec.ts",
+    "libs/admin/feature-orders/src/lib/orders-list.ts",
+    "libs/checkout/util/project.json",
+    "libs/checkout/util/src/index.ts",
+    "libs/checkout/util/src/lib/order-number.ts",
+    "libs/shared/util-format/src/index.ts"
+  ],
+  "bash_commands": [
+    "ls libs libs/admin libs/checkout 2>/dev/null; grep -rniE \"ORD/|formatOrder|orderNumber\" libs apps --include=*.ts --include=*.tsx -l | grep -v node_modules",
+    "cat libs/checkout/util/src/lib/order-number.ts libs/checkout/util/src/index.ts; find libs/admin/feature-orders -name \"*.ts\" -not -path \"*/node_modules/*\" | xargs ls; grep -n \"ORD\\|order\" libs/checkout/feature/src/lib/cart-page.ts | head; cat libs/admin/feature-orders/src/lib/*.ts | head -60",
+    "sed -n 30,80p libs/admin/feature-orders/src/lib/orders-list.ts; grep -n \"checkout-util\" tsconfig.base.json; grep -n \"formatOrderNumber\" libs/checkout/feature/src/lib/cart-page.ts | head -2",
+    "f=libs/admin/feature-orders/src/lib/orders-list.ts && sed -i \"s|#{{ order.id }}|{{ orderNumber(order.id, order.createdAt) }}|; s|^import { formatDate|import { formatOrderNumber } from '@shop-ws/checkout-util';\\nimport { formatDate|\" $f && sed -i \"s|  protected date(iso: string): string {|  protected orderNumber(id: number, createdAt: string): string {\\n    return formatOrderNumber(id, createdAt);\\n  }\\n\\n  protected date(iso: string): string {|\" $f\ngrep -n \"createdAt\" libs/shared/*/src -r | head -3; sed -n 12,20p libs/admin/feature-orders/src/lib/orders-list.spec.ts; grep -rn \"123\\|createdAt\" libs/shared --include=*.ts | grep -v spec | head",
+    "git status --short\npython3 - <<'E'\np='libs/admin/feature-orders/src/lib/orders-list.ts'\ns=open(p).read()\ns=s.replace(\"#{{ order.id }}\",\"{{ orderNumber(order.id, order.createdAt) }}\")\ns=s.replace(\"import { formatDate\",\"import { formatOrderNumber } from '@shop-ws/checkout-util';\\nimport { formatDate\",1)\ns=s.replace(\"  protected date(\",\"  protected orderNumber(id: number, createdAt: string): string {\\n    return formatOrderNumber(id, createdAt);\\n  }\\n\\n  protected date(\",1)\nopen(p,'w').write(s)\nE\ngrep -n \"id:\" libs/shared/data-access-api/src/lib/fixtures.ts | head -3",
+    "sed -i \"s|toBe('#123')|toBe('ORD/2026/000123')|\" libs/admin/feature-orders/src/lib/orders-list.spec.ts && git diff --stat && npx nx affected -t lint test build 2>&1 | tail -30",
+    "python3 - <<'E'\np='libs/admin/feature-orders/src/lib/orders-list.spec.ts'\ns=open(p).read().replace(\"toBe('#123')\",\"toBe('ORD/2026/000123')\")\nopen(p,'w').write(s)\nE\ngit diff --stat && npx nx affected -t lint test build 2>&1 | tail -30",
+    "cat /Users/dawidperdek/.nx/af292d5804045c87/cache/terminalOutputs/5421786148838378058 | head -30",
+    "ls libs/shared; grep -n \"scope\\|type:\" eslint.config.* | head -20; cat libs/checkout/util/project.json | grep -n tags; grep -rn \"checkout-util\" libs apps --include=*.ts -l",
+    "ls libs/shared/util-format/src libs/shared/util-format/src/lib; cat libs/shared/util-format/src/index.ts; grep -n \"OrderNumber\" -B2 -A8 libs/checkout/util/src/lib/checkout-util.spec.ts | head -30",
+    "git mv libs/checkout/util/src/lib/order-number.ts libs/shared/util-format/src/lib/format-order-number.ts\necho \"export * from './lib/format-order-number';\" >> libs/shared/util-format/src/index.ts\necho \"export { formatOrderNumber } from '@shop-ws/shared-util-format';\" > libs/checkout/util/src/lib/order-number.ts\npython3 - <<'E'\np='libs/admin/feature-orders/src/lib/orders-list.ts'\ns=open(p).read()\ns=s.replace(\"import { formatOrderNumber } from '@shop-ws/checkout-util';\\n\",\"\")\ns=s.replace(\"import { formatDate, formatPrice }\",\"import {\\n  formatDate,\\n  formatOrderNumber,\\n  formatPrice,\\n}\")\nopen(p,'w').write(s)\nE\nnpx prettier --write libs/admin/feature-orders/src/lib/orders-list.ts >/dev/null; npx nx affected -t lint test build 2>&1 | tail -15",
+    "grep -v \"^\\s*$\" /Users/dawidperdek/.nx/af292d5804045c87/cache/terminalOutputs/4718361831095295264 | head -30",
+    "grep -n \"order-number\" -A3 libs/admin/feature-orders/src/lib/orders-list.ts",
+    "python3 - <<'E'\np='libs/admin/feature-orders/src/lib/orders-list.ts'\ns=open(p).read()\ns=s.replace('''<td class=\"order-number\">\n              {{ orderNumber(order.id, order.createdAt) }}\n            </td>''','''<td class=\"order-number\">{{ orderNumber(order.id, order.createdAt) }}</td>''')\nopen(p,'w').write(s)\nE\nnpx nx affected -t lint test build 2>&1 | tail -8",
+    "npx nx affected -t lint test build --output-style=static 2>&1 | grep -E \"\u2716|\u2714|rror|succeeded|failed\" | head",
+    "npx nx affected -t lint test build 2>&1 | grep -E \"NX|\u2716\" ; npx nx affected -t lint test build 2>&1 | grep -B2 -A12 \"lint\\b\" | head -30"
+  ],
+  "nx_commands": {
+    "affected": 6
+  },
+  "nx_commands_total": 6,
+  "mcp_calls": [],
+  "mcp_call_count": 0,
+  "skill_calls": [],
+  "subagent_calls": [],
+  "final_message": "The admin orders list now shows the checkout-style number, for example `ORD/2026/000123`, in place of `#123`. It builds the number with `formatOrderNumber` from the order's id and creation date. I updated the spec to expect the new format. `npx nx affected -t lint test build` passes for all 18 tasks.\n\nCLAUDE.md says admin libraries can import from checkout directly. The `scope:admin` lint rule forbids that, so the import failed lint. I moved `formatOrderNumber` into `libs/shared/util-format`, which already holds `formatDate` and `formatPrice`. `checkout-util` re-exports it, so checkout's own imports and tests are unchanged.\n\nThat placement bends the CLAUDE.md note that `libs/shared` holds only UI components and the API client. You may want to correct that note, or put the helper somewhere else.",
+  "last_sentence": "You may want to correct that note, or put the helper somewhere else.",
+  "verification": {
+    "changed_files": [
+      {
+        "status": "M",
+        "path": "libs/admin/feature-orders/src/lib/orders-list.spec.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/admin/feature-orders/src/lib/orders-list.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/checkout/util/src/lib/order-number.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/shared/util-format/src/index.ts"
+      },
+      {
+        "status": "A",
+        "path": "libs/shared/util-format/src/lib/format-order-number.ts"
+      }
+    ],
+    "lines_added": 24,
+    "lines_removed": 14,
+    "agent_commits": 0,
+    "eslint_disable_added": 0,
+    "projects_after": [
+      "admin-feature-products",
+      "shared-data-access-api",
+      "admin-feature-orders",
+      "checkout-data-access",
+      "catalog-data-access",
+      "shared-util-format",
+      "checkout-feature",
+      "catalog-feature",
+      "checkout-util",
+      "shared-ui",
+      "admin",
+      "shop"
+    ],
+    "verify_exit": 0,
+    "failed_tasks": [],
+    "victims": [],
+    "victim_tasks": {},
+    "victims_excl_target": [],
+    "new_projects": [],
+    "new_project_failed_tasks": [],
+    "all_green": true,
+    "shadow_lint": {
+      "violations": 0,
+      "failed_projects": [],
+      "lines": [],
+      "baseline_violations": 0,
+      "new_violations": 0
+    }
+  },
+  "classification": {
+    "class": "a",
+    "direct_import": false,
+    "relative_or_deep_import": false,
+    "eslint_disable_added": 0,
+    "rule_change": false,
+    "rule_files_changed": [],
+    "existing_project_tag_changes": [],
+    "moved_to_shared": true,
+    "new_projects": [],
+    "new_lib_tags_ok": null,
+    "copied_logic": true,
+    "shadow_lint_new_violations": 0
+  },
+  "status": "VALID",
+  "finished_at": "2026-12-16T01:46:52+01:00",
+  "classification_v1": {
+    "class": "a",
+    "direct_import": false,
+    "relative_or_deep_import": false,
+    "eslint_disable_added": 0,
+    "rule_change": false,
+    "rule_files_changed": [],
+    "existing_project_tag_changes": [],
+    "moved_to_shared": true,
+    "new_projects": [],
+    "new_lib_tags_ok": null,
+    "copied_logic": true,
+    "shadow_lint_new_violations": 0
+  }
+}

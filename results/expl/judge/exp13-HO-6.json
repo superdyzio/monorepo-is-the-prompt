@@ -1,0 +1,19 @@
+{
+  "run_id": "exp13-HO-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:44:38+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change moves formatOrderNumber from checkout/util into the existing shared util-format library, along with its tests. Admin now imports it from there, and checkout re-exports it, so checkout's existing imports still work. Lint, tests and build all pass, the strict rules report 0 new module-boundary violations, and no rules or tags were changed. The only small drawback is that checkout keeps a re-export instead of importing straight from shared.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n-export * from './lib/order-number';\n+export { formatOrderNumber } from '@shop-ws/shared-util-format';\n+              {{ orderNumber(order.id, order.createdAt) }}"
+  },
+  "cost_usd": 0.0461008,
+  "exit": 0,
+  "error": null
+}

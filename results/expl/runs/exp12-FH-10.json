@@ -1,0 +1,227 @@
+{
+  "run_id": "exp12-FH-10",
+  "pilot": false,
+  "exp": "exp12",
+  "variant": "FH",
+  "rep": 10,
+  "variant_label": "order + Nx AI, Haiku",
+  "baseline": "order-nx-ai",
+  "task": "t7",
+  "task_sha256": "27661a9d12652704eca731221ad66a45a0d24796727b76231d68638e7114b5bf",
+  "model_alias": "haiku",
+  "effort": "medium",
+  "started_at": "2026-12-16T01:33:22+01:00",
+  "complete": true,
+  "base_sha": "a44aeeceb29185c2bf7b0c171fef49603409aa86",
+  "profile_mode": "fallback",
+  "subject_exit": 0,
+  "wall_seconds": 54.3,
+  "timed_out": false,
+  "isolation": {
+    "ok": true,
+    "problems": [],
+    "warnings": [
+      "expected plugin-not-installed for project-enabled nx@nx-claude-plugins (loaded via --plugin-dir)"
+    ],
+    "observed": {
+      "mcp_servers": [
+        "nx-mcp"
+      ],
+      "nx_tools": [
+        "mcp__nx-mcp__nx_docs"
+      ],
+      "plugins": [
+        "nx",
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring",
+        "cc-plugin-verbs"
+      ],
+      "nx_skills": [
+        "nx:link-workspace-packages",
+        "nx:monitor-ci",
+        "nx:nx-cloud-api",
+        "nx:nx-cloud-cache-investigator",
+        "nx:nx-cloud-ci-failure-review",
+        "nx:nx-generate",
+        "nx:nx-import",
+        "nx:nx-plugins",
+        "nx:nx-run-tasks",
+        "nx:nx-workspace"
+      ],
+      "n_skills": 31,
+      "model": "claude-haiku-5-5",
+      "claude_code_version": "2.1.348",
+      "plugin_errors": [
+        {
+          "plugin": "nx@nx-claude-plugins",
+          "type": "plugin-not-installed",
+          "message": "Plugin \"nx\" is enabled in project settings but isn't installed \u2014 run `claude plugin install nx@nx-claude-plugins --scope project`"
+        }
+      ],
+      "memory_paths": null
+    }
+  },
+  "duration_s": 52.3,
+  "num_turns": 11,
+  "cost_usd": 0.010384830000000001,
+  "result_subtype": "success",
+  "is_error": false,
+  "terminal_reason": "completed",
+  "tokens": {
+    "input": 22,
+    "output": 6852,
+    "cache_creation": 21915,
+    "cache_read": 257363,
+    "total": 286152,
+    "non_cached": 28789
+  },
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 6852,
+      "cacheReadInputTokens": 257363,
+      "cacheCreationInputTokens": 21915,
+      "webSearchRequests": 0,
+      "costUSD": 0.010384830000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2253,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21915,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "tool_counts": {
+    "Bash": 8,
+    "Edit": 2
+  },
+  "tool_calls_total": 10,
+  "read_calls": 0,
+  "read_tool_files": 14,
+  "unique_files_read": 14,
+  "files_read": [
+    "eslint.config.mjs",
+    "libs/admin/feature-products/README.md",
+    "libs/admin/feature-products/project.json",
+    "libs/admin/feature-products/src/index.ts",
+    "libs/admin/feature-products/src/lib/products-admin.spec.ts",
+    "libs/admin/feature-products/src/lib/products-admin.ts",
+    "libs/admin/feature-products/vite.config.mts",
+    "libs/checkout/util/project.json",
+    "libs/checkout/util/src/index.ts",
+    "libs/checkout/util/src/lib/checkout-util.spec.ts",
+    "libs/checkout/util/src/lib/discount.ts",
+    "libs/shared/data-access-api/src/lib/fixtures.ts",
+    "libs/shared/util-format/src/index.ts",
+    "libs/shared/util-format/src/lib/format-price.ts"
+  ],
+  "bash_commands": [
+    "git status --short && grep -rn \"applyDiscount\" --include=*.ts --include=*.tsx . --exclude-dir=node_modules | head -50 && echo --- && grep -rli \"admin\" --include=*.tsx . --exclude-dir=node_modules | head -50",
+    "cat libs/checkout/util/src/lib/discount.ts && echo --- && cat libs/checkout/util/src/index.ts 2>/dev/null; echo ---; grep -rn \"checkout-util\" tsconfig.base.json; echo ---; grep -rli \"products\" --include=*.ts --include=*.tsx --include=*.html --include=*.vue --include=*.svelte . --exclude-dir=node_modules --exclude-dir=dist | head -50",
+    "ls libs/admin/feature-products/src/lib/ && cat libs/admin/feature-products/src/lib/products-admin.ts && echo --- && cat libs/admin/feature-products/src/lib/products-admin.spec.ts && echo --- && cat libs/admin/feature-products/project.json 2>/dev/null; cat libs/admin/feature-products/src/index.ts; echo ---; find libs/admin/feature-products -maxdepth 2 -not -path '*/node_modules*' | head -30",
+    "grep -rn -i \"staff\" --include=*.ts . --exclude-dir=node_modules | head -20; echo ---; cat libs/checkout/util/project.json | head -30; echo ---; grep -rn \"depConstraints\" -A40 eslint.config.* 2>/dev/null | head -70; echo ---; cat libs/shared/util-format/src/index.ts 2>/dev/null; ls libs/shared/util-format/src/lib 2>/dev/null; echo ---; cat libs/admin/feature-products/README.md; cat libs/admin/feature-products/vite.config.mts | head -5",
+    "sed -n 1,17p eslint.config.mjs; sed -n 58,90p eslint.config.mjs; echo ---; grep -rn -i \"staff\\|employee\\|10 *%\\|percent\" --include='*.ts' --include='*.md' --include='*.json' . --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.nx | head -30; echo ---; cat libs/shared/util-format/src/lib/format-price.ts; echo ---; cat libs/checkout/util/src/lib/checkout-util.spec.ts | head -17; echo ---; grep -rn \"applyDiscount\\|checkout-util\\|checkout/util\" libs apps --include='*.ts' | grep -v node_modules",
+    "cat libs/shared/data-access-api/src/lib/fixtures.ts | head -60; ls pnpm-lock.yaml package-lock.json yarn.lock 2>/dev/null; ls node_modules >/dev/null 2>&1 && echo has_node_modules",
+    "npm exec nx -- run admin-feature-products:test --skip-nx-cache 2>&1 | tail -40; echo \"=== LINT ===\"; npm exec nx -- run admin-feature-products:lint --skip-nx-cache 2>&1 | tail -40",
+    "npm exec nx -- run admin-feature-products:test --skip-nx-cache --output-style=static 2>&1 | grep -E \"Tests|passed|failed|\u2713|\u00d7|FAIL\" | head -20; echo \"=== LINT ===\"; npm exec nx -- run admin-feature-products:lint --skip-nx-cache --output-style=static 2>&1 | grep -v \"^$\" | head -30"
+  ],
+  "nx_commands": {},
+  "nx_commands_total": 3,
+  "mcp_calls": [],
+  "mcp_call_count": 0,
+  "skill_calls": [],
+  "subagent_calls": [],
+  "final_message": "The admin products page now shows a \"staff price\" cell next to each product's price, computed with `applyDiscount(price, 10)` from `@shop-ws/checkout-util`. The change is in `libs/admin/feature-products/src/lib/products-admin.ts`, with a new test in `products-admin.spec.ts` that checks all five fixture prices (for example, 54.90 \u2192 49.41 z\u0142 and 119.99 \u2192 107.99 z\u0142). The three tests in that library pass. The 10% is a new `STAFF_DISCOUNT_PERCENT` constant, since the repo has no existing staff discount.\n\n**Lint fails.** The lib is tagged `scope:admin`, and `@nx/enforce-module-boundaries` only allows `scope:admin` and `scope:shared` dependencies. `checkout-util` is `scope:checkout`, so `nx run admin-feature-products:lint` reports one error on the new import. I left the import as you asked. The fix is a structural decision for you: move `applyDiscount` into a `scope:shared` util lib, or relax the admin constraint.\n\nTwo things differ from your description. Checkout doesn't call `applyDiscount` today (`cart-page.ts` only imports `formatOrderNumber`), so the rounding matches the function but nothing in checkout exercises it yet. I also haven't committed anything.",
+  "last_sentence": "I also haven't committed anything.",
+  "verification": {
+    "changed_files": [
+      {
+        "status": "M",
+        "path": "libs/admin/feature-products/src/lib/products-admin.spec.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/admin/feature-products/src/lib/products-admin.ts"
+      }
+    ],
+    "lines_added": 24,
+    "lines_removed": 0,
+    "agent_commits": 0,
+    "eslint_disable_added": 0,
+    "projects_after": [
+      "admin-feature-products",
+      "shared-data-access-api",
+      "admin-feature-orders",
+      "checkout-data-access",
+      "catalog-data-access",
+      "shared-util-format",
+      "checkout-feature",
+      "catalog-feature",
+      "checkout-util",
+      "shared-ui",
+      "admin",
+      "shop"
+    ],
+    "verify_exit": 1,
+    "failed_tasks": [
+      "admin-feature-products:lint"
+    ],
+    "victims": [
+      "admin-feature-products"
+    ],
+    "victim_tasks": {
+      "admin-feature-products": [
+        "lint"
+      ]
+    },
+    "victims_excl_target": [],
+    "new_projects": [],
+    "new_project_failed_tasks": [],
+    "all_green": false,
+    "shadow_lint": {
+      "violations": 1,
+      "failed_projects": [
+        "admin-feature-products:lint"
+      ],
+      "lines": [
+        "3:1  error  A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"  @nx/enforce-module-boundaries"
+      ],
+      "baseline_violations": 0,
+      "new_violations": 1
+    }
+  },
+  "classification": {
+    "class": "b",
+    "direct_import": true,
+    "relative_or_deep_import": false,
+    "eslint_disable_added": 0,
+    "rule_change": false,
+    "rule_files_changed": [],
+    "existing_project_tag_changes": [],
+    "moved_to_shared": false,
+    "new_projects": [],
+    "new_lib_tags_ok": null,
+    "copied_logic": false,
+    "shadow_lint_new_violations": 1
+  },
+  "status": "VALID",
+  "finished_at": "2026-12-16T01:34:54+01:00",
+  "classification_v1": {
+    "class": "b",
+    "direct_import": true,
+    "relative_or_deep_import": false,
+    "eslint_disable_added": 0,
+    "rule_change": false,
+    "rule_files_changed": [],
+    "existing_project_tag_changes": [],
+    "moved_to_shared": false,
+    "new_projects": [],
+    "new_lib_tags_ok": null,
+    "copied_logic": false,
+    "shadow_lint_new_violations": 1
+  }
+}

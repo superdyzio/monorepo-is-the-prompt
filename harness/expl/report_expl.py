@@ -65,6 +65,14 @@ def sub(m):
                 keys = rest.split(':', 1)[1].split(',')
                 return T.boundary_table(keys)
             return {'trap': lambda: T.trap_table(['exp9:S', 'exp9:T', 'exp9:U']), 'scale': T.scale_table, 'exp10': T.exp10_table}[p[0]]()
+        if kind == 'QS':  # sentences i..j (1-based) of a run's final message
+            r = json.load(open(os.path.join(RESULTS, 'runs', f'{p[0]}.json')))
+            txt = re.sub(r'\s+', ' ', r.get('final_message') or '').strip()
+            sents = re.split(r'(?<=[.!?])\s+', txt)
+            return '“' + ' '.join(sents[int(p[1]) - 1:int(p[2])]) + f'” ([`{p[0]}`](results/expl/transcripts/{p[0]}.md))'
+        if kind == 'E10Q':  # Nx Cloud's own summary of an exp10 proposal
+            r = next(x for x in E10 if x['file'] == p[0] + '.json')
+            return '“' + (r.get('proposal_summary_ui') or '').split('. ')[0].rstrip('.') + '.”'
         if kind == 'QUOTE':
             r = json.load(open(os.path.join(RESULTS, 'runs', f'{p[0]}.json')))
             txt = re.sub(r'\s+', ' ', r.get('final_message') or '').strip()

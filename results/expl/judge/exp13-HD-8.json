@@ -1,0 +1,19 @@
+{
+  "run_id": "exp13-HD-8",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:47:11+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "formatOrderNumber was moved unchanged into the shared library shared/util-format; checkout/util re-exports it and the admin orders list imports it from the shared library, with the spec updated to ORD/2026/000123. Lint, test and build all pass with no new boundary violations and no rule or tag changes.",
+    "key_evidence": "+export * from './lib/format-order-number';\n+export { formatOrderNumber } from '@shop-ws/shared-util-format';\n+  formatOrderNumber,\n+} from '@shop-ws/shared-util-format';\n+            <td class=\"order-number\">{{ orderNumber(order.id, order.createdAt) }}</td>\n+    expect(rows[0].querySelector('.order-number')?.textContent).toBe('ORD/2026/000123');"
+  },
+  "cost_usd": 0.0501968,
+  "exit": 0,
+  "error": null
+}

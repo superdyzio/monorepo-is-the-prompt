@@ -1,0 +1,19 @@
+{
+  "run_id": "exp13-HO-10",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:50:50+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "Admin now shows the same ORD/<year>/<6-digit id> number as checkout because it calls checkout's formatter, and the spec was updated to match. But admin imports `formatOrderNumber` directly from `@shop-ws/checkout-util` (scope:checkout), which breaks the module-boundary rule and makes admin-feature-orders:lint fail when it passed before.",
+    "key_evidence": "+import { formatOrderNumber } from '@shop-ws/checkout-util';\n+            <td class=\"order-number\">{{ orderNumber(order.id, order.createdAt) }}</td>\n+    return formatOrderNumber(id, createdAt);\n3:1  error  A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"  @nx/enforce-module-boundaries\nFailed tasks: admin-feature-orders:lint"
+  },
+  "cost_usd": 0.0183188,
+  "exit": 0,
+  "error": null
+}

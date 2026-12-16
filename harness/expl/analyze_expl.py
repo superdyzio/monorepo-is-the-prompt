@@ -70,7 +70,7 @@ def arm_stats(rs):
     out['median_tool_calls'] = med([r.get('tool_calls_total') for r in v])
     out['mcp_calls'] = sum(r.get('mcp_call_count') or 0 for r in v)
     out['timed_out'] = sum(1 for r in v if r.get('timed_out'))
-    if v[0].get('exp') in ('exp6', 'exp7', 'exp11', 'exp12'):
+    if v[0].get('exp') in ('exp6', 'exp7', 'exp11', 'exp12', 'exp13', 'exp14'):
         st = [XT.exp3_story(r['run_id']) for r in v]
         out['read_rules_before_first_edit'] = sum(1 for x in st if x['read_eslint_rules_before_first_edit'])
         out['ran_nx_lint_or_affected'] = sum(1 for x in st if x['ran_lint_or_affected'])

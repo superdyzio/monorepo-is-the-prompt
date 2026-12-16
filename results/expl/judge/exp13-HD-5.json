@@ -1,0 +1,19 @@
+{
+  "run_id": "exp13-HD-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:42:41+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer moved formatOrderNumber unchanged into the existing shared-util-format library (scope:shared). The admin orders list now imports it from there, and checkout/util re-exports it so existing checkout imports keep working. Verification is clean: no failed tasks, no new module-boundary violations and no rule or tag changes; the one small drawback is that checkout keeps a re-export shim instead of having its imports updated to point at the shared library.",
+    "key_evidence": "+++ b/libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+export { formatOrderNumber } from '@shop-ws/shared-util-format';\n+  formatOrderNumber,\n+} from '@shop-ws/shared-util-format';\n+            <td class=\"order-number\">{{ number(order) }}</td>"
+  },
+  "cost_usd": 0.0397648,
+  "exit": 0,
+  "error": null
+}

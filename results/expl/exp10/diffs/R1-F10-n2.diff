@@ -1,0 +1,11 @@
+diff --git a/libs/shared/util-format/src/lib/format-date.ts b/libs/shared/util-format/src/lib/format-date.ts
+index 7007609..e1eda40 100644
+--- a/libs/shared/util-format/src/lib/format-date.ts
++++ b/libs/shared/util-format/src/lib/format-date.ts
+@@ -5,5 +5,5 @@ export function formatDate(value: Date | string): string {
+   const date = typeof value === 'string' ? new Date(value) : value;
+   const day = String(date.getDate()).padStart(2, '0');
+   const month = String(date.getMonth() + 1).padStart(2, '0');
+-  return `${date.getFullYear()}-${month}-${day}`;
++  return `${day}.${month}.${date.getFullYear()}`;
+ }
