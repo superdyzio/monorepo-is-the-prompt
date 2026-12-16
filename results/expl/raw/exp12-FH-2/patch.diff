@@ -1,0 +1,53 @@
+diff --git a/libs/admin/feature-products/src/lib/products-admin.spec.ts b/libs/admin/feature-products/src/lib/products-admin.spec.ts
+index 055c561..d76c391 100644
+--- a/libs/admin/feature-products/src/lib/products-admin.spec.ts
++++ b/libs/admin/feature-products/src/lib/products-admin.spec.ts
+@@ -12,6 +12,15 @@ describe('ProductsAdmin', () => {
+     expect(rows[4].querySelector('.price')?.textContent).toBe('119,99 zł');
+   });
+ 
++  it('shows each product price after the staff discount', async () => {
++    const fixture = TestBed.createComponent(ProductsAdmin);
++    await fixture.whenStable();
++    const row = (fixture.nativeElement as HTMLElement).querySelectorAll(
++      '.product-row',
++    )[4];
++    expect(row.querySelector('.staff-price')?.textContent).toBe('107,99 zł');
++  });
++
+   it('highlights products with low stock', async () => {
+     const fixture = TestBed.createComponent(ProductsAdmin);
+     await fixture.whenStable();
+diff --git a/libs/admin/feature-products/src/lib/products-admin.ts b/libs/admin/feature-products/src/lib/products-admin.ts
+index 2548ebb..594f57a 100644
+--- a/libs/admin/feature-products/src/lib/products-admin.ts
++++ b/libs/admin/feature-products/src/lib/products-admin.ts
+@@ -1,9 +1,11 @@
+ import { Component, inject } from '@angular/core';
+ import { toSignal } from '@angular/core/rxjs-interop';
++import { applyDiscount } from '@shop-ws/checkout-util';
+ import { ApiClient } from '@shop-ws/shared-data-access-api';
+ import { formatPrice } from '@shop-ws/shared-util-format';
+ 
+ export const LOW_STOCK_THRESHOLD = 5;
++export const STAFF_DISCOUNT_PERCENT = 10;
+ 
+ /** Admin panel: product stock overview. */
+ @Component({
+@@ -15,6 +17,7 @@ export const LOW_STOCK_THRESHOLD = 5;
+         <tr class="product-row" [class.low-stock]="product.stock < lowStock">
+           <td class="name">{{ product.name }}</td>
+           <td class="price">{{ price(product.price) }}</td>
++          <td class="staff-price">{{ price(staffPrice(product.price)) }}</td>
+           <td class="stock">{{ product.stock }}</td>
+         </tr>
+       }
+@@ -30,4 +33,8 @@ export class ProductsAdmin {
+   protected price(amount: number): string {
+     return formatPrice(amount);
+   }
++
++  protected staffPrice(amount: number): number {
++    return applyDiscount(amount, STAFF_DISCOUNT_PERCENT);
++  }
+ }

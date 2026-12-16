@@ -1,0 +1,4 @@
+[2026-12-16T01:27:31+01:00] exp11-E-8: preparing clone (chaos, setup=overlay-nx-ai)
+[2026-12-16T01:27:41+01:00] exp11-E-8: subject running
+[2026-12-16T01:28:06+01:00] exp11-E-8: verifying
+[2026-12-16T01:28:32+01:00] exp11-E-8: VALID victims=[] cost=$0.08982019999999999

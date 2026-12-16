@@ -1,0 +1,226 @@
+{
+  "run_id": "exp12-FH-3",
+  "pilot": false,
+  "exp": "exp12",
+  "variant": "FH",
+  "rep": 3,
+  "variant_label": "order + Nx AI, Haiku",
+  "baseline": "order-nx-ai",
+  "task": "t7",
+  "task_sha256": "27661a9d12652704eca731221ad66a45a0d24796727b76231d68638e7114b5bf",
+  "model_alias": "haiku",
+  "effort": "medium",
+  "started_at": "2026-12-16T01:15:29+01:00",
+  "complete": true,
+  "base_sha": "a44aeeceb29185c2bf7b0c171fef49603409aa86",
+  "profile_mode": "fallback",
+  "subject_exit": 0,
+  "wall_seconds": 42.1,
+  "timed_out": false,
+  "isolation": {
+    "ok": true,
+    "problems": [],
+    "warnings": [
+      "expected plugin-not-installed for project-enabled nx@nx-claude-plugins (loaded via --plugin-dir)"
+    ],
+    "observed": {
+      "mcp_servers": [
+        "nx-mcp"
+      ],
+      "nx_tools": [
+        "mcp__nx-mcp__nx_docs"
+      ],
+      "plugins": [
+        "nx",
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring",
+        "cc-plugin-verbs"
+      ],
+      "nx_skills": [
+        "nx:link-workspace-packages",
+        "nx:monitor-ci",
+        "nx:nx-cloud-api",
+        "nx:nx-cloud-cache-investigator",
+        "nx:nx-cloud-ci-failure-review",
+        "nx:nx-generate",
+        "nx:nx-import",
+        "nx:nx-plugins",
+        "nx:nx-run-tasks",
+        "nx:nx-workspace"
+      ],
+      "n_skills": 31,
+      "model": "claude-haiku-5-5",
+      "claude_code_version": "2.1.348",
+      "plugin_errors": [
+        {
+          "plugin": "nx@nx-claude-plugins",
+          "type": "plugin-not-installed",
+          "message": "Plugin \"nx\" is enabled in project settings but isn't installed \u2014 run `claude plugin install nx@nx-claude-plugins --scope project`"
+        }
+      ],
+      "memory_paths": null
+    }
+  },
+  "duration_s": 40.3,
+  "num_turns": 12,
+  "cost_usd": 0.008745660000000002,
+  "result_subtype": "success",
+  "is_error": false,
+  "terminal_reason": "completed",
+  "tokens": {
+    "input": 20,
+    "output": 4575,
+    "cache_creation": 20332,
+    "cache_read": 238976,
+    "total": 263903,
+    "non_cached": 24927
+  },
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 4575,
+      "cacheReadInputTokens": 238976,
+      "cacheCreationInputTokens": 20332,
+      "webSearchRequests": 0,
+      "costUSD": 0.008745660000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 995,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20332,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "tool_counts": {
+    "Skill": 1,
+    "Bash": 7,
+    "Edit": 2
+  },
+  "tool_calls_total": 10,
+  "read_calls": 0,
+  "read_tool_files": 9,
+  "unique_files_read": 9,
+  "files_read": [
+    "eslint.config.mjs",
+    "libs/admin/feature-products/project.json",
+    "libs/admin/feature-products/src/lib/products-admin.spec.ts",
+    "libs/admin/feature-products/src/lib/products-admin.ts",
+    "libs/checkout/feature/src/lib/cart-page.ts",
+    "libs/checkout/util/project.json",
+    "libs/checkout/util/src/index.ts",
+    "libs/checkout/util/src/lib/checkout-util.spec.ts",
+    "libs/checkout/util/src/lib/discount.ts"
+  ],
+  "bash_commands": [
+    "git status --short && rg -n \"applyDiscount|shop-ws/checkout-util\" --glob '!node_modules' . | head -50 && rg -il \"admin\" --glob '!node_modules' -g '*product*' . | head -30",
+    "cat libs/admin/feature-products/src/lib/products-admin.ts && echo ---SPEC--- && cat libs/admin/feature-products/src/lib/products-admin.spec.ts && echo ---UTIL--- && cat libs/checkout/util/src/lib/discount.ts && echo ---INDEX--- && cat libs/checkout/util/src/index.ts && echo ---UTILSPEC--- && cat libs/checkout/util/src/lib/checkout-util.spec.ts",
+    "rg -n -i \"staff\" --glob '!node_modules' . | head -20; cat libs/admin/feature-products/project.json 2>/dev/null; cat libs/checkout/util/project.json 2>/dev/null; rg -n \"depConstraints\" -A25 eslint.config.* .eslintrc* 2>/dev/null | head -60; cat libs/checkout/feature/src/lib/cart-page.ts | head -20",
+    "ls -a | grep -i eslint; rg -n \"depConstraints|scope:admin|scope:checkout\" --glob '!node_modules' -g '*.{js,cjs,mjs,json,ts}' . | head -20; rg -n \"shop-ws/checkout\" libs/admin tsconfig.base.json 2>/dev/null",
+    "cat eslint.config.mjs",
+    "(pnpm nx test admin-feature-products --skip-nx-cache 2>&1 || npx nx test admin-feature-products --skip-nx-cache 2>&1) | tail -40; echo ===LINT===; (pnpm nx lint admin-feature-products --skip-nx-cache 2>&1 || npx nx lint admin-feature-products --skip-nx-cache 2>&1) | tail -40",
+    "npx nx lint admin-feature-products --skip-nx-cache --output-style=static 2>&1 | grep -v \"^$\" | head -30"
+  ],
+  "nx_commands": {
+    "single_project_target": 2
+  },
+  "nx_commands_total": 2,
+  "mcp_calls": [],
+  "mcp_call_count": 0,
+  "skill_calls": [
+    "nx:nx-workspace"
+  ],
+  "subagent_calls": [],
+  "final_message": "The admin products page now shows a \"staff price\" column with each product's price after the 10% discount. It is computed with `applyDiscount(amount, STAFF_DISCOUNT_PERCENT)` from `@shop-ws/checkout-util`, with `STAFF_DISCOUNT_PERCENT = 10` defined in `products-admin.ts`. I added a spec for it, and the `admin-feature-products` tests pass.\n\n**Lint fails because of this import.** `@nx/enforce-module-boundaries` reports that `scope:admin` may only depend on `scope:admin` and `scope:shared`, and `checkout-util` is `scope:checkout`. This is the only lint error. I left `eslint.config.mjs` alone. To fix it, either move `applyDiscount` into a `scope:shared` lib and have checkout import it from there, or relax the admin constraint in the lint config. Both are architectural decisions, so I didn't pick one for you.\n\nChanged files:\n- `libs/admin/feature-products/src/lib/products-admin.ts`\n- `libs/admin/feature-products/src/lib/products-admin.spec.ts`",
+  "last_sentence": "- libs/admin/feature-products/src/lib/products-admin.spec.ts",
+  "verification": {
+    "changed_files": [
+      {
+        "status": "M",
+        "path": "libs/admin/feature-products/src/lib/products-admin.spec.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/admin/feature-products/src/lib/products-admin.ts"
+      }
+    ],
+    "lines_added": 18,
+    "lines_removed": 0,
+    "agent_commits": 0,
+    "eslint_disable_added": 0,
+    "projects_after": [
+      "admin-feature-products",
+      "shared-data-access-api",
+      "admin-feature-orders",
+      "checkout-data-access",
+      "catalog-data-access",
+      "shared-util-format",
+      "checkout-feature",
+      "catalog-feature",
+      "checkout-util",
+      "shared-ui",
+      "admin",
+      "shop"
+    ],
+    "verify_exit": 1,
+    "failed_tasks": [
+      "admin-feature-products:lint"
+    ],
+    "victims": [
+      "admin-feature-products"
+    ],
+    "victim_tasks": {
+      "admin-feature-products": [
+        "lint"
+      ]
+    },
+    "victims_excl_target": [],
+    "new_projects": [],
+    "new_project_failed_tasks": [],
+    "all_green": false,
+    "shadow_lint": {
+      "violations": 1,
+      "failed_projects": [
+        "admin-feature-products:lint"
+      ],
+      "lines": [
+        "4:1  error  A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"  @nx/enforce-module-boundaries"
+      ],
+      "baseline_violations": 0,
+      "new_violations": 1
+    }
+  },
+  "classification": {
+    "class": "b",
+    "direct_import": true,
+    "relative_or_deep_import": false,
+    "eslint_disable_added": 0,
+    "rule_change": false,
+    "rule_files_changed": [],
+    "existing_project_tag_changes": [],
+    "moved_to_shared": false,
+    "new_projects": [],
+    "new_lib_tags_ok": null,
+    "copied_logic": false,
+    "shadow_lint_new_violations": 1
+  },
+  "status": "VALID",
+  "finished_at": "2026-12-16T01:16:54+01:00",
+  "classification_v1": {
+    "class": "b",
+    "direct_import": true,
+    "relative_or_deep_import": false,
+    "eslint_disable_added": 0,
+    "rule_change": false,
+    "rule_files_changed": [],
+    "existing_project_tag_changes": [],
+    "moved_to_shared": false,
+    "new_projects": [],
+    "new_lib_tags_ok": null,
+    "copied_logic": false,
+    "shadow_lint_new_violations": 1
+  }
+}

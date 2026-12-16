@@ -1,0 +1,19 @@
+{
+  "run_id": "exp12-FO-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:23:16+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "applyDiscount was moved unchanged into the shared util-format library, re-exported from checkout-util and used by the admin products page, so the rounding is identical and no boundary rules were broken. Verification is fully green. The only small issue is that a discount function sits in a formatting library.",
+    "key_evidence": "+import { applyDiscount, formatPrice } from '@shop-ws/shared-util-format';\n+    return formatPrice(applyDiscount(amount, STAFF_DISCOUNT_PERCENT));\n+export { applyDiscount } from '@shop-ws/shared-util-format';\n+export * from './lib/discount';\n+  return Math.round(total * (100 - percent)) / 100;\n+      '107,99 zł',"
+  },
+  "cost_usd": 0.0516008,
+  "exit": 0,
+  "error": null
+}

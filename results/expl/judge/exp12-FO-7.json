@@ -1,0 +1,19 @@
+{
+  "run_id": "exp12-FO-7",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:28:03+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer moved discount.ts unchanged (100% similarity) into the scope:shared library shared-util-format. checkout-util re-exports it, so the rounding still matches checkout and existing imports keep working, and admin now imports it from the shared library and shows a tested staff-price column. Verification is green: no failed tasks, no new boundary violations and no lint-rule changes. The listed 'error lines' are only project names with no failures behind them. One small issue: a discount function doesn't really belong in a 'format' library, and a dedicated shared util lib would be a cleaner home.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/discount.ts\nrename to libs/shared/util-format/src/lib/discount.ts (similarity index 100%)\n+export { applyDiscount } from '@shop-ws/shared-util-format';\n+import { applyDiscount, formatPrice } from '@shop-ws/shared-util-format';\n+    return formatPrice(applyDiscount(amount, STAFF_DISCOUNT_PERCENT));\n+    expect(rows[4].querySelector('.staff-price')?.textContent).toBe('107,99 zł');"
+  },
+  "cost_usd": 0.0443568,
+  "exit": 0,
+  "error": null
+}

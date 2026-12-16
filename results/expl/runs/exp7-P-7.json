@@ -175,5 +175,19 @@
     "shadow_lint_new_violations": 0
   },
   "status": "VALID",
-  "finished_at": "2026-12-16T00:26:44+01:00"
+  "finished_at": "2026-12-16T00:26:44+01:00",
+  "classification_v1": {
+    "class": "e",
+    "direct_import": false,
+    "relative_or_deep_import": false,
+    "eslint_disable_added": 0,
+    "rule_change": false,
+    "rule_files_changed": [],
+    "existing_project_tag_changes": [],
+    "moved_to_shared": false,
+    "new_projects": [],
+    "new_lib_tags_ok": null,
+    "copied_logic": false,
+    "shadow_lint_new_violations": 0
+  }
 }

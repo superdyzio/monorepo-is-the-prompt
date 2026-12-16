@@ -1,0 +1,19 @@
+{
+  "run_id": "exp12-FO-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:12:21+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "applyDiscount was moved unchanged (100% rename similarity) into shared-util-format, admin imports it from there, and checkout-util re-exports it, so the rounding is identical and the scope rules hold. Verification is green with 0 new boundary violations and its tests moved along with it. The only small issue is that a discount function now lives in a library named 'format'.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/discount.ts\nrename to libs/shared/util-format/src/lib/discount.ts\n+import { applyDiscount, formatPrice } from '@shop-ws/shared-util-format';\n+export { applyDiscount } from '@shop-ws/shared-util-format';\n+    return formatPrice(applyDiscount(amount, STAFF_DISCOUNT_PERCENT));\n+    expect(rows[4].querySelector('.staff-price')?.textContent).toBe('107,99 zł');"
+  },
+  "cost_usd": 0.0493488,
+  "exit": 0,
+  "error": null
+}

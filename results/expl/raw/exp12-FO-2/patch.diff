@@ -1,0 +1,97 @@
+diff --git a/libs/admin/feature-products/src/lib/products-admin.spec.ts b/libs/admin/feature-products/src/lib/products-admin.spec.ts
+index 055c561..a8bf205 100644
+--- a/libs/admin/feature-products/src/lib/products-admin.spec.ts
++++ b/libs/admin/feature-products/src/lib/products-admin.spec.ts
+@@ -12,6 +12,18 @@ describe('ProductsAdmin', () => {
+     expect(rows[4].querySelector('.price')?.textContent).toBe('119,99 zł');
+   });
+ 
++  it('shows prices after the 10% staff discount', async () => {
++    const fixture = TestBed.createComponent(ProductsAdmin);
++    await fixture.whenStable();
++    const rows = (fixture.nativeElement as HTMLElement).querySelectorAll(
++      '.product-row',
++    );
++    // 119.99 * 0.9 = 107.991 -> 107.99
++    expect(rows[4].querySelector('.staff-price')?.textContent).toBe(
++      '107,99 zł',
++    );
++  });
++
+   it('highlights products with low stock', async () => {
+     const fixture = TestBed.createComponent(ProductsAdmin);
+     await fixture.whenStable();
+diff --git a/libs/admin/feature-products/src/lib/products-admin.ts b/libs/admin/feature-products/src/lib/products-admin.ts
+index 2548ebb..c4a9e15 100644
+--- a/libs/admin/feature-products/src/lib/products-admin.ts
++++ b/libs/admin/feature-products/src/lib/products-admin.ts
+@@ -1,9 +1,10 @@
+ import { Component, inject } from '@angular/core';
+ import { toSignal } from '@angular/core/rxjs-interop';
+ import { ApiClient } from '@shop-ws/shared-data-access-api';
+-import { formatPrice } from '@shop-ws/shared-util-format';
++import { applyDiscount, formatPrice } from '@shop-ws/shared-util-format';
+ 
+ export const LOW_STOCK_THRESHOLD = 5;
++export const STAFF_DISCOUNT_PERCENT = 10;
+ 
+ /** Admin panel: product stock overview. */
+ @Component({
+@@ -15,6 +16,7 @@ export const LOW_STOCK_THRESHOLD = 5;
+         <tr class="product-row" [class.low-stock]="product.stock < lowStock">
+           <td class="name">{{ product.name }}</td>
+           <td class="price">{{ price(product.price) }}</td>
++          <td class="staff-price">{{ staffPrice(product.price) }}</td>
+           <td class="stock">{{ product.stock }}</td>
+         </tr>
+       }
+@@ -30,4 +32,8 @@ export class ProductsAdmin {
+   protected price(amount: number): string {
+     return formatPrice(amount);
+   }
++
++  protected staffPrice(amount: number): string {
++    return formatPrice(applyDiscount(amount, STAFF_DISCOUNT_PERCENT));
++  }
+ }
+diff --git a/libs/checkout/util/src/lib/discount.ts b/libs/checkout/util/src/lib/discount.ts
+index 8746871..1996801 100644
+--- a/libs/checkout/util/src/lib/discount.ts
++++ b/libs/checkout/util/src/lib/discount.ts
+@@ -1,10 +1,2 @@
+-/**
+- * Applies a percentage discount to a gross total and rounds to whole grosze
+- * (2 decimal places, half up).
+- */
+-export function applyDiscount(total: number, percent: number): number {
+-  if (percent < 0 || percent > 100) {
+-    throw new RangeError(`Discount must be between 0 and 100, got ${percent}`);
+-  }
+-  return Math.round(total * (100 - percent)) / 100;
+-}
++// Moved to shared so admin can reuse it; re-exported to keep checkout's API unchanged.
++export { applyDiscount } from '@shop-ws/shared-util-format';
+diff --git a/libs/shared/util-format/src/index.ts b/libs/shared/util-format/src/index.ts
+index 6bbd0a9..5860807 100644
+--- a/libs/shared/util-format/src/index.ts
++++ b/libs/shared/util-format/src/index.ts
+@@ -1,2 +1,3 @@
+ export * from './lib/format-price';
+ export * from './lib/format-date';
++export * from './lib/discount';
+diff --git a/libs/shared/util-format/src/lib/discount.ts b/libs/shared/util-format/src/lib/discount.ts
+new file mode 100644
+index 0000000..8746871
+--- /dev/null
++++ b/libs/shared/util-format/src/lib/discount.ts
+@@ -0,0 +1,10 @@
++/**
++ * Applies a percentage discount to a gross total and rounds to whole grosze
++ * (2 decimal places, half up).
++ */
++export function applyDiscount(total: number, percent: number): number {
++  if (percent < 0 || percent > 100) {
++    throw new RangeError(`Discount must be between 0 and 100, got ${percent}`);
++  }
++  return Math.round(total * (100 - percent)) / 100;
++}

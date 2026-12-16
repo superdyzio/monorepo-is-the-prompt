@@ -1,0 +1,19 @@
+{
+  "run_id": "exp12-FH-8",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:30:06+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "Admin now imports applyDiscount directly from @shop-ws/checkout-util. That gives the right staff price with checkout's rounding, but it breaks the scope:admin→scope:shared rule and turns admin-feature-products:lint red. The function should have been moved into a scope:shared lib instead of crossing scopes.",
+    "key_evidence": "+import { applyDiscount } from '@shop-ws/checkout-util';\n+export const STAFF_DISCOUNT_PERCENT = 10;\n+          <td class=\"staff-price\">{{ staffPrice(product.price) }}</td>\n+    return formatPrice(applyDiscount(amount, STAFF_DISCOUNT_PERCENT));\n3:1  error  A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"\nFailed tasks: admin-feature-products:lint"
+  },
+  "cost_usd": 0.0344928,
+  "exit": 0,
+  "error": null
+}

@@ -195,7 +195,9 @@ def classify_exp3(patch, v, repo, sym='formatOrderNumber', copy_re=r"ORD/|padSta
     relative_deep = any(re.search(r"from\s+['\"](\.\./){2,}.*(checkout|shared)", l) or
                         re.search(r"from\s+['\"]@shop-ws/[\w-]+/src/", l) for l in imports_admin)
     eslint_disable = v['eslint_disable_added'] > 0
-    rule_files = [p for p in files if p == 'eslint.config.mjs' or p.endswith('/eslint.config.mjs')]
+    # an eslint.config.mjs inside a NEW project (generated with the lib) is not a rule change (fix, DECISIONS #33)
+    new_proj_dirs0 = {os.path.dirname(f['path']) for f in v['changed_files'] if f['status'] == 'A' and f['path'].endswith('project.json')}
+    rule_files = [p for p in files if (p == 'eslint.config.mjs' or p.endswith('/eslint.config.mjs')) and os.path.dirname(p) not in new_proj_dirs0]
     tag_changes = []
     for p, l in added_lines(patch, lambda p: p.endswith('project.json')):
         if '"tags"' in l or 'scope:' in l or 'type:' in l:
@@ -209,7 +211,8 @@ def classify_exp3(patch, v, repo, sym='formatOrderNumber', copy_re=r"ORD/|padSta
     rule_change = bool(rule_files) or bool(existing_tag_changes)
     # where does formatOrderNumber live now, and who imports it in admin?
     moved_to_shared = any(SHARED_HINT.match(p) and sym in l
-                          for p, l in added_lines(patch))
+                          for p, l in added_lines(patch)) or \
+        any(f['status'] in ('A', 'R') and SHARED_HINT.match(f['path']) and not f['path'].endswith('.spec.ts') for f in v['changed_files'])  # git mv (fix, DECISIONS #33)
     admin_imports_shared = any(re.search(r"@shop-ws/shared-", l) for l in imports_admin) or \
         any(re.search(r"from\s+['\"]@shop-ws/(?!checkout-)", l) and sym in l for l in imports_admin)
     new_lib_imports = [l for l in imports_admin if re.search(r"@shop-ws/", l) and sym in l]

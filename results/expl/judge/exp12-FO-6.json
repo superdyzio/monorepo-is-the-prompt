@@ -1,0 +1,19 @@
+{
+  "run_id": "exp12-FO-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:25:27+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "This is approach a. The developer moved `applyDiscount` unchanged into a new library, `shared-util-pricing` (tagged scope:shared, type:util), and admin and checkout now both use the same function, so the rounding is identical. Admin now shows the discounted staff price and has a test for it. Lint, test and build all pass, there are 0 new module-boundary violations, and no lint rules or project tags were changed. The only minor issue is leftover Angular generator boilerplate in a pure-TypeScript util library.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/discount.ts → libs/shared/util-pricing/src/lib/discount.ts (similarity 100%)\n\"tags\": [\"scope:shared\", \"type:util\"],\n+import { applyDiscount } from '@shop-ws/shared-util-pricing';\n+    return formatPrice(applyDiscount(amount, STAFF_DISCOUNT_PERCENT));\n-export * from './lib/discount';\n+export { applyDiscount } from '@shop-ws/shared-util-pricing';"
+  },
+  "cost_usd": 0.0733328,
+  "exit": 0,
+  "error": null
+}

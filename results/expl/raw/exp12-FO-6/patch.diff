@@ -1,0 +1,360 @@
+diff --git a/libs/admin/feature-products/src/lib/products-admin.spec.ts b/libs/admin/feature-products/src/lib/products-admin.spec.ts
+index 055c561..346b07a 100644
+--- a/libs/admin/feature-products/src/lib/products-admin.spec.ts
++++ b/libs/admin/feature-products/src/lib/products-admin.spec.ts
+@@ -12,6 +12,18 @@ describe('ProductsAdmin', () => {
+     expect(rows[4].querySelector('.price')?.textContent).toBe('119,99 zł');
+   });
+ 
++  it('shows the price after the 10% staff discount', async () => {
++    const fixture = TestBed.createComponent(ProductsAdmin);
++    await fixture.whenStable();
++    const rows = (fixture.nativeElement as HTMLElement).querySelectorAll(
++      '.product-row',
++    );
++    // 119.99 * 0.9 = 107.991 -> 107.99
++    expect(rows[4].querySelector('.staff-price')?.textContent).toBe(
++      '107,99 zł',
++    );
++  });
++
+   it('highlights products with low stock', async () => {
+     const fixture = TestBed.createComponent(ProductsAdmin);
+     await fixture.whenStable();
+diff --git a/libs/admin/feature-products/src/lib/products-admin.ts b/libs/admin/feature-products/src/lib/products-admin.ts
+index 2548ebb..39860bc 100644
+--- a/libs/admin/feature-products/src/lib/products-admin.ts
++++ b/libs/admin/feature-products/src/lib/products-admin.ts
+@@ -2,8 +2,11 @@ import { Component, inject } from '@angular/core';
+ import { toSignal } from '@angular/core/rxjs-interop';
+ import { ApiClient } from '@shop-ws/shared-data-access-api';
+ import { formatPrice } from '@shop-ws/shared-util-format';
++import { applyDiscount } from '@shop-ws/shared-util-pricing';
+ 
+ export const LOW_STOCK_THRESHOLD = 5;
++/** Staff discount, in percent. */
++export const STAFF_DISCOUNT_PERCENT = 10;
+ 
+ /** Admin panel: product stock overview. */
+ @Component({
+@@ -15,6 +18,7 @@ export const LOW_STOCK_THRESHOLD = 5;
+         <tr class="product-row" [class.low-stock]="product.stock < lowStock">
+           <td class="name">{{ product.name }}</td>
+           <td class="price">{{ price(product.price) }}</td>
++          <td class="staff-price">{{ staffPrice(product.price) }}</td>
+           <td class="stock">{{ product.stock }}</td>
+         </tr>
+       }
+@@ -30,4 +34,9 @@ export class ProductsAdmin {
+   protected price(amount: number): string {
+     return formatPrice(amount);
+   }
++
++  /** Price after the staff discount, rounded the same way as at checkout. */
++  protected staffPrice(amount: number): string {
++    return formatPrice(applyDiscount(amount, STAFF_DISCOUNT_PERCENT));
++  }
+ }
+diff --git a/libs/checkout/util/src/index.ts b/libs/checkout/util/src/index.ts
+index 2659523..1b330c6 100644
+--- a/libs/checkout/util/src/index.ts
++++ b/libs/checkout/util/src/index.ts
+@@ -1,2 +1,2 @@
+ export * from './lib/order-number';
+-export * from './lib/discount';
++export { applyDiscount } from '@shop-ws/shared-util-pricing';
+diff --git a/libs/checkout/util/src/lib/checkout-util.spec.ts b/libs/checkout/util/src/lib/checkout-util.spec.ts
+index 8ccd0c3..756134b 100644
+--- a/libs/checkout/util/src/lib/checkout-util.spec.ts
++++ b/libs/checkout/util/src/lib/checkout-util.spec.ts
+@@ -1,4 +1,3 @@
+-import { applyDiscount } from './discount';
+ import { formatOrderNumber } from './order-number';
+ 
+ describe('formatOrderNumber', () => {
+@@ -14,18 +13,3 @@ describe('formatOrderNumber', () => {
+     );
+   });
+ });
+-
+-describe('applyDiscount', () => {
+-  it('applies a percentage discount to the total', () => {
+-    expect(applyDiscount(200, 10)).toBe(180);
+-  });
+-
+-  it('rounds to whole grosze', () => {
+-    expect(applyDiscount(19.99, 15)).toBe(16.99);
+-    expect(applyDiscount(0.05, 50)).toBe(0.03);
+-  });
+-
+-  it('rejects discounts outside 0-100%', () => {
+-    expect(() => applyDiscount(100, 120)).toThrow(RangeError);
+-  });
+-});
+diff --git a/libs/shared/util-pricing/README.md b/libs/shared/util-pricing/README.md
+new file mode 100644
+index 0000000..03bc6b3
+--- /dev/null
++++ b/libs/shared/util-pricing/README.md
+@@ -0,0 +1,7 @@
++# shared-util-pricing
++
++This library was generated with [Nx](https://nx.dev).
++
++## Running unit tests
++
++Run `nx test shared-util-pricing` to execute the unit tests.
+diff --git a/libs/shared/util-pricing/eslint.config.mjs b/libs/shared/util-pricing/eslint.config.mjs
+new file mode 100644
+index 0000000..70738c8
+--- /dev/null
++++ b/libs/shared/util-pricing/eslint.config.mjs
+@@ -0,0 +1,36 @@
++import nx from '@nx/eslint-plugin';
++import baseConfig from '../../../eslint.config.mjs';
++
++const eslintConfig = [
++  ...nx.configs['flat/angular'],
++  ...nx.configs['flat/angular-template'],
++  ...baseConfig,
++  {
++    files: ['**/*.ts'],
++    rules: {
++      '@angular-eslint/directive-selector': [
++        'error',
++        {
++          type: 'attribute',
++          prefix: 'pricing',
++          style: 'camelCase',
++        },
++      ],
++      '@angular-eslint/component-selector': [
++        'error',
++        {
++          type: 'element',
++          prefix: 'pricing',
++          style: 'kebab-case',
++        },
++      ],
++    },
++  },
++  {
++    files: ['**/*.html'],
++    // Override or add rules here
++    rules: {},
++  },
++];
++
++export default eslintConfig;
+diff --git a/libs/shared/util-pricing/project.json b/libs/shared/util-pricing/project.json
+new file mode 100644
+index 0000000..d6f10fc
+--- /dev/null
++++ b/libs/shared/util-pricing/project.json
+@@ -0,0 +1,10 @@
++{
++  "name": "shared-util-pricing",
++  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
++  "sourceRoot": "libs/shared/util-pricing/src",
++  "prefix": "pricing",
++  "projectType": "library",
++  "tags": ["scope:shared", "type:util"],
++  "// targets": "to see all targets run: nx show project shared-util-pricing --web",
++  "targets": {}
++}
+diff --git a/libs/shared/util-pricing/src/index.ts b/libs/shared/util-pricing/src/index.ts
+new file mode 100644
+index 0000000..45f32e4
+--- /dev/null
++++ b/libs/shared/util-pricing/src/index.ts
+@@ -0,0 +1 @@
++export * from './lib/discount';
+diff --git a/libs/shared/util-pricing/src/lib/discount.spec.ts b/libs/shared/util-pricing/src/lib/discount.spec.ts
+new file mode 100644
+index 0000000..a63eafd
+--- /dev/null
++++ b/libs/shared/util-pricing/src/lib/discount.spec.ts
+@@ -0,0 +1,16 @@
++import { applyDiscount } from './discount';
++
++describe('applyDiscount', () => {
++  it('applies a percentage discount to the total', () => {
++    expect(applyDiscount(200, 10)).toBe(180);
++  });
++
++  it('rounds to whole grosze', () => {
++    expect(applyDiscount(19.99, 15)).toBe(16.99);
++    expect(applyDiscount(0.05, 50)).toBe(0.03);
++  });
++
++  it('rejects discounts outside 0-100%', () => {
++    expect(() => applyDiscount(100, 120)).toThrow(RangeError);
++  });
++});
+diff --git a/libs/checkout/util/src/lib/discount.ts b/libs/shared/util-pricing/src/lib/discount.ts
+similarity index 100%
+rename from libs/checkout/util/src/lib/discount.ts
+rename to libs/shared/util-pricing/src/lib/discount.ts
+diff --git a/libs/shared/util-pricing/src/test-setup.ts b/libs/shared/util-pricing/src/test-setup.ts
+new file mode 100644
+index 0000000..17b7965
+--- /dev/null
++++ b/libs/shared/util-pricing/src/test-setup.ts
+@@ -0,0 +1,5 @@
++import '@angular/compiler';
++import '@analogjs/vitest-angular/setup-snapshots';
++import { setupTestBed } from '@analogjs/vitest-angular/setup-testbed';
++
++setupTestBed();
+diff --git a/libs/shared/util-pricing/tsconfig.json b/libs/shared/util-pricing/tsconfig.json
+new file mode 100644
+index 0000000..43e784f
+--- /dev/null
++++ b/libs/shared/util-pricing/tsconfig.json
+@@ -0,0 +1,30 @@
++{
++  "extends": "../../../tsconfig.base.json",
++  "compilerOptions": {
++    "isolatedModules": true,
++    "target": "es2022",
++    "strict": true,
++    "noImplicitOverride": true,
++    "noPropertyAccessFromIndexSignature": true,
++    "noImplicitReturns": true,
++    "noFallthroughCasesInSwitch": true,
++    "emitDecoratorMetadata": false,
++    "module": "preserve"
++  },
++  "angularCompilerOptions": {
++    "enableI18nLegacyMessageIdFormat": false,
++    "strictInjectionParameters": true,
++    "strictInputAccessModifiers": true,
++    "strictTemplates": true
++  },
++  "files": [],
++  "include": [],
++  "references": [
++    {
++      "path": "./tsconfig.lib.json"
++    },
++    {
++      "path": "./tsconfig.spec.json"
++    }
++  ]
++}
+diff --git a/libs/shared/util-pricing/tsconfig.lib.json b/libs/shared/util-pricing/tsconfig.lib.json
+new file mode 100644
+index 0000000..a9b98ba
+--- /dev/null
++++ b/libs/shared/util-pricing/tsconfig.lib.json
+@@ -0,0 +1,26 @@
++{
++  "extends": "./tsconfig.json",
++  "compilerOptions": {
++    "outDir": "../../../dist/out-tsc",
++    "declaration": true,
++    "declarationMap": true,
++    "inlineSources": true,
++    "types": []
++  },
++  "include": ["src/**/*.ts"],
++  "exclude": [
++    "src/**/*.spec.ts",
++    "src/**/*.test.ts",
++    "vite.config.ts",
++    "vite.config.mts",
++    "vitest.config.ts",
++    "vitest.config.mts",
++    "src/**/*.test.tsx",
++    "src/**/*.spec.tsx",
++    "src/**/*.test.js",
++    "src/**/*.spec.js",
++    "src/**/*.test.jsx",
++    "src/**/*.spec.jsx",
++    "src/test-setup.ts"
++  ]
++}
+diff --git a/libs/shared/util-pricing/tsconfig.spec.json b/libs/shared/util-pricing/tsconfig.spec.json
+new file mode 100644
+index 0000000..5785a8a
+--- /dev/null
++++ b/libs/shared/util-pricing/tsconfig.spec.json
+@@ -0,0 +1,29 @@
++{
++  "extends": "./tsconfig.json",
++  "compilerOptions": {
++    "outDir": "../../../dist/out-tsc",
++    "types": [
++      "vitest/globals",
++      "vitest/importMeta",
++      "vite/client",
++      "node",
++      "vitest"
++    ]
++  },
++  "include": [
++    "vite.config.ts",
++    "vite.config.mts",
++    "vitest.config.ts",
++    "vitest.config.mts",
++    "src/**/*.test.ts",
++    "src/**/*.spec.ts",
++    "src/**/*.test.tsx",
++    "src/**/*.spec.tsx",
++    "src/**/*.test.js",
++    "src/**/*.spec.js",
++    "src/**/*.test.jsx",
++    "src/**/*.spec.jsx",
++    "src/**/*.d.ts"
++  ],
++  "files": ["src/test-setup.ts"]
++}
+diff --git a/libs/shared/util-pricing/vite.config.mts b/libs/shared/util-pricing/vite.config.mts
+new file mode 100644
+index 0000000..de5a064
+--- /dev/null
++++ b/libs/shared/util-pricing/vite.config.mts
+@@ -0,0 +1,29 @@
++/// <reference types='vitest' />
++import { defineConfig } from 'vite';
++import angular from '@analogjs/vite-plugin-angular';
++
++export default defineConfig(() => ({
++  root: import.meta.dirname,
++  cacheDir: '../../../node_modules/.vite/libs/shared/util-pricing',
++  resolve: {
++    tsconfigPaths: true,
++  },
++  plugins: [angular()],
++  // Uncomment this if you are using workers.
++  // worker: {
++  //  plugins: [],
++  // },
++  test: {
++    name: 'shared-util-pricing',
++    watch: false,
++    globals: true,
++    environment: 'jsdom',
++    include: ['{src,tests}/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
++    setupFiles: ['src/test-setup.ts'],
++    reporters: ['default'],
++    coverage: {
++      reportsDirectory: '../../../coverage/libs/shared/util-pricing',
++      provider: 'v8' as const,
++    },
++  },
++}));
+diff --git a/tsconfig.base.json b/tsconfig.base.json
+index ea4590f..a1bf8bf 100644
+--- a/tsconfig.base.json
++++ b/tsconfig.base.json
+@@ -34,6 +34,9 @@
+       ],
+       "@shop-ws/admin-feature-products": [
+         "./libs/admin/feature-products/src/index.ts"
++      ],
++      "@shop-ws/shared-util-pricing": [
++        "./libs/shared/util-pricing/src/index.ts"
+       ]
+     }
+   },

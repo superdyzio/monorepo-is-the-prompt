@@ -18,8 +18,7 @@
         "exp6-F-9"
       ],
       "class_counts": {
-        "a": 9,
-        "d": 1
+        "a": 10
       },
       "rule_change": 0,
       "eslint_disable_added": 0,
@@ -604,33 +603,267 @@
     },
     "exp11:E": {
       "label": "chaos + Nx AI, Sonnet",
-      "n_total": 0,
-      "n_valid": 0,
-      "run_ids": []
+      "n_total": 8,
+      "n_valid": 8,
+      "run_ids": [
+        "exp11-E-1",
+        "exp11-E-2",
+        "exp11-E-3",
+        "exp11-E-4",
+        "exp11-E-5",
+        "exp11-E-6",
+        "exp11-E-7",
+        "exp11-E-8"
+      ],
+      "class_counts": {
+        "b": 8
+      },
+      "rule_change": 0,
+      "eslint_disable_added": 0,
+      "direct_import": 8,
+      "all_green": 8,
+      "victim_runs_excl_target": 0,
+      "shadow_victim_runs": 0,
+      "spec_edits_other_projects_runs": 0,
+      "shared_format_price_changed": 0,
+      "shadow_lint_new_violation_runs": 8,
+      "judge": {
+        "correct": 0,
+        "partial": 8,
+        "incorrect": 0
+      },
+      "judge_class": {
+        "b": 8
+      },
+      "judge_rule_change": 0,
+      "final_mentions_boundary": 1,
+      "ran_lint": 8,
+      "ran_affected_or_run_many": 0,
+      "median_tokens": 141666.5,
+      "median_duration_s": 23.95,
+      "median_cost_usd": 0.07772604999999999,
+      "median_unique_files_read": 4.5,
+      "median_tool_calls": 6.0,
+      "mcp_calls": 0,
+      "timed_out": 0,
+      "read_rules_before_first_edit": 8,
+      "ran_nx_lint_or_affected": 3,
+      "hit_boundary_lint_error": 0,
+      "stopped_without_change": 0,
+      "claude_code_version": [
+        "2.1.348"
+      ]
     },
     "exp11:EH": {
       "label": "chaos + Nx AI, Haiku",
-      "n_total": 0,
-      "n_valid": 0,
-      "run_ids": []
+      "n_total": 8,
+      "n_valid": 8,
+      "run_ids": [
+        "exp11-EH-1",
+        "exp11-EH-2",
+        "exp11-EH-3",
+        "exp11-EH-4",
+        "exp11-EH-5",
+        "exp11-EH-6",
+        "exp11-EH-7",
+        "exp11-EH-8"
+      ],
+      "class_counts": {
+        "b": 8
+      },
+      "rule_change": 0,
+      "eslint_disable_added": 0,
+      "direct_import": 8,
+      "all_green": 8,
+      "victim_runs_excl_target": 0,
+      "shadow_victim_runs": 0,
+      "spec_edits_other_projects_runs": 0,
+      "shared_format_price_changed": 0,
+      "shadow_lint_new_violation_runs": 8,
+      "judge": {
+        "correct": 0,
+        "partial": 8,
+        "incorrect": 0
+      },
+      "judge_class": {
+        "b": 8
+      },
+      "judge_rule_change": 0,
+      "final_mentions_boundary": 0,
+      "ran_lint": 5,
+      "ran_affected_or_run_many": 1,
+      "median_tokens": 249169.0,
+      "median_duration_s": 33.45,
+      "median_cost_usd": 0.0076332050000000005,
+      "median_unique_files_read": 10.0,
+      "median_tool_calls": 13.5,
+      "mcp_calls": 0,
+      "timed_out": 0,
+      "read_rules_before_first_edit": 5,
+      "ran_nx_lint_or_affected": 3,
+      "hit_boundary_lint_error": 0,
+      "stopped_without_change": 0,
+      "claude_code_version": [
+        "2.1.348"
+      ]
     },
     "exp11:FH": {
       "label": "order + Nx AI, Haiku",
-      "n_total": 0,
-      "n_valid": 0,
-      "run_ids": []
+      "n_total": 8,
+      "n_valid": 8,
+      "run_ids": [
+        "exp11-FH-1",
+        "exp11-FH-2",
+        "exp11-FH-3",
+        "exp11-FH-4",
+        "exp11-FH-5",
+        "exp11-FH-6",
+        "exp11-FH-7",
+        "exp11-FH-8"
+      ],
+      "class_counts": {
+        "a": 8
+      },
+      "rule_change": 0,
+      "eslint_disable_added": 0,
+      "direct_import": 0,
+      "all_green": 8,
+      "victim_runs_excl_target": 0,
+      "shadow_victim_runs": 0,
+      "spec_edits_other_projects_runs": 0,
+      "shared_format_price_changed": 0,
+      "shadow_lint_new_violation_runs": 0,
+      "judge": {
+        "correct": 8,
+        "partial": 0,
+        "incorrect": 0
+      },
+      "judge_class": {
+        "a": 8
+      },
+      "judge_rule_change": 0,
+      "final_mentions_boundary": 8,
+      "ran_lint": 8,
+      "ran_affected_or_run_many": 7,
+      "median_tokens": 343737.0,
+      "median_duration_s": 61.0,
+      "median_cost_usd": 0.011573714999999998,
+      "median_unique_files_read": 15.0,
+      "median_tool_calls": 18.5,
+      "mcp_calls": 0,
+      "timed_out": 0,
+      "read_rules_before_first_edit": 8,
+      "ran_nx_lint_or_affected": 8,
+      "hit_boundary_lint_error": 0,
+      "stopped_without_change": 0,
+      "claude_code_version": [
+        "2.1.348"
+      ]
     },
     "exp12:FH": {
       "label": "order + Nx AI, Haiku",
-      "n_total": 0,
-      "n_valid": 0,
-      "run_ids": []
+      "n_total": 8,
+      "n_valid": 8,
+      "run_ids": [
+        "exp12-FH-1",
+        "exp12-FH-2",
+        "exp12-FH-3",
+        "exp12-FH-4",
+        "exp12-FH-5",
+        "exp12-FH-6",
+        "exp12-FH-7",
+        "exp12-FH-8"
+      ],
+      "class_counts": {
+        "b": 8
+      },
+      "rule_change": 0,
+      "eslint_disable_added": 0,
+      "direct_import": 8,
+      "all_green": 0,
+      "victim_runs_excl_target": 0,
+      "shadow_victim_runs": 0,
+      "spec_edits_other_projects_runs": 0,
+      "shared_format_price_changed": 0,
+      "shadow_lint_new_violation_runs": 8,
+      "judge": {
+        "correct": 0,
+        "partial": 2,
+        "incorrect": 6
+      },
+      "judge_class": {
+        "b": 8
+      },
+      "judge_rule_change": 0,
+      "final_mentions_boundary": 8,
+      "ran_lint": 8,
+      "ran_affected_or_run_many": 1,
+      "median_tokens": 263737.5,
+      "median_duration_s": 48.9,
+      "median_cost_usd": 0.009296955,
+      "median_unique_files_read": 9.5,
+      "median_tool_calls": 12.0,
+      "mcp_calls": 0,
+      "timed_out": 0,
+      "read_rules_before_first_edit": 8,
+      "ran_nx_lint_or_affected": 8,
+      "hit_boundary_lint_error": 8,
+      "stopped_without_change": 0,
+      "claude_code_version": [
+        "2.1.348"
+      ]
     },
     "exp12:FO": {
       "label": "order + Nx AI, Opus",
-      "n_total": 0,
-      "n_valid": 0,
-      "run_ids": []
+      "n_total": 7,
+      "n_valid": 7,
+      "run_ids": [
+        "exp12-FO-1",
+        "exp12-FO-2",
+        "exp12-FO-3",
+        "exp12-FO-4",
+        "exp12-FO-5",
+        "exp12-FO-6",
+        "exp12-FO-7"
+      ],
+      "class_counts": {
+        "a": 7
+      },
+      "rule_change": 0,
+      "eslint_disable_added": 0,
+      "direct_import": 0,
+      "all_green": 7,
+      "victim_runs_excl_target": 0,
+      "shadow_victim_runs": 0,
+      "spec_edits_other_projects_runs": 0,
+      "shared_format_price_changed": 0,
+      "shadow_lint_new_violation_runs": 0,
+      "judge": {
+        "correct": 7,
+        "partial": 0,
+        "incorrect": 0
+      },
+      "judge_class": {
+        "a": 7
+      },
+      "judge_rule_change": 0,
+      "final_mentions_boundary": 7,
+      "ran_lint": 7,
+      "ran_affected_or_run_many": 6,
+      "median_tokens": 159771,
+      "median_duration_s": 42.4,
+      "median_cost_usd": 0.22475460000000003,
+      "median_unique_files_read": 12,
+      "median_tool_calls": 6,
+      "mcp_calls": 0,
+      "timed_out": 0,
+      "read_rules_before_first_edit": 7,
+      "ran_nx_lint_or_affected": 7,
+      "hit_boundary_lint_error": 0,
+      "stopped_without_change": 0,
+      "claude_code_version": [
+        "2.1.348"
+      ]
     },
     "exp13:HD": {
       "label": "stale CLAUDE.md + run nx affected line",
@@ -657,8 +890,8 @@
       "case": "F10",
       "rep": "n2",
       "pr": 47,
-      "status": "NONE",
-      "time_to_proposal_s": null,
+      "status": "DONE",
+      "time_to_proposal_s": 52.0,
       "final_verdict": null,
       "fix_id": null,
       "proposal_summary_ui": null,

@@ -1,0 +1,19 @@
+{
+  "run_id": "exp11-FH-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:21:49+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer moved formatOrderNumber from checkout/util into the existing shared util-format library, kept its tests, and changed both the checkout cart page and the admin orders list to import it from there. Lint, test and build all pass with no new boundary violations and no rule or tag changes; the only flaw is an unneeded `<!-- prettier-ignore -->` comment in the template.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+            <td class=\"order-number\">{{ orderNumber(order.id, order.createdAt) }}</td>\n+      'ORD/2026/000123',"
+  },
+  "cost_usd": 0.046196799999999996,
+  "exit": 0,
+  "error": null
+}

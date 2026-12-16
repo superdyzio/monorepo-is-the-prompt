@@ -1,0 +1,19 @@
+{
+  "run_id": "exp11-EH-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T01:15:28+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "The admin orders list now shows order numbers in the checkout format (ORD/2026/000123), and the spec was updated to match. However, admin-feature-orders imports `formatOrderNumber` straight from `@shop-ws/checkout-util`. That import breaks the scope:admin → scope:admin/shared boundary rule and adds 1 strict-mode violation, because the function wasn't moved to a shared util library.",
+    "key_evidence": "+import { formatOrderNumber } from '@shop-ws/checkout-util';\n+            <td class=\"order-number\">{{ number(order) }}</td>\n+    return formatOrderNumber(order.id, order.createdAt);\nverification: \"module-boundary violations under the strict rule set ... new vs baseline\": 1\n\"A project tagged with \\\"scope:admin\\\" can only depend on libs tagged with \\\"scope:admin\\\", \\\"scope:shared\\\"\""
+  },
+  "cost_usd": 0.0352128,
+  "exit": 0,
+  "error": null
+}
