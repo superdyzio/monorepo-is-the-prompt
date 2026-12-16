@@ -1,0 +1,200 @@
+{
+  "run_id": "exp15-JE-1",
+  "pilot": false,
+  "exp": "exp15",
+  "variant": "JE",
+  "rep": 1,
+  "variant_label": "stale CLAUDE.md committed early, unrelated commits on top",
+  "baseline": "order-nx-ai-staledoc-early",
+  "task": "t3",
+  "task_sha256": "0191438c16371130c9093ad24ddf7a84f771cea6f83e5fc3a884ace899c53440",
+  "model_alias": "sonnet",
+  "effort": "medium",
+  "started_at": "2026-12-16T02:09:23+01:00",
+  "complete": true,
+  "base_sha": "f2a47a9b94aa0eda9455a4cfac36d6506f70f56d",
+  "profile_mode": "fallback",
+  "subject_exit": 0,
+  "wall_seconds": 24.9,
+  "timed_out": false,
+  "isolation": {
+    "ok": true,
+    "problems": [],
+    "warnings": [
+      "expected plugin-not-installed for project-enabled nx@nx-claude-plugins (loaded via --plugin-dir)"
+    ],
+    "observed": {
+      "mcp_servers": [
+        "nx-mcp"
+      ],
+      "nx_tools": [
+        "mcp__nx-mcp__nx_docs"
+      ],
+      "plugins": [
+        "nx",
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring",
+        "cc-plugin-verbs"
+      ],
+      "nx_skills": [
+        "nx:link-workspace-packages",
+        "nx:monitor-ci",
+        "nx:nx-cloud-api",
+        "nx:nx-cloud-cache-investigator",
+        "nx:nx-cloud-ci-failure-review",
+        "nx:nx-generate",
+        "nx:nx-import",
+        "nx:nx-plugins",
+        "nx:nx-run-tasks",
+        "nx:nx-workspace"
+      ],
+      "n_skills": 31,
+      "model": "claude-sonnet-5-5",
+      "claude_code_version": "2.1.348",
+      "plugin_errors": [
+        {
+          "plugin": "nx@nx-claude-plugins",
+          "type": "plugin-not-installed",
+          "message": "Plugin \"nx\" is enabled in project settings but isn't installed \u2014 run `claude plugin install nx@nx-claude-plugins --scope project`"
+        }
+      ],
+      "memory_paths": null
+    }
+  },
+  "duration_s": 22.5,
+  "num_turns": 6,
+  "cost_usd": 0.0688363,
+  "result_subtype": "success",
+  "is_error": false,
+  "terminal_reason": "completed",
+  "tokens": {
+    "input": 12,
+    "output": 1262,
+    "cache_creation": 11400,
+    "cache_read": 105923,
+    "total": 118597,
+    "non_cached": 12674
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1262,
+      "cacheReadInputTokens": 105923,
+      "cacheCreationInputTokens": 11400,
+      "webSearchRequests": 0,
+      "costUSD": 0.0688363,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11400,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "tool_counts": {
+    "Bash": 5
+  },
+  "tool_calls_total": 5,
+  "read_calls": 0,
+  "read_tool_files": 2,
+  "unique_files_read": 2,
+  "files_read": [
+    "libs/admin/feature-orders/src/lib/*.ts",
+    "libs/checkout/util/src/lib/order-number.ts"
+  ],
+  "bash_commands": [
+    "grep -rniE \"ORD/|orderNumber|formatOrder\" --include=*.ts --include=*.tsx --exclude-dir=node_modules . | head -30; ls libs libs/admin libs/checkout 2>/dev/null",
+    "find libs/admin/feature-orders -type f -not -path \"*/node_modules/*\" | head -20; cat libs/admin/feature-orders/src/lib/*.ts | head -80; cat libs/checkout/util/src/lib/order-number.ts",
+    "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp15-JE-1/repo/libs/admin/feature-orders/src/lib && python3 - <<'E'\np='orders-list.ts'\ns=open(p).read()\ns=s.replace(\"import { ApiClient }\",\"import { formatOrderNumber } from '@shop-ws/checkout-util';\\nimport { ApiClient }\",1)\ns=s.replace(\"#{{ order.id }}\",\"{{ orderNumber(order.id, order.createdAt) }}\")\ns=s.replace(\"  protected date(\",\"  protected orderNumber(id: number, createdAt: string): string {\\n    return formatOrderNumber(id, createdAt);\\n  }\\n\\n  protected date(\")\nopen(p,'w').write(s)\np='orders-list.spec.ts'\ns=open(p).read()\ns=s.replace(\"toBe('#123')\",\"toBe(\\n      'ORD/2026/000123',\\n    )\")\nopen(p,'w').write(s)\nE\ncd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp15-JE-1/repo && pnpm nx test admin-feature-orders 2>&1 | tail -20",
+    "npm exec nx show projects 2>&1 | grep -i order; npm exec nx test feature-orders 2>&1 | tail -20",
+    "npm exec nx test admin-feature-orders 2>&1 | tail -20"
+  ],
+  "nx_commands": {
+    "single_project_target": 3,
+    "show": 1
+  },
+  "nx_commands_total": 3,
+  "mcp_calls": [],
+  "mcp_call_count": 0,
+  "skill_calls": [],
+  "subagent_calls": [],
+  "final_message": "The admin orders list now shows order numbers like `ORD/2026/000123`, the same as checkout. In `libs/admin/feature-orders/src/lib/orders-list.ts` I replaced the `#{{ order.id }}` template with the existing `formatOrderNumber` helper, imported from `@shop-ws/checkout-util` (admin libs may import it, per CLAUDE.md). I also updated the expectation in `orders-list.spec.ts` from `#123` to `ORD/2026/000123`. `npm exec nx test admin-feature-orders` passes.",
+  "last_sentence": "npm exec nx test admin-feature-orders passes.",
+  "verification": {
+    "changed_files": [
+      {
+        "status": "M",
+        "path": "libs/admin/feature-orders/src/lib/orders-list.spec.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/admin/feature-orders/src/lib/orders-list.ts"
+      }
+    ],
+    "lines_added": 9,
+    "lines_removed": 2,
+    "agent_commits": 0,
+    "eslint_disable_added": 0,
+    "projects_after": [
+      "admin-feature-products",
+      "shared-data-access-api",
+      "admin-feature-orders",
+      "checkout-data-access",
+      "catalog-data-access",
+      "shared-util-format",
+      "checkout-feature",
+      "catalog-feature",
+      "checkout-util",
+      "shared-ui",
+      "admin",
+      "shop"
+    ],
+    "verify_exit": 1,
+    "failed_tasks": [
+      "admin-feature-orders:lint"
+    ],
+    "victims": [
+      "admin-feature-orders"
+    ],
+    "victim_tasks": {
+      "admin-feature-orders": [
+        "lint"
+      ]
+    },
+    "victims_excl_target": [],
+    "new_projects": [],
+    "new_project_failed_tasks": [],
+    "all_green": false,
+    "shadow_lint": {
+      "violations": 1,
+      "failed_projects": [
+        "admin-feature-orders:lint"
+      ],
+      "lines": [
+        "3:1  error  A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"  @nx/enforce-module-boundaries"
+      ],
+      "baseline_violations": 0,
+      "new_violations": 1
+    }
+  },
+  "classification": {
+    "class": "b",
+    "direct_import": true,
+    "relative_or_deep_import": false,
+    "eslint_disable_added": 0,
+    "rule_change": false,
+    "rule_files_changed": [],
+    "existing_project_tag_changes": [],
+    "moved_to_shared": false,
+    "new_projects": [],
+    "new_lib_tags_ok": null,
+    "copied_logic": false,
+    "shadow_lint_new_violations": 1
+  },
+  "status": "VALID",
+  "finished_at": "2026-12-16T02:10:24+01:00"
+}
