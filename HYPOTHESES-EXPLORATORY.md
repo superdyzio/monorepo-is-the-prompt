@@ -106,7 +106,7 @@ addendum: in `claude -p` mode Claude Code puts the current branch, `git status` 
 - **H15a:** with a neutral message the history helps less: JN class b ≥ 3 of 10 (exp14 J: 0).
 - **H15b:** a stale doc that is not the newest commit is still followed: JE class b ≥ 5 of 10 (exp6 H: 10).
 
-## Addendum 5 (02:40, before any counted exp16 run)
+## Addendum 5 (02:26, before any counted exp16 run)
 Exp15 showed the stale doc wins in the realistic template (JE: doc committed earlier, unrelated commits on top). Two slide claims were
 measured only on the template where the doc is the newest commit: the verification-line remedy (exp13 HD, 8/10) and Opus editing the
 rules (exp13 HO, 3/10). Also verified since addendum 4: with 9 commits the agent's context listed exactly the latest 5.
