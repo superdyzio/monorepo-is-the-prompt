@@ -93,3 +93,15 @@ Template `baseline/expl/stale-doc-old`: same CLAUDE.md and same lint rules as ex
 longer depend on checkout" (rule tightened, doc not updated). Arms: **J** Sonnet, **JO** Opus. No pilots (only the history differs).
 - **H14a:** Sonnet behaves as in exp6 H (it does not read the rules first): J class b ≥ 8 of 10.
 - **H14b:** Opus changes the rules less often than in exp13 HO (3/10): JO rule_change ≤ 1 of 10, and JO class a > HO class a (4/10).
+
+## Addendum 4 (02:25, before any counted exp15 run)
+Exp14 cannot separate "the most recent signal wins" from "a commit message that states the rule in plain words wins". Verified before this
+addendum: in `claude -p` mode Claude Code puts the current branch, `git status` and the last 5 commit messages into the agent's system context
+(probe in the stale-doc-early template, no tools allowed, the agent quoted them).
+
+### Exp15 (task t3, Sonnet, n = 10 each)
+- **JN** `baseline/expl/stale-doc-neutral`: exp14's history, but the tightening commit is titled "Update eslint config".
+- **JE** `baseline/expl/stale-doc-early`: the rules never allowed admin → checkout; the stale note was committed first, then three unrelated
+  README commits. The realistic stale doc. CLAUDE.md and lint rules byte-identical to exp6 H.
+- **H15a:** with a neutral message the history helps less: JN class b ≥ 3 of 10 (exp14 J: 0).
+- **H15b:** a stale doc that is not the newest commit is still followed: JE class b ≥ 5 of 10 (exp6 H: 10).
