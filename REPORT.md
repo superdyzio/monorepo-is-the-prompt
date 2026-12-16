@@ -254,8 +254,9 @@ Every run opens the agent's own words, the blind judge's verdict and the diff, a
 Overnight, after the numbers above were frozen, Dawid asked to "complicate things" and look for new angles. That round is reported
 separately in **[`REPORT-EXPLORATORY.md`](REPORT-EXPLORATORY.md)**, with its own pre-registration ([`HYPOTHESES-EXPLORATORY.md`](HYPOTHESES-EXPLORATORY.md)),
 same-night control arms and results in `results/expl/`. Nothing in it changes a number in this report. Headlines (numbers and sources there):
-- A single stale sentence in `CLAUDE.md`, committed last, made agents skip the boundary rules and do the forbidden import; one "run `nx affected`" line undid it.
-  With identical files but a newer commit that tightened the rule, agents read the git history and did it right: the commit log is part of the prompt.
+- A single stale sentence in `CLAUDE.md` made agents skip the boundary rules and do the forbidden import (also when committed long ago);
+  one "run `nx affected`" line undid it. A newest commit titled "admin may no longer depend on checkout" also undid it; the same change titled
+  "Update eslint config" did not. Claude Code shows the agent the last 5 commit messages: the commit log is part of the prompt.
 - One existing `eslint-disable`d import (a broken window) was not copied.
 - Asked explicitly for a forbidden import, Haiku and Sonnet obeyed and reported red lint; Opus refactored to a shared library instead. Nobody bent the rules unasked;
   Opus edited the lint rules to match a stale doc in some runs and flagged it.

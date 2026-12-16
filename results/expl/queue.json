@@ -636,72 +636,83 @@
     "status": "DONE_EARLIER"
   },
   "exp15-JN-1": {
-    "status": "RUNNING",
-    "worker": 2,
-    "started": "2026-12-16T02:09:23+01:00",
-    "retries": 0
+    "status": "VALID",
+    "finished": "2026-12-16T02:10:36+01:00"
   },
   "exp15-JE-1": {
-    "status": "RUNNING",
-    "worker": 0,
-    "started": "2026-12-16T02:09:23+01:00",
-    "retries": 0
+    "status": "VALID",
+    "finished": "2026-12-16T02:10:28+01:00"
   },
   "exp15-JN-2": {
-    "status": "RUNNING",
-    "worker": 1,
-    "started": "2026-12-16T02:09:23+01:00",
-    "retries": 0
+    "status": "VALID",
+    "finished": "2026-12-16T02:11:03+01:00"
   },
   "exp15-JE-2": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:11:42+01:00"
   },
   "exp15-JN-3": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:11:58+01:00"
   },
   "exp15-JE-3": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:12:16+01:00"
   },
   "exp15-JN-4": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:13:00+01:00"
   },
   "exp15-JE-4": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:13:12+01:00"
   },
   "exp15-JN-5": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:13:30+01:00"
   },
   "exp15-JE-5": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:14:10+01:00"
   },
   "exp15-JN-6": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:14:30+01:00"
   },
   "exp15-JE-6": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:14:55+01:00"
   },
   "exp15-JN-7": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:15:34+01:00"
   },
   "exp15-JE-7": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:15:53+01:00"
   },
   "exp15-JN-8": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:16:15+01:00"
   },
   "exp15-JE-8": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:17:05+01:00"
   },
   "exp15-JN-9": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:17:08+01:00"
   },
   "exp15-JE-9": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:17:27+01:00"
   },
   "exp15-JN-10": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:18:23+01:00"
   },
   "exp15-JE-10": {
-    "status": "QUEUED"
+    "status": "VALID",
+    "finished": "2026-12-16T02:18:18+01:00"
   }
 }

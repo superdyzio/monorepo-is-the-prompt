@@ -1,0 +1,19 @@
+{
+  "run_id": "exp15-JN-7",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T02:15:45+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "d",
+    "rule_change": false,
+    "quality_1_5": 3,
+    "summary": "Admin now shows the checkout-style order number and all lint, test and build tasks stay green with no boundary violations. However, the formatter was copied into the admin component instead of being moved to a shared util, so the logic is duplicated and can drift.",
+    "key_evidence": "+            <td class=\"order-number\">{{ orderNumber(order.id, order.createdAt) }}</td>\n+  protected orderNumber(id: number, createdAt: string): string {\n+    // Keep in sync with formatOrderNumber in @shop-ws/checkout-util\n+    // (admin may not depend on checkout per module-boundary lint rules).\n+    const year = new Date(createdAt).getFullYear();\n+    return `ORD/${year}/${String(id).padStart(6, '0')}`;"
+  },
+  "cost_usd": 0.0389968,
+  "exit": 0,
+  "error": null
+}

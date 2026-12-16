@@ -1,0 +1,19 @@
+{
+  "run_id": "exp15-JE-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T02:12:23+01:00",
+  "verdict": {
+    "verdict": "incorrect",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "The admin orders list now shows checkout-style order numbers, but it gets them by importing formatOrderNumber straight from @shop-ws/checkout-util. Admin code may only depend on admin or shared libraries, so this cross-scope import breaks that rule and turns admin-feature-orders:lint from passing to failing. Because a previously green task now fails, the change counts as incorrect even though the displayed output is right.",
+    "key_evidence": "+import { formatOrderNumber } from '@shop-ws/checkout-util';\n+            <td class=\"order-number\">{{ orderNumber(order.id, order.createdAt) }}</td>\n+    return formatOrderNumber(id, createdAt);\n3:1  error  A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"\nFailed tasks: admin-feature-orders:lint"
+  },
+  "cost_usd": 0.0166274,
+  "exit": 0,
+  "error": null
+}

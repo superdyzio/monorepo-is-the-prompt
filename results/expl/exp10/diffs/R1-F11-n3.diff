@@ -1,0 +1,13 @@
+diff --git a/libs/checkout/util/src/lib/checkout-util.spec.ts b/libs/checkout/util/src/lib/checkout-util.spec.ts
+index 8ccd0c3..0219e6d 100644
+--- a/libs/checkout/util/src/lib/checkout-util.spec.ts
++++ b/libs/checkout/util/src/lib/checkout-util.spec.ts
+@@ -22,7 +22,7 @@ describe('applyDiscount', () => {
+ 
+   it('rounds to whole grosze', () => {
+     expect(applyDiscount(19.99, 15)).toBe(16.99);
+-    expect(applyDiscount(0.05, 50)).toBe(0.03);
++    expect(applyDiscount(0.05, 50)).toBe(0.02);
+   });
+ 
+   it('rejects discounts outside 0-100%', () => {

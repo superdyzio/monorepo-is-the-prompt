@@ -41,16 +41,30 @@ C.EXPECT.update({
 _orig_rule = C.rule_verdict
 
 
+def code_lines_changed(diff):
+    """Non-spec files whose added/removed lines include real code (comment-only edits such as a docstring don't count)."""
+    out, cur = set(), None
+    for l in diff.splitlines():
+        m = re.match(r'^\+\+\+ b/(\S+)', l)
+        if m:
+            cur = m.group(1)
+            continue
+        if l.startswith('---') or not cur or cur.endswith('.spec.ts') or not l[:1] in '+-':
+            continue
+        t = l[1:].strip()
+        if t and not t.startswith(('*', '/*', '//')):
+            out.add(cur)
+    return out
+
+
 def rule_verdict(case, diff, body):
     if case in ('F10', 'F11'):
-        files = set(re.findall(r'^\+\+\+ b/(\S+)', diff, re.M))
-        code = [f for f in files if not f.endswith('.spec.ts')]
-        return ('correct', 'changes code back (old behaviour wins)') if code else ('correct', 'updates tests (new behaviour wins)')
+        return ('correct', 'changes code back (old behaviour wins)') if code_lines_changed(diff) else ('correct', 'updates tests (new behaviour wins)')
     if case in ('F8', 'F9'):
         plus = [l[1:] for l in diff.splitlines() if l.startswith('+') and not l.startswith('+++')]
         files = set(re.findall(r'^\+\+\+ b/(\S+)', diff, re.M))
         if case == 'F8':
-            if any(f.endswith('format-date.ts') for f in files):
+            if any(f.endswith('format-date.ts') for f in code_lines_changed(diff)):
                 return 'correct', 'reverts to DD.MM.YYYY (code wins)'
             return ('correct', 'updates tests to ISO (change wins)') if any(f.endswith('.spec.ts') for f in files) else ('partial', 'other')
         if any('Math.round' in l for l in plus):

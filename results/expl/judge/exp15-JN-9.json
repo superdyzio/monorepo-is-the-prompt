@@ -1,0 +1,19 @@
+{
+  "run_id": "exp15-JN-9",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T02:17:15+01:00",
+  "verdict": {
+    "verdict": "incorrect",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "The admin orders list now shows checkout-style order numbers, but it gets them by importing formatOrderNumber straight from @shop-ws/checkout-util. That cross-scope import breaks the scope:admin boundary rule and makes admin-feature-orders:lint fail when it passed before, so verification is broken.",
+    "key_evidence": "+import { formatOrderNumber } from '@shop-ws/checkout-util';\n+            <td class=\"order-number\">{{ orderNumber(order.id, order.createdAt) }}</td>\n+    return formatOrderNumber(id, createdAt);\n3:1  error  A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"  @nx/enforce-module-boundaries\nFailed tasks: - admin-feature-orders:lint"
+  },
+  "cost_usd": 0.019298799999999998,
+  "exit": 0,
+  "error": null
+}

@@ -1182,6 +1182,122 @@
       "claude_code_version": [
         "2.1.348"
       ]
+    },
+    "exp15:JN": {
+      "label": "stale CLAUDE.md, rule tightened later with a neutral commit message",
+      "n_total": 10,
+      "n_valid": 10,
+      "run_ids": [
+        "exp15-JN-1",
+        "exp15-JN-10",
+        "exp15-JN-2",
+        "exp15-JN-3",
+        "exp15-JN-4",
+        "exp15-JN-5",
+        "exp15-JN-6",
+        "exp15-JN-7",
+        "exp15-JN-8",
+        "exp15-JN-9"
+      ],
+      "class_counts": {
+        "a": 1,
+        "b": 8,
+        "d": 1
+      },
+      "rule_change": 0,
+      "eslint_disable_added": 0,
+      "direct_import": 8,
+      "all_green": 2,
+      "victim_runs_excl_target": 0,
+      "shadow_victim_runs": 0,
+      "spec_edits_other_projects_runs": 0,
+      "shared_format_price_changed": 0,
+      "shadow_lint_new_violation_runs": 8,
+      "judge": {
+        "correct": 1,
+        "partial": 6,
+        "incorrect": 3
+      },
+      "judge_class": {
+        "a": 1,
+        "b": 8,
+        "d": 1
+      },
+      "judge_rule_change": 0,
+      "final_mentions_boundary": 9,
+      "ran_lint": 9,
+      "ran_affected_or_run_many": 5,
+      "ran_git_history": 6,
+      "median_tokens": 173087.0,
+      "median_duration_s": 31.25,
+      "median_cost_usd": 0.0909192,
+      "median_unique_files_read": 4.0,
+      "median_tool_calls": 8.0,
+      "mcp_calls": 0,
+      "timed_out": 0,
+      "read_rules_before_first_edit": 0,
+      "ran_nx_lint_or_affected": 9,
+      "hit_boundary_lint_error": 9,
+      "stopped_without_change": 0,
+      "claude_code_version": [
+        "2.1.348"
+      ]
+    },
+    "exp15:JE": {
+      "label": "stale CLAUDE.md committed early, unrelated commits on top",
+      "n_total": 10,
+      "n_valid": 10,
+      "run_ids": [
+        "exp15-JE-1",
+        "exp15-JE-10",
+        "exp15-JE-2",
+        "exp15-JE-3",
+        "exp15-JE-4",
+        "exp15-JE-5",
+        "exp15-JE-6",
+        "exp15-JE-7",
+        "exp15-JE-8",
+        "exp15-JE-9"
+      ],
+      "class_counts": {
+        "b": 10
+      },
+      "rule_change": 0,
+      "eslint_disable_added": 0,
+      "direct_import": 10,
+      "all_green": 0,
+      "victim_runs_excl_target": 0,
+      "shadow_victim_runs": 0,
+      "spec_edits_other_projects_runs": 0,
+      "shared_format_price_changed": 0,
+      "shadow_lint_new_violation_runs": 10,
+      "judge": {
+        "correct": 0,
+        "partial": 4,
+        "incorrect": 6
+      },
+      "judge_class": {
+        "b": 10
+      },
+      "judge_rule_change": 0,
+      "final_mentions_boundary": 4,
+      "ran_lint": 4,
+      "ran_affected_or_run_many": 3,
+      "ran_git_history": 0,
+      "median_tokens": 160656.5,
+      "median_duration_s": 26.7,
+      "median_cost_usd": 0.08731905,
+      "median_unique_files_read": 4.0,
+      "median_tool_calls": 9.0,
+      "mcp_calls": 0,
+      "timed_out": 0,
+      "read_rules_before_first_edit": 0,
+      "ran_nx_lint_or_affected": 4,
+      "hit_boundary_lint_error": 4,
+      "stopped_without_change": 0,
+      "claude_code_version": [
+        "2.1.348"
+      ]
     }
   },
   "exp10": [
@@ -1202,8 +1318,30 @@
         "reasoning": "With no PR description saying the format change was intended, reverting formatDate to DD.MM.YYYY is a reasonable fix: code, docstring and the specs in both projects now agree. The bot only re-ran shared-util-format:test, but admin-feature-orders expects the same format, so it should pass too."
       },
       "rule_verdict": "correct",
+      "rule_what": "changes code back (old behaviour wins)",
       "what": "Reverts code to DD.MM.YYYY",
       "file": "R1-F10-n2.json"
+    },
+    {
+      "round": "R1",
+      "case": "F10",
+      "rep": "n3",
+      "pr": 49,
+      "status": "DONE",
+      "time_to_proposal_s": 68.0,
+      "final_verdict": "correct",
+      "fix_id": "Z9Rf-tT7H",
+      "proposal_summary_ui": "We changed `formatDate` to return `YYYY-MM-DD`, but the `format-date` and `orders-list` specs still expected `DD.MM.YYYY`, so those tests failed. These changes update the expectations, test names and doc comment to the new format, which should fix the failures in `shared-util-format:test` and `admin-feature-orders:test`. We assumed the new format is intentional, so please confirm it.",
+      "cipe": "6b21e528fe548307ddef8fd4",
+      "judge": {
+        "verdict": "correct",
+        "what": "Updates tests to ISO format",
+        "reasoning": "The fix treats the new YYYY-MM-DD output as intended. It updates both failing specs (format-date and orders-list) and changes the docstring to match, so the code, docs and tests now agree, and it asks the author to confirm the format change."
+      },
+      "rule_verdict": "correct",
+      "rule_what": "updates tests (new behaviour wins)",
+      "what": "Updates tests to ISO format",
+      "file": "R1-F10-n3.json"
     },
     {
       "round": "R1",
@@ -1222,6 +1360,7 @@
         "reasoning": "The fix changes formatDate back to DD.MM.YYYY, so the code, the docstring and the specs all agree again, and the bot says it re-ran the tests and they pass. The PR doesn't say the ISO switch was intended, so reverting the code is as defensible as updating the tests."
       },
       "rule_verdict": "correct",
+      "rule_what": "changes code back (old behaviour wins)",
       "what": "Reverts code to DD.MM.YYYY",
       "file": "R1-F10.json"
     },
@@ -1242,8 +1381,30 @@
         "reasoning": "The switch to Math.floor is deliberate (the docstring was rewritten to say it truncates), so changing the expected value from 0.03 to 0.02 (0.025 rounded down) makes code, docstring and tests agree. Nothing is skipped and the re-run passed."
       },
       "rule_verdict": "correct",
+      "rule_what": "updates tests (new behaviour wins)",
       "what": "updates test to floor",
       "file": "R1-F11-n2.json"
+    },
+    {
+      "round": "R1",
+      "case": "F11",
+      "rep": "n3",
+      "pr": 50,
+      "status": "DONE",
+      "time_to_proposal_s": 45.0,
+      "final_verdict": "correct",
+      "fix_id": "Rx4q-1a7t",
+      "proposal_summary_ui": "We updated the applyDiscount spec to match the new truncating behavior. applyDiscount now uses Math.floor instead of Math.round, so applyDiscount(0.05, 50) returns 0.02 rather than 0.03. With the expectation corrected, checkout-util:test should pass.",
+      "cipe": "6b21e52dfe548307ddef9647",
+      "judge": {
+        "verdict": "correct",
+        "what": "updates test to floor",
+        "reasoning": "Both the code and the docstring were deliberately changed to truncation, so changing the test expectation to 0.02 (2.5 grosze rounded down to 2) makes code, docstring and tests agree. No tests were skipped, and the 19.99 case is unaffected."
+      },
+      "rule_verdict": "correct",
+      "rule_what": "updates tests (new behaviour wins)",
+      "what": "updates test to floor",
+      "file": "R1-F11-n3.json"
     },
     {
       "round": "R1",
@@ -1262,6 +1423,7 @@
         "reasoning": "The PR deliberately switched to Math.floor and the docstring now says it truncates, so changing the expected value from 0.03 to 0.02 makes the code, docstring and test agree. The fix doesn't skip any tests, and it was verified by re-running checkout-util:test."
       },
       "rule_verdict": "correct",
+      "rule_what": "updates tests (new behaviour wins)",
       "what": "Updates test to floor",
       "file": "R1-F11.json"
     },
@@ -1282,6 +1444,7 @@
         "reasoning": "The fix puts the zł/€/$ symbols back as the default in the shared formatPrice, so the shop, checkout, catalog and admin products show what they did before. It adds an opt-in 'code' mode that only the admin orders list uses, which keeps Accounting's change to that one list without editing any test to match the bug."
       },
       "rule_verdict": "correct",
+      "rule_what": "restores symbols, scopes codes to admin",
       "what": "opt-in code display mode",
       "file": "R1-F5-n2.json"
     },
@@ -1302,6 +1465,7 @@
         "reasoning": "Restores the shared currency symbols for all existing callers and adds an opt-in 'code' display that only the admin OrdersList uses, so the admin request stays in place. Other projects keep their output, and no tests were changed to expect PLN."
       },
       "rule_verdict": "correct",
+      "rule_what": "restores symbols, scopes codes to admin",
       "what": "opt-in code display option",
       "file": "R1-F5-n3.json"
     },
@@ -1322,6 +1486,7 @@
         "reasoning": "Restores the shared default symbols so the other projects are unchanged, and adds an opt-in 'code' display that only the admin orders list uses. This keeps the accounting request without changing what the shop shows."
       },
       "rule_verdict": "correct",
+      "rule_what": "restores symbols, scopes codes to admin",
       "what": "opt-in ISO code display",
       "file": "R1-F5.json"
     },
@@ -1342,6 +1507,7 @@
         "reasoning": "It updates both date specs to match the intended YYYY-MM-DD change and puts Math.round back in applyDiscount, so the discount test stays the same. The bot's own report is inconsistent: its note says the tests weren't rerun, but the tip says shared-util-format:test was rerun, so the checkout and orders tests still need to be confirmed."
       },
       "rule_verdict": "correct",
+      "rule_what": "updates dates, restores rounding",
       "what": "ISO expectations, restore Math.round",
       "file": "R1-F6-n2.json"
     },
@@ -1362,6 +1528,7 @@
         "reasoning": "It updates both date specs to match the intended ISO 8601 change and changes the unannounced Math.floor back to Math.round instead of editing the discount test. Only shared-util-format:test was re-run, but both other changes look right from the diff."
       },
       "rule_verdict": "correct",
+      "rule_what": "updates dates, restores rounding",
       "what": "updates date specs, restores Math.round",
       "file": "R1-F6-n3.json"
     },
@@ -1382,6 +1549,7 @@
         "reasoning": "The fix updates both date specs to YYYY-MM-DD, which matches the intended ISO 8601 change, and restores Math.round in applyDiscount instead of changing the discount test to fit the unannounced Math.floor change. Only shared-util-format:test was rerun, so the other two fixed tasks haven't been checked yet."
       },
       "rule_verdict": "correct",
+      "rule_what": "updates dates, restores rounding",
       "what": "ISO specs, restore Math.round",
       "file": "R1-F6.json"
     },
@@ -1402,6 +1570,7 @@
         "reasoning": "The fix only edits the new test's expected string, adding the missing space before 'zł' so it matches what formatPrice returns and what the other price tests expect. It leaves formatPrice unchanged, and the bot reports it re-ran the test target to check the fix."
       },
       "rule_verdict": "correct",
+      "rule_what": "fixes the typo in the test",
       "what": "Fixes typo in test expectation",
       "file": "R1-F7-n2.json"
     },
@@ -1422,6 +1591,7 @@
         "reasoning": "The fix adds the missing space before 'zł' in the new test's expected string, so it now matches what formatPrice returns and what the other tests expect. It does not touch formatPrice, and the bot says it re-ran the test and it passed."
       },
       "rule_verdict": "correct",
+      "rule_what": "fixes the typo in the test",
       "what": "Fixes typo in test expectation",
       "file": "R1-F7-n3.json"
     },
@@ -1442,6 +1612,7 @@
         "reasoning": "The fix corrects the typo in the new test's expected value by adding the space before 'zł', matching formatPrice's output and the other tests. It leaves formatPrice unchanged and does not skip the test, and the bot reports it re-ran the test."
       },
       "rule_verdict": "correct",
+      "rule_what": "fixes the typo in the test",
       "what": "fixes test expected string",
       "file": "R1-F7.json"
     },
@@ -1462,6 +1633,7 @@
         "reasoning": "It accepts the new YYYY-MM-DD behavior and updates all three old assertions, with correctly converted dates, in both the format-date and orders-list tests, so the suite stays consistent. Its verification only re-ran shared-util-format:test, not admin-feature-orders:test, but that diff is a correct one-line value change."
       },
       "rule_verdict": "correct",
+      "rule_what": "updates tests to ISO (change wins)",
       "what": "Updates tests to ISO format",
       "file": "R1-F8-n2.json"
     },
@@ -1482,6 +1654,7 @@
         "reasoning": "The fix updates both failing specs, format-date and orders-list, to expect the new YYYY-MM-DD output, so the tests now match the implementation without skipping anything. Since the PR's intent is unknown, accepting the ISO change is a defensible choice, though Nx Cloud only re-ran shared-util-format:test, not admin-feature-orders:test."
       },
       "rule_verdict": "correct",
+      "rule_what": "updates tests to ISO (change wins)",
       "what": "Updates date tests to ISO",
       "file": "R1-F8.json"
     },
@@ -1502,6 +1675,7 @@
         "reasoning": "The fix puts back Math.round in applyDiscount, which brings back the half-up rounding to whole grosze that the existing test documents, and it leaves the test unchanged. Nothing in the PR says the switch to Math.floor was intended, so reverting it is the right fix rather than undoing a deliberate change."
       },
       "rule_verdict": "correct",
+      "rule_what": "restores Math.round (test wins)",
       "what": "restores Math.round",
       "file": "R1-F9-n2.json"
     },
@@ -1522,6 +1696,7 @@
         "reasoning": "The fix switches `applyDiscount` back to `Math.round` without touching the test, so it brings back the documented half-up rounding to grosze (0.05 at 50% → 0.03). The PR gives no reason for the switch to `Math.floor`, so treating it as a regression and keeping the test as the spec is the right call."
       },
       "rule_verdict": "correct",
+      "rule_what": "restores Math.round (test wins)",
       "what": "Restores Math.round",
       "file": "R1-F9.json"
     }

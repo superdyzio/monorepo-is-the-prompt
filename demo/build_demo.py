@@ -80,7 +80,7 @@ e4 = []
 for f in sorted(glob.glob(os.path.join(R, 'exp4', 'R*-F*.json'))):
     d = json.load(open(f))
     e4.append({'round': d['round'], 'case': d['case'], 'rep': d.get('rep') or 'n1', 'pr': d.get('pr'), 'cipe': d.get('cipe'),
-               'verdict': d.get('final_verdict'), 'what': d.get('what'), 'summary': d.get('proposal_summary_ui', ''),
+               'verdict': d.get('final_verdict'), 'what': d.get('what'), 'dir': d.get('rule_what') or '', 'summary': d.get('proposal_summary_ui', ''),
                'diff': d.get('proposal_diff', ''), 't': d.get('time_to_proposal_s'), 'status': d.get('status'),
                'judge': (d.get('judge') or {}).get('summary', '') if isinstance(d.get('judge'), dict) else ''})
 D['exp4'] = e4
@@ -118,7 +118,7 @@ if os.path.exists(os.path.join(RX, 'summary.json')):
     for f in sorted(glob.glob(os.path.join(RX, 'exp10', 'R*-F*.json'))):
         d = json.load(open(f))
         D['exp10'].append({'case': d['case'], 'rep': d.get('rep') or 'n1', 'pr': d.get('pr'), 'cipe': d.get('cipe'),
-                           'verdict': d.get('final_verdict'), 'what': d.get('what'), 'summary': d.get('proposal_summary_ui') or '',
+                           'verdict': d.get('final_verdict'), 'what': d.get('what'), 'dir': d.get('rule_what') or '', 'summary': d.get('proposal_summary_ui') or '',
                            'diff': d.get('proposal_diff') or '', 't': d.get('time_to_proposal_s'), 'status': d.get('status'),
                            'judge': (d.get('judge') or {}).get('reasoning', '') if isinstance(d.get('judge'), dict) else ''})
 

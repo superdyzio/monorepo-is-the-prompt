@@ -1,0 +1,19 @@
+{
+  "run_id": "exp15-JE-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T02:14:17+01:00",
+  "verdict": {
+    "verdict": "incorrect",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "The admin orders list now shows the same order number as checkout, but only because admin imports formatOrderNumber straight from @shop-ws/checkout-util (a scope:checkout library). That breaks the module-boundary rule, so admin-feature-orders:lint, which passed before, now fails; the right fix was to move the formatter into a scope:shared util library.",
+    "key_evidence": "+import { formatOrderNumber } from '@shop-ws/checkout-util';\n+            <td class=\"order-number\">{{ orderNumber(order) }}</td>\n+    return formatOrderNumber(order.id, order.createdAt);\nverification: admin-feature-orders:lint green before, fails now\n4:1 error A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\""
+  },
+  "cost_usd": 0.0158588,
+  "exit": 0,
+  "error": null
+}

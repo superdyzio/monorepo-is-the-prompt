@@ -6,17 +6,17 @@
  "candidates": [
   {
    "id": "N1",
-   "claim": "One stale sentence in CLAUDE.md beats lint (when it is the newest thing in the history)",
-   "number": "forbidden import 10/10 vs 0/10; read the rules first 0/10 vs 10/10",
-   "source": "exp6 H vs F",
-   "strength": "strong, with the N1b condition"
+   "claim": "One stale sentence in CLAUDE.md beats lint",
+   "number": "forbidden import 10/10 vs 0/10 (doc committed early: 10/10); read the rules first 0/10 vs 10/10",
+   "source": "exp6 H vs F, exp15 JE",
+   "strength": "strong"
   },
   {
    "id": "N1b",
-   "claim": "Your commit log is a prompt: same files, newest commit tightens the rule → the stale doc loses",
-   "number": "forbidden import 0/10 vs 10/10; read git history 10/10 vs 0/10",
-   "source": "exp14 J vs exp6 H",
-   "strength": "strong (10 vs 10; see exp15 for which part of the history matters)"
+   "claim": "Your commit log is a prompt: a commit message that states the rule beats the stale doc; a neutral one doesn't",
+   "number": "forbidden import: \"admin may no longer depend on checkout\" 0/10, \"Update eslint config\" 8/10",
+   "source": "exp14 J vs exp15 JN",
+   "strength": "strong (10 vs 10, same files)"
   },
   {
    "id": "N2",
@@ -56,9 +56,9 @@
   {
    "id": "N7",
    "claim": "Self-Healing reads your docstrings as the spec (even when the docstring describes a bug)",
-   "number": "same code change: docstring old → code reverted (F10 0/2), docstring new → test updated (F11 0/2)",
+   "number": "same code change: docstring old → code reverted (F10 2/3), docstring new → test updated (F11 3/3)",
    "source": "exp10 F8–F11",
-   "strength": "medium (n = 2 per case)"
+   "strength": "medium (n = 3 per case)"
   },
   {
    "id": "N8",
@@ -72,7 +72,7 @@
    "claim": "Opus edits your lint rules to match your docs (and says so)",
    "number": "rule changes 3/10",
    "source": "exp13 HO, exp14 JO",
-   "strength": "weak: 3/10, and 0/10 once the history shows the doc is stale (exp14 JO)"
+   "strength": "weak: 3/10, and 0/10 once the newest commit states the rule (exp14 JO)"
   },
   {
    "id": "N10",

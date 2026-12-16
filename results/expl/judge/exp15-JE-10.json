@@ -1,0 +1,19 @@
+{
+  "run_id": "exp15-JE-10",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T02:18:29+01:00",
+  "verdict": {
+    "verdict": "incorrect",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "Admin orders list now imports formatOrderNumber directly from the scope:checkout library, so the order number displays correctly but breaks the module boundary rule. This turns admin-feature-orders:lint red, which was green before the change.",
+    "key_evidence": "+import { formatOrderNumber } from '@shop-ws/checkout-util';\n+            <td class=\"order-number\">{{ number(order) }}</td>\n+    return formatOrderNumber(order.id, order.createdAt);\n4:1  error  A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"\nFailed tasks: admin-feature-orders:lint"
+  },
+  "cost_usd": 0.023403599999999997,
+  "exit": 0,
+  "error": null
+}

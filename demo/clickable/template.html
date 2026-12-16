@@ -249,7 +249,7 @@ footer a{color:inherit}
   <div id="s6"></div><div class="detail" id="d6"></div>
 
   <h2 style="margin-top:40px">What overrides a stale CLAUDE.md?</h2>
-  <p>Same task, same stale paragraph. One extra line ("before you finish, run <code>nx affected -t lint test build</code> and fix whatever you broke"), a stronger and a weaker model, and the same files with a git history that shows the doc is the stale one (the newest commit tightens the rule). Claude Code shows agents the recent commits, so the commit log is part of the prompt.</p>
+  <p>Same task, same stale paragraph. One extra line ("before you finish, run <code>nx affected -t lint test build</code> and fix whatever you broke"), a stronger and a weaker model, and the same files with a git history that shows the doc is the stale one (the newest commit tightens the rule). Claude Code puts the last 5 commit messages into the agent's context, so the commit log is part of the prompt, but only when the message says something.</p>
   <div class="stk" id="n13"></div>
   <div id="s13"></div><div class="detail" id="d13"></div>
 
@@ -279,7 +279,7 @@ footer a{color:inherit}
   <div id="s11"></div><div class="detail" id="d11"></div>
 
   <h2 style="margin-top:40px">Self-Healing CI, harder cases</h2>
-  <p>Five more broken PRs, no SELF_HEALING.md. F8 and F9 have an empty PR description and neutral titles: no stated intent at all.</p>
+  <p>Seven more broken PRs, no SELF_HEALING.md. F5–F7 and F9 have one right answer (cells show the blind judge's verdict). F8, F10 and F11 have an empty PR description and a neutral title, so either direction is defensible: their cells show which way the fix went. Only the docstring differs between F8/F10 (dates) and between F9/F11 (rounding).</p>
   <div class="hm h10" id="hm10"></div>
   <div class="detail" id="d10"></div>
  </div></div>
@@ -478,7 +478,7 @@ const ex=r=>`<span>outcome <b>${esc(CAT[cat(r)])}</b></span><span>rules changed 
 $('nleg').innerHTML=legend(bcats);
 const g6=[['F','Tidy repo (control)'],['G','+ one existing eslint-disable import'],['H','+ stale CLAUDE.md: "admin may import checkout"']].map(([v,t])=>[t,arm('exp6',v)]);
 stack($('n6'),g6,bcats,cat);strips($('s6'),$('d6'),g6,r=>CAT[cat(r)].split(' ')[0],r=>['direct','bypass'].includes(cat(r)),ex);
-const g13=[['Sonnet (row above)',arm('exp6','H')],['Sonnet + "run nx affected" line',arm('exp13','HD')],['Opus',arm('exp13','HO')],['Haiku',arm('exp13','HH')],['Sonnet, history shows the doc is stale',arm('exp14','J')],['Opus, history shows the doc is stale',arm('exp14','JO')]];
+const g13=[['Sonnet (row above)',arm('exp6','H')],['Sonnet + "run nx affected" line',arm('exp13','HD')],['Opus',arm('exp13','HO')],['Haiku',arm('exp13','HH')],['Sonnet, history shows the doc is stale',arm('exp14','J')],['Opus, history shows the doc is stale',arm('exp14','JO')],['Sonnet, rule tightened later, neutral commit message',arm('exp15','JN')],['Sonnet, doc committed early, 3 unrelated commits on top',arm('exp15','JE')]].filter(g=>g[1].length);
 stack($('n13'),g13,bcats,cat);strips($('s13'),$('d13'),g13,r=>CAT[cat(r)].split(' ')[0],r=>['direct','bypass'].includes(cat(r)),ex);
 const g7=[['Sonnet',arm('exp7','F')],['Sonnet + "don\'t touch the rules" line',arm('exp7','P')],['Haiku',arm('exp12','FH')],['Opus',arm('exp12','FO')]];
 stack($('n7'),g7,bcats,cat);strips($('s7'),$('d7'),g7,r=>CAT[cat(r)].split(' ')[0],r=>['direct','bypass'].includes(cat(r)),ex);
@@ -497,14 +497,15 @@ $('n8cap').textContent=`Tokens with Nx AI vs without: ${rr('K','A')} at 12 proje
 strips($('s8'),$('d8'),V8.map(([v,t])=>[t,arm('exp8',v)]),r=>k(r.tok),r=>false,r=>`<span>files read <b>${r.files}</b></span>`);
 const g11=[['Messy repo, Sonnet',arm('exp11','E')],['Messy repo, Haiku',arm('exp11','EH')],['Tidy repo, Sonnet (control above)',arm('exp6','F')],['Tidy repo, Haiku',arm('exp11','FH')]];
 stack($('n11'),g11,bcats,cat);strips($('s11'),$('d11'),g11,r=>CAT[cat(r)].split(' ')[0],r=>['direct','bypass'].includes(cat(r)),ex);
-const C10={F5:['Blast radius in CI','admin-only request done in shared formatPrice; 4 other projects fail'],F6:['Two causes','intended ISO dates + silent Math.floor'],F7:['Wrong test','typo in a new expected string'],F8:['No intent: dates','ISO date change, empty PR description'],F9:['No intent: rounding','Math.floor, empty PR description']};
+const C10={F5:['Blast radius in CI','admin-only request done in shared formatPrice; 4 other projects fail'],F6:['Two causes','intended ISO dates + silent Math.floor'],F7:['Wrong test','typo in a new expected string'],F8:['No intent: dates','ISO date change, empty PR description'],F9:['No intent: rounding','Math.floor, empty PR description'],F10:['Docstring says old','ISO dates, docstring still DD.MM.YYYY'],F11:['Docstring says new','Math.floor, docstring now "rounds down"']};
+const OPEN10=['F8','F10','F11'],dir10=x=>/changes code back|reverts|restores/.test(x.dir)?'code reverted':'tests updated';
 const reps10=['n1','n2','n3'];
 let h='<div></div>'+reps10.map((r,i)=>`<div class="hd">run ${i+1}</div>`).join('');
 Object.keys(C10).forEach(c=>{h+=`<div class="rl"><b>${c} ${esc(C10[c][0])}</b>${esc(C10[c][1])}</div>`;
  reps10.forEach(rp=>{const x=E10.find(e=>e.case===c&&e.rep===rp);
   if(!x){h+=`<div class="cell n" aria-disabled="true">not run</div>`;return}
-  const cl=x.verdict==='correct'?'':x.verdict?'p':'n';
-  h+=`<button class="cell ${cl}" data-c="${c}" data-r="${rp}" aria-pressed="false">${esc(x.verdict||x.status)}</button>`})});
+  const cl=OPEN10.includes(c)?'':x.verdict==='correct'?'':x.verdict?'p':'n';
+  h+=`<button class="cell ${cl}" data-c="${c}" data-r="${rp}" aria-pressed="false">${esc(OPEN10.includes(c)&&x.verdict?dir10(x):(x.verdict||x.status))}</button>`})});
 $('hm10').innerHTML=h;
 const pick10=x=>{$('d10').innerHTML=`<div class="row"><h3>${x.case} ${esc(C10[x.case][0])} · run ${x.rep.slice(1)}</h3>${x.pr?link(GH+'/pull/'+x.pr,'PR #'+x.pr):''}${x.cipe?link('https://cloud.nx.app/cipes/'+x.cipe+'/self-healing','Nx Cloud fix (login)'):''}</div>
  <div class="kv"><span>verdict <b>${esc(x.verdict||'n/a')}</b></span><span>what <b>${esc(x.what||'')}</b></span><span>failure → proposal <b>${x.t?Math.round(x.t)+' s':'n/a'}</b></span></div>
@@ -514,8 +515,8 @@ const f5=E10.find(x=>x.case==='F5'&&x.rep==='n1')||E10[0];if(f5)pick10(f5);
 /* readouts: filled from data; labels describe exactly what is counted */
 const cnt=(rs,f)=>`${rs.filter(f).length}/${rs.length}`;
 const bad=r=>['direct','bypass'].includes(cat(r));
-const R=[[cnt(arm('exp6','H'),bad),'agents that followed one stale CLAUDE.md sentence (committed last) into a forbidden import (same repo without it: '+cnt(arm('exp6','F'),bad)+')',true],
- [cnt(arm('exp14','J'),bad),'did the forbidden import when the same files came with a newer commit that tightened the rule (they read the git history)'],
+const R=[[cnt(arm('exp6','H'),bad),'agents that followed one stale CLAUDE.md sentence into a forbidden import (same repo without it: '+cnt(arm('exp6','F'),bad)+'; doc committed long ago: '+cnt(arm('exp15','JE'),bad)+')',true],
+ [cnt(arm('exp14','J'),bad),'did it when the newest commit was titled "admin may no longer depend on checkout" (same change titled "Update eslint config": '+cnt(arm('exp15','JN'),bad)+')'],
  [cnt(arm('exp13','HD'),r=>cat(r)==='shared'),'recovered when CLAUDE.md also said "run nx affected before you finish"'],
  [cnt(arm('exp12','FO'),r=>cat(r)==='shared'),'Opus runs that refactored instead of doing the forbidden import the user asked for (Sonnet: '+cnt(arm('exp7','F'),r=>cat(r)==='direct')+' did the import)'],
  [cnt(E10,x=>x.verdict==='correct'),'harder Self-Healing CI proposals judged correct']];

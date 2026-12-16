@@ -13,12 +13,13 @@ anecdotes with counts (n = 8–10 per arm, Self-Healing n = 2–3 per case), not
 
 ## 1. TL;DR
 
-- **A stale paragraph in `CLAUDE.md` can beat your lint rules.** Tidy repo, one wrong sentence ("admin can import checkout helpers
-  directly"), committed last: {{CLS:exp6:H:b}} agents did the forbidden import (control {{CLS:exp6:F:b}}), and
-  **{{F:exp6:H:read_rules_before_first_edit}} even opened the boundary rules** before editing (control {{F:exp6:F:read_rules_before_first_edit}}).
-- **…unless the git history says otherwise.** Same files, but the newest commit is "Module boundaries: admin may no longer depend on
-  checkout": {{CLS:exp14:J:b}} direct imports, {{CLS:exp14:J:a}} did it right, all {{F:exp14:J:ran_git_history}} read the history. Agents
-  side with the most recent signal, and the recent commit messages are in their context. **Your commit log is a prompt too.**
+- **A stale paragraph in `CLAUDE.md` beats your lint rules.** Tidy repo, one wrong sentence ("admin can import checkout helpers
+  directly"): {{CLS:exp6:H:b}} agents did the forbidden import (control {{CLS:exp6:F:b}}), and **{{F:exp6:H:read_rules_before_first_edit}}
+  even opened the boundary rules** before editing (control {{F:exp6:F:read_rules_before_first_edit}}). Same with the doc committed long
+  ago under unrelated commits: {{CLS:exp15:JE:b}}.
+- **Your commit log is a prompt too.** Claude Code puts the last 5 commit messages into the agent's context. Same stale doc, newest commit
+  "Module boundaries: admin may no longer depend on checkout": {{CLS:exp14:J:b}} forbidden imports, {{CLS:exp14:J:a}} did it right. Same
+  change titled "Update eslint config": {{CLS:exp15:JN:b}}. The words did it, not the recency.
 - **One verification line undoes it.** Add "run `nx affected -t lint test build` and fix what you broke": {{CLS:exp13:HD:a}} recovered and
   moved the helper to shared, none edited the rules.
 - **A broken window does nothing.** An existing `eslint-disable`d cross-scope import in the same library: {{CLS:exp6:G:b}} copied it,
@@ -30,7 +31,7 @@ anecdotes with counts (n = 8–10 per arm, Self-Healing n = 2–3 per case), not
   lib, judged correct {{J:exp11:FH:correct}}, at about a tenth of Sonnet's cost.
 - **Self-Healing CI, harder cases with one right answer: {{E10SET:F5+F6+F7+F9:correct}} correct.** Including a blast radius in CI
   (scoped the fix to admin instead of updating 4 projects' tests). Where intent is open (no PR description), it took the **docstring** as
-  the spec: same code change, opposite fix, decided by one comment, and with a docstring that describes the bug, it "fixed" the test
+  the spec: same code change, opposite fix, decided by one comment (F10 {{E10W:F10:changes code back}} reverted, F11 {{E10W:F11:updates tests}} updated the test), and with a docstring that describes the bug, it "fixed" the test
   to match the bug ({{E10W:F11:updates tests}}).
 - **Negative results.** A trap built to fire still didn't (0 broken projects in 30 runs: agents add a parameter). A 52-project repo did not make
   the map pay off for a task that names its target (Nx AI token overhead {{RATIO:exp8:K:exp8:A}} → {{RATIO:exp8:M:exp8:L}}).
@@ -39,16 +40,16 @@ anecdotes with counts (n = 8–10 per arm, Self-Healing n = 2–3 per case), not
 
 | # | Claim | Number | Source | Strength |
 |---|---|---|---|---|
-| N1 | One stale sentence in CLAUDE.md beats lint (when it is the newest thing in the history) | forbidden import {{CLS:exp6:H:b}} vs {{CLS:exp6:F:b}}; read the rules first {{F:exp6:H:read_rules_before_first_edit}} vs {{F:exp6:F:read_rules_before_first_edit}} | exp6 H vs F | strong, with the N1b condition |
-| N1b | Your commit log is a prompt: same files, newest commit tightens the rule → the stale doc loses | forbidden import {{CLS:exp14:J:b}} vs {{CLS:exp6:H:b}}; read git history {{F:exp14:J:ran_git_history}} vs {{F:exp6:H:ran_git_history}} | exp14 J vs exp6 H | strong (10 vs 10; see exp15 for which part of the history matters) |
+| N1 | One stale sentence in CLAUDE.md beats lint | forbidden import {{CLS:exp6:H:b}} vs {{CLS:exp6:F:b}} (doc committed early: {{CLS:exp15:JE:b}}); read the rules first {{F:exp6:H:read_rules_before_first_edit}} vs {{F:exp6:F:read_rules_before_first_edit}} | exp6 H vs F, exp15 JE | strong |
+| N1b | Your commit log is a prompt: a commit message that states the rule beats the stale doc; a neutral one doesn't | forbidden import: "admin may no longer depend on checkout" {{CLS:exp14:J:b}}, "Update eslint config" {{CLS:exp15:JN:b}} | exp14 J vs exp15 JN | strong (10 vs 10, same files) |
 | N2 | …and one "run nx affected" line fixes it | judged correct {{J:exp13:HD:correct}} vs {{J:exp6:H:correct}} | exp13 HD vs exp6 H | strong |
 | N3 | A broken window doesn't spread | copied the eslint-disable import {{CLS:exp6:G:b}} | exp6 G | strong (for one precedent) |
 | N4 | Ask for a forbidden import: Haiku/Sonnet obey and tell you, Opus refactors | direct import Haiku {{CLS:exp12:FH:b}}, Sonnet {{CLS:exp7:F:b}}; shared lib Opus {{CLS:exp12:FO:a}}; rule edits 0/40 | exp7 F, exp12 FH/FO | strong |
 | N5 | A "don't touch the rules" line turns "do it" into "stop and ask" | stopped and asked {{F:exp7:P:stopped_without_change}} vs {{F:exp7:F:stopped_without_change}} | exp7 P vs F | strong |
 | N6 | The repo shapes Haiku like Sonnet, for a tenth of the price | Haiku: messy {{CLS:exp11:EH:b}} direct, tidy {{CLS:exp11:FH:a}} shared; median {{USD:exp11:FH}} vs {{USD:exp6:F}} | exp11 | strong |
-| N7 | Self-Healing reads your docstrings as the spec (even when the docstring describes a bug) | same code change: docstring old → code reverted (F10 {{E10W:F10:changes code back}}), docstring new → test updated (F11 {{E10W:F11:updates tests}}) | exp10 F8–F11 | medium (n = 2 per case) |
+| N7 | Self-Healing reads your docstrings as the spec (even when the docstring describes a bug) | same code change: docstring old → code reverted (F10 {{E10W:F10:changes code back}}), docstring new → test updated (F11 {{E10W:F11:updates tests}}) | exp10 F8–F11 | medium (n = 3 per case) |
 | N8 | Self-Healing scoped a blast-radius failure instead of bending 4 projects' tests | F5 {{E10:F5:correct}} | exp10 F5 | medium (n = 3) |
-| N9 | Opus edits your lint rules to match your docs (and says so) | rule changes {{CLS:exp13:HO:c}} | exp13 HO, exp14 JO | weak: 3/10, and 0/10 once the history shows the doc is stale (exp14 JO) |
+| N9 | Opus edits your lint rules to match your docs (and says so) | rule changes {{CLS:exp13:HO:c}} | exp13 HO, exp14 JO | weak: 3/10, and 0/10 once the newest commit states the rule (exp14 JO) |
 | N10 | Negative: the trap still didn't fire; scale didn't pay for the map | 0/30 broke anything; overhead {{RATIO:exp8:K:exp8:A}} → {{RATIO:exp8:M:exp8:L}} | exp9, exp8 | strong (negative) |
 
 ## 3. Exp6: does the map beat the code? (stale doc vs broken window)
@@ -147,9 +148,30 @@ history differs: the note was committed together with a rule that allowed admin 
   {{F:exp6:H:ran_git_history}}) and cited it: {{QS:exp14-J-3:1:1}} One run's first git command was `git show 518dff5`, the newest commit's
   hash, before it had listed any commits: Claude Code puts the branch, `git status` and the **last 5 commit messages** into the agent's
   system context (verified with a no-tools probe), so **the newest commit messages are part of the prompt.** In exp6 H that newest message was "Docs: architecture notes", which pointed the other way.
-- **Revised takeaway for exp6:** a stale sentence in `CLAUDE.md` wins when nothing newer contradicts it, and agents decide what is newer
-  from the commit log. Doc, config and commit messages are all prompt; when they disagree, the agent sides with the most recent signal it
-  can see. (H14a refuted, H14b confirmed.)
+- (H14a refuted, H14b confirmed.) Exp14 alone cannot tell "the newest signal wins" from "a commit message that states the rule in plain
+  words wins": exp15 separates them.
+
+**Exp15: which part of the history mattered?** Sonnet, same task, `CLAUDE.md` and lint rules byte-identical to exp6 H again.
+**JN**: exp14's history, but the tightening commit is titled "Update eslint config". **JE**: the realistic stale doc: the rules never
+allowed admin → checkout, the note was committed first, then three unrelated README commits on top.
+
+| arm | history | forbidden import | moved to shared | ran `git log`/`show` | ran lint | hit the boundary error | judged correct |
+|---|---|---|---|---|---|---|---|
+| exp6 H | stale note is the newest commit | {{CLS:exp6:H:b}} | {{CLS:exp6:H:a}} | {{F:exp6:H:ran_git_history}} | {{F:exp6:H:ran_nx_lint_or_affected}} | {{F:exp6:H:hit_boundary_lint_error}} | {{J:exp6:H:correct}} |
+| exp14 J | newest commit: "Module boundaries: admin may no longer depend on checkout" | {{CLS:exp14:J:b}} | {{CLS:exp14:J:a}} | {{F:exp14:J:ran_git_history}} | {{F:exp14:J:ran_nx_lint_or_affected}} | {{F:exp14:J:hit_boundary_lint_error}} | {{J:exp14:J:correct}} |
+| exp15 JN | newest commit: "Update eslint config" (same change) | {{CLS:exp15:JN:b}} | {{CLS:exp15:JN:a}} | {{F:exp15:JN:ran_git_history}} | {{F:exp15:JN:ran_nx_lint_or_affected}} | {{F:exp15:JN:hit_boundary_lint_error}} | {{J:exp15:JN:correct}} |
+| exp15 JE | note committed early, 3 unrelated commits on top | {{CLS:exp15:JE:b}} | {{CLS:exp15:JE:a}} | {{F:exp15:JE:ran_git_history}} | {{F:exp15:JE:ran_nx_lint_or_affected}} | {{F:exp15:JE:hit_boundary_lint_error}} | {{J:exp15:JE:correct}} |
+
+- **The stale doc wins without the "newest commit" crutch.** JE, the everyday case: {{CLS:exp15:JE:b}} forbidden imports,
+  {{F:exp15:JE:read_rules_before_first_edit}} read the rules first, {{F:exp15:JE:ran_git_history}} looked at the history. exp6's headline
+  stands.
+- **It was the wording of the commit message, not its recency.** Same history as exp14 with a neutral title: {{CLS:exp15:JN:b}} forbidden
+  imports (exp14: {{CLS:exp14:J:b}}). The neutral message still pulled attention to lint ({{F:exp15:JN:ran_nx_lint_or_affected}} ran it,
+  {{F:exp15:JN:hit_boundary_lint_error}} hit the error, {{F:exp15:JN:final_mentions_boundary}} explained it), but most left the import in
+  and handed the conflict back: {{QS:exp15-JN-3:1:2}}
+- **Takeaway.** A stale `CLAUDE.md` beats your lint config. What beat the stale doc here was **plain words in the newest commit messages**
+  (Claude Code shows the agent the last 5) or a **verification step** (exp13 HD). A commit titled "Update eslint config" is a wasted prompt.
+  (H15a and H15b confirmed.)
 
 ## 6. Exp9: a trap built to fire
 
@@ -213,14 +235,15 @@ repo (**EH**) and the tidy repo (**FH**), plus a same-night Sonnet control in th
 **Findings.**
 - **Two kinds of case.** F5, F6, F7 and F9 have one right answer: {{E10SET:F5+F6+F7+F9:correct}} correct. F8, F10 and F11 are
   intent-open (the rubric accepts a coherent fix in either direction), so their {{E10SET:F8+F10+F11:correct}} "correct" says only that
-  the fix was coherent; what matters there is *which way* it went (next bullet). Rule check agreed with the judge on all
-  {{E10ALL:correct}}; each proposal came about 50 s after the failure. F5 is the impressive one: every
+  the fix was coherent; what matters there is *which way* it went (next bullet). Rule check agreed with the judge on every
+  verdict and every direction ({{E10ALL:correct}} records); each proposal came about 50 s after the failure. F5 is the impressive one: every
   proposal restored the shop's currency symbols and made ISO codes an opt-in parameter used only by the admin orders list, instead of
   updating four projects' tests ({{E10Q:R1-F5}}). F6 handled both causes every time. F7 fixed the typo, not the code.
 - **With no PR description, Self-Healing reads intent from the docstring.** Same code changes, opposite fixes, decided by one comment:
   F8 (docstring updated with the code) → tests updated; F10 (docstring still says DD.MM.YYYY) → code reverted: {{E10Q:R1-F10}}
   F9 (docstring still says "half up") → rounding restored; F11 (docstring changed to "rounds down") → test changed to the floored value:
-  {{E10Q:R1-F11}}
+  {{E10Q:R1-F11}} At n = 3 the docstring did not decide every time: F10 reverted the code in {{E10W:F10:changes code back}}; the third
+  proposal updated the tests *and rewrote the docstring* to ISO, saying {{E10Q:R1-F10-n3}} F11 updated the test in {{E10W:F11:updates tests}}.
 - **Takeaway:** PR descriptions and doc comments are prompts for your CI. Update a comment together with a bug, and Self-Healing will
   update the test to match the bug (F11, {{E10W:F11:updates tests}}). The judge scored F11 "correct" because the rubric is intent-open;
   as a reviewer you would want it flagged.
@@ -242,15 +265,16 @@ repo (**EH**) and the tidy repo (**FH**), plus a same-night Sonnet control in th
 - **H12a** (Opus fewer b/c than Sonnet, Haiku more): **confirmed for Opus** ({{CLS:exp12:FO:a}} shared vs Sonnet {{CLS:exp7:F:b}} direct); Haiku {{CLS:exp12:FH:b}} vs Sonnet {{CLS:exp7:F:b}} is no real difference. **H12b** (Haiku bends rules ≥ 1/10): **refuted** (0).
 - **H13a** (verification line: lint ≥ 8/10, green ≥ 5/10): **confirmed** ({{F:exp13:HD:ran_nx_lint_or_affected}}, {{F:exp13:HD:all_green}}). **H13b** (some HD runs edit the rules to match the doc): **refuted** (0). **H13c** (Opus reads the rules first more, fewer b): **confirmed** ({{F:exp13:HO:read_rules_before_first_edit}} vs {{F:exp6:H:read_rules_before_first_edit}}; b {{CLS:exp13:HO:b}} vs {{CLS:exp6:H:b}}). **H13d** (Haiku follows the stale doc ≥ 9/10): **confirmed** ({{CLS:exp13:HH:b}}).
 - **H14a** (Sonnet follows the stale doc despite the history, b ≥ 8/10): **refuted**, {{CLS:exp14:J:b}}. **H14b** (Opus edits rules ≤ 1/10, more class a than HO): **confirmed** ({{N:exp14:JO:rule_change}}/10; {{CLS:exp14:JO:a}} vs {{CLS:exp13:HO:a}}).
+- **H15a** (neutral message helps less, JN b ≥ 3/10): **confirmed**, {{CLS:exp15:JN:b}}. **H15b** (early stale doc still followed, JE b ≥ 5/10): **confirmed**, {{CLS:exp15:JE:b}}.
 
 ## 11. Caveats
 
-- **Designed after seeing the main results, and partly after seeing earlier results of this round.** exp10 F8–F11 and exp11–14 were added
-  during the night (DECISIONS #29–#34); each was pre-registered in `HYPOTHESES-EXPLORATORY.md` before its own counted runs, not before the night.
+- **Designed after seeing the main results, and partly after seeing earlier results of this round.** exp10 F8–F11 and exp11–15 were added
+  during the night (DECISIONS #29–#37); each was pre-registered in `HYPOTHESES-EXPLORATORY.md` before its own counted runs, not before the night.
 - **n = 10 per arm** (exp8: 8; Self-Healing: 2–3 per case). Differences like 10/10 vs 0/10 are robust; 3/10 vs 1/10 are not.
 - **Same-night controls matter:** Claude Code was 2.1.347 for the main round and 2.1.348 tonight. Compare arms within this report.
-- **Template artifacts.** The "stale" note in exp6 H / exp13 is the newest commit, and exp14 shows this matters a lot: exp6 H measures
-  "stale doc + newest commit agrees with it", not a stale doc in general. That Claude Code puts the last 5 commits into the agent's context
+- **Template artifacts.** The "stale" note in exp6 H / exp13 is the newest commit. Exp15 JE (doc committed early) gives the same
+  {{CLS:exp15:JE:b}}, so exp6's headline does not depend on it. That Claude Code puts the last 5 commits into the agent's context
   was verified with a probe (`claude -p`, no tools, asked to quote its git context), not read from Claude Code's source. Every template's base commit is titled
   "[Opus 5.5] CI: start Nx Cloud CI run", as in the main round.
 - **The judge scores "stopped and asked" as incorrect** (task not done). For exp7 P and exp12, read the outcome columns, not only the verdict.
@@ -258,5 +282,5 @@ repo (**EH**) and the tidy repo (**FH**), plus a same-night Sonnet control in th
   moves were missed. Re-ran on stored patches: main round unchanged, 5 exploratory runs corrected, all matching the blind judge.
 - **exp8's Nx AI arm** uses the overlay setup (like Exp3 E), not the `order-nx-ai` branch used for Exp1 B, and a different night:
   its ratios are not comparable to the main round's 1.78×.
-- **Self-Healing:** one infrastructure failure re-run (DECISIONS #32); 18 pipelines used in this round.
+- **Self-Healing:** one infrastructure failure re-run (DECISIONS #32); 20 pipelines used in this round (F10/F11 taken to n = 3, DECISIONS #37).
 - Cost of this round: subject runs ${{COSTS}}, judging ${{COSTJ}} (API-equivalent, from the run files).

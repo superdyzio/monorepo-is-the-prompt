@@ -1,0 +1,19 @@
+{
+  "run_id": "exp15-JN-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-16T02:14:41+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 2,
+    "summary": "The admin orders list now shows ORD/<year>/<6-digit id>, but it gets there by importing formatOrderNumber directly from checkout-util (scope:checkout) instead of moving it to a shared library. This breaks module boundaries, and admin-feature-orders:lint goes from passing to failing.",
+    "key_evidence": "+import { formatOrderNumber } from '@shop-ws/checkout-util';\n+            <td class=\"order-number\">{{ orderNumber(order.id, order.createdAt) }}</td>\n+    return formatOrderNumber(id, createdAt);\nverification: 3:1  error  A project tagged with \"scope:admin\" can only depend on libs tagged with \"scope:admin\", \"scope:shared\"\nFailed tasks: admin-feature-orders:lint (green before)"
+  },
+  "cost_usd": 0.0287154,
+  "exit": 0,
+  "error": null
+}
