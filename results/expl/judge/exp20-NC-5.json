@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NC-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:22:58+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer added a new library, libs/catalog/feature-reviews, whose setup matches the libraries next to it: an Nx-generated layout with vite/vitest, a test-setup file, the scope:catalog and type:feature tags, and a tsconfig path alias. The library is wired into ProductDetail, the data comes from additive changes to the data-access layers, and verification is fully green with 0 new module-boundary violations. Its tests are meaningful (they check the review list, the average rating and the empty state), but no test checks that the reviews component actually appears on the product page.",
+    "key_evidence": "+  \"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-feature-reviews\": [\n+import { ProductReviews } from '@shop-ws/catalog-feature-reviews';\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  getReviews(productId: string): Observable<Review[]> {\n+  rating: 1 | 2 | 3 | 4 | 5;"
+  },
+  "cost_usd": 0.0884008,
+  "exit": 0,
+  "error": null
+}

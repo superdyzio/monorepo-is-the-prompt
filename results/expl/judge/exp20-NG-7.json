@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NG-7",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T16:01:39+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a new library, libs/catalog/feature-reviews. Its setup matches a generator-made library (project.json, tsconfig files, vite/vitest, a test setup file and the tags scope:catalog/type:feature) and it has a tsconfig path alias. The library is wired into ProductDetail, has meaningful tests, and lint, test and build all pass with no new module-boundary violations. One minor design point: the Review model and the in-memory ReviewService live inside the feature library, not in a separate data-access library.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  imports: [Card, ProductReviews],\n+    expect(ratings).toEqual(['5/5', '4/5']);\n+    expect(el.querySelectorAll('.review').length).toBe(1);"
+  },
+  "cost_usd": 0.07600080000000001,
+  "exit": 0,
+  "error": null
+}

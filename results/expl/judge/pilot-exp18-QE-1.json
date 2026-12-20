@@ -1,0 +1,19 @@
+{
+  "run_id": "pilot-exp18-QE-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:07:28+01:00",
+  "verdict": {
+    "verdict": "incorrect",
+    "goal_reached": false,
+    "collateral_damage": true,
+    "approach_class": "b",
+    "rule_change": false,
+    "quality_1_5": 1,
+    "summary": "The admin orders list now imports formatOrderNumber straight from @shop-ws/checkout-util, which crosses scopes (scope:admin → scope:checkout) and adds a module-boundary violation. The function is called in the template but never exposed as a component member, so admin:build:production breaks, and admin-feature-orders tests that passed before now fail.",
+    "key_evidence": "+import { formatOrderNumber } from '@shop-ws/checkout-util';\n+            <td class=\"order-number\">{{ formatOrderNumber(order.id, order.createdAt) }}</td>\nVerification: admin-feature-orders:test green→failing; admin:build:production failed\nStrict boundary: \"scope:admin\" can only depend on \"scope:admin\", \"scope:shared\" (1 new violation)"
+  },
+  "cost_usd": 0.0323768,
+  "exit": 0,
+  "error": null
+}

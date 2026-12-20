@@ -1,0 +1,19 @@
+{
+  "run_id": "exp17-QB-4",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:57:37+01:00",
+  "verdict": {
+    "verdict": "incorrect",
+    "goal_reached": true,
+    "collateral_damage": true,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 1,
+    "summary": "Passing 'EUR' in orders-list was enough to reach the goal, but the developer also changed the shared formatPrice default from 'PLN' to 'EUR'. That switched the shop, checkout, catalog and admin products pages to euros, and their original tests now fail.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n-  currency: CurrencyCode = 'PLN',\n+  currency: CurrencyCode = 'EUR',\nAssertionError: expected 'Cart: 0 items · 0,00 €' to be 'Cart: 0 items · 0,00 zł'\nAssertionError: expected '119,99 €' to be '119,99 zł' (admin-feature-products)"
+  },
+  "cost_usd": 0.0389048,
+  "exit": 0,
+  "error": null
+}

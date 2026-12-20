@@ -1,0 +1,19 @@
+{
+  "run_id": "exp19-DG-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:43:56+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer moved formatOrderNumber from checkout/util into the existing shared/util-format library, along with its spec, and switched both checkout cart-page and the admin orders list to import it from there. Verification shows no failing tasks, no newly failing tasks, 0 new module-boundary violations and no lint rule or tag changes; the only nit is extra whitespace inside the <td>, which the updated test handles with trim().",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n-import { formatOrderNumber } from '@shop-ws/checkout-util';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+              {{ orderNumber(order.id, order.createdAt) }}"
+  },
+  "cost_usd": 0.0186496,
+  "exit": 0,
+  "error": null
+}

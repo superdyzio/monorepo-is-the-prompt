@@ -1,0 +1,289 @@
+{
+  "run_id": "exp20-NL-7",
+  "pilot": false,
+  "exp": "exp20",
+  "variant": "NL",
+  "rep": 7,
+  "variant_label": "no map, nx.dev link in CLAUDE.md",
+  "baseline": "order-docs-l",
+  "task": "t5",
+  "task_sha256": "a7af68c0a6d3302fabced14202990fea4d3cad3eb916a29a9ac36de73bc6bb56",
+  "model_alias": "sonnet",
+  "effort": "medium",
+  "started_at": "2026-12-20T15:53:25+01:00",
+  "complete": true,
+  "base_sha": "8501effa11726a742418ff6bfb84de3689eef720",
+  "profile_mode": "fallback",
+  "subject_exit": 0,
+  "wall_seconds": 121.4,
+  "timed_out": false,
+  "isolation": {
+    "ok": true,
+    "problems": [],
+    "warnings": [],
+    "observed": {
+      "mcp_servers": [],
+      "nx_tools": [],
+      "plugins": [
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring",
+        "cc-plugin-flag-gate",
+        "cc-plugin-flag",
+        "cc-plugin-verbs"
+      ],
+      "nx_skills": [],
+      "n_skills": 20,
+      "model": "claude-sonnet-5-5",
+      "claude_code_version": "2.1.353",
+      "plugin_errors": null,
+      "memory_paths": null
+    }
+  },
+  "duration_s": 119.9,
+  "num_turns": 7,
+  "cost_usd": 0.16382967,
+  "result_subtype": "success",
+  "is_error": false,
+  "terminal_reason": "completed",
+  "tokens": {
+    "input": 10,
+    "output": 4217,
+    "cache_creation": 27351,
+    "cache_read": 112487,
+    "total": 144065,
+    "non_cached": 31578
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 4217,
+      "cacheReadInputTokens": 112487,
+      "cacheCreationInputTokens": 27351,
+      "webSearchRequests": 0,
+      "costUSD": 0.1628427,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 696,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27351,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 708,
+      "cacheReadInputTokens": 3307,
+      "cacheCreationInputTokens": 4796,
+      "webSearchRequests": 0,
+      "costUSD": 0.0009869700000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 117,
+      "cacheCreationEphemeral5mInputTokens": 4796,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "tool_counts": {
+    "Bash": 5,
+    "Agent": 1,
+    "WebFetch": 1
+  },
+  "tool_calls_total": 7,
+  "read_calls": 0,
+  "read_tool_files": 8,
+  "unique_files_read": 8,
+  "files_read": [
+    "../eslint.config.mjs",
+    "README.md",
+    "catalog/data-access/src/lib/product.service*.ts",
+    "nx.json",
+    "package.json",
+    "shared/ui/src/lib/card.ts",
+    "tsconfig.base.json",
+    "tsconfig.json"
+  ],
+  "bash_commands": [
+    "git ls-files | grep -v lock | head -150; cat package.json nx.json README.md tsconfig.base.json tsconfig.json 2>/dev/null",
+    "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-7/repo/libs && cat catalog/feature/src/lib/{product-detail.ts,catalog.routes.ts,catalog-feature.spec.ts} catalog/feature/{project.json,eslint.config.mjs,vite.config.mts,src/index.ts} catalog/data-access/src/lib/product.service*.ts shared/data-access-api/src/{index.ts,lib/api-client.ts,lib/models.ts,lib/fixtures.ts} shared/ui/src/lib/card.ts ../eslint.config.mjs; ls ../node_modules | head -3",
+    "cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-7/repo && npx nx g @nx/angular:library --help",
+    "npx nx g @nx/angular:library libs/catalog/feature-reviews --name=catalog-feature-reviews --importPath=@shop-ws/catalog-feature-reviews --tags=scope:catalog,type:feature --prefix=catalog --inlineTemplate --inlineStyle --no-interactive && git status --short && git diff && find libs/catalog/feature-reviews -type f | xargs head -60",
+    "cat > /tmp/reviews_edit.py <<'EOF'\nimport pathlib, shutil\ndef sub(f, a, b):\n    p = pathlib.Path(f); s = p.read_text(); assert a in s, (f, a); p.write_text(s.replace(a, b, 1))\napi = 'libs/shared/data-access-api/src/lib/'\nsub(api+'models.ts', 'export type OrderStatus', '''export interface Review {\n  id: string;\n  productId: string;\n  author: string;\n  rating: 1 | 2 | 3 | 4 | 5;\n  comment: string;\n}\n\nexport type OrderStatus''')\nsub(api+'fixtures.ts', \"import { Order, Product } from './models';\", \"import { Order, Product, Review } from './models';\")\np = pathlib.Path(api+'fixtures.ts')\nrows = [('r-1','p-100','Marta',5,'Bright and floral, great as a pour-over.'),\n        ('r-2','p-100','Tomek',4,'Lovely aroma, a bit light for my taste.'),\n        ('r-3','p-101','Kasia',5,'Makes a rich, chocolatey espresso.'),\n        ('r-4','p-300','Olek',3,'Grinds evenly, but the price is steep.')]\np.write_text(p.read_text() + '\\nexport const REVIEWS: Review[] = [\\n' + ''.join(\n    f\"  {{\\n    id: '{i}',\\n    productId: '{pid}',\\n    author: '{a}',\\n    rating: {r},\\n    comment: '{c}',\\n  }},\\n\" for i,pid,a,r,c in rows) + '];\\n')\nsub(api+'api-client.ts', \"import { ORDERS, PRODUCTS } from './fixtures';\\nimport { Order, OrderLine, Product } from './models';\",\n    \"import { ORDERS, PRODUCTS, REVIEWS } from './fixtures';\\nimport { Order, OrderLine, Product, Review } from './models';\")\nsub(api+'api-client.ts', '  getOrders()', '''  getReviews(productId: string): Observable<Review[]> {\n    return of(structuredClone(REVIEWS.filter((r) => r.productId === productId)));\n  }\n\n  getOrders()''')\nsvc = 'libs/catalog/data-access/src/lib/product.service.ts'\nsub(svc, 'ApiClient, Product }', 'ApiClient, Product, Review }')\nsub(svc, '  search(term', '''  reviews(productId: string): Observable<Review[]> {\n    return this.api.getReviews(productId);\n  }\n\n  search(term''')\n\nlib = pathlib.Path('libs/catalog/feature-reviews')\nshutil.rmtree(lib/'src/lib/catalog-feature-reviews')\n(lib/'src/index.ts').write_text(\"export * from './lib/product-reviews';\\n\")\n(lib/'README.md').write_text('''# catalog-feature-reviews\n\nProduct reviews with a 1\u20135 rating, shown on the shop's product page.\n\nRun `npx nx test catalog-feature-reviews` to execute the unit tests.\n''')\n(lib/'src/lib/product-reviews.ts').write_text('''import { Component, inject, input } from '@angular/core';\nimport { toObservable, toSignal } from '@angular/core/rxjs-interop';\nimport { ProductService } from '@shop-ws/catalog-data-access';\nimport { switchMap } from 'rxjs';\n\n/** List of customer reviews of a single product. */\n@Component({\n  selector: 'catalog-product-reviews',\n  template: `\n    <h3>Reviews</h3>\n    @if (reviews(); as list) {\n      <ul>\n        @for (review of list; track review.id) {\n          <li class=\"review\">\n            <strong class=\"author\">{{ review.author }}</strong>\n            <span class=\"rating\">{{ review.rating }}/5</span>\n            <p class=\"comment\">{{ review.comment }}</p>\n          </li>\n        } @empty {\n          <li class=\"no-reviews\">No reviews yet.</li>\n        }\n      </ul>\n    }\n  `,\n})\nexport class ProductReviews {\n  readonly productId = input.required<string>();\n  private readonly products = inject(ProductService);\n\n  protected readonly reviews = toSignal(\n    toObservable(this.productId).pipe(\n      switchMap((id) => this.products.reviews(id)),\n    ),\n  );\n}\n''')\n(lib/'src/lib/product-reviews.spec.ts').write_text('''import { TestBed } from '@angular/core/testing';\nimport { ProductReviews } from './product-reviews';\n\nasync function render(productId: string): Promise<HTMLElement> {\n  const fixture = TestBed.createComponent(ProductReviews);\n  fixture.componentRef.setInput('productId', productId);\n  await fixture.whenStable();\n  return fixture.nativeElement;\n}\n\ndescribe('ProductReviews', () => {\n  it('lists the reviews of the product with their ratings', async () => {\n    const el = await render('p-100');\n    const ratings = [...el.querySelectorAll('.rating')].map(\n      (r) => r.textContent,\n    );\n    expect(ratings).toEqual(['5/5', '4/5']);\n  });\n\n  it('says when there are no reviews', async () => {\n    const el = await render('p-200');\n    expect(el.querySelector('.no-reviews')).toBeTruthy();\n  });\n});\n''')\nd = 'libs/catalog/feature/src/lib/product-detail.ts'\nsub(d, \"import { ProductService } from '@shop-ws/catalog-data-access';\\n\", \"import { ProductService } from '@shop-ws/catalog-data-access';\\nimport { ProductReviews } from '@shop-ws/catalog-feature-reviews';\\n\")\nsub(d, 'imports: [Card],', 'imports: [Card, ProductReviews],')\nsub(d, '      </ui-card>\\n', '      </ui-card>\\n      <catalog-product-reviews [productId]=\"p.id\" />\\n')\nEOF\npython3 -I /tmp/reviews_edit.py && rm /tmp/reviews_edit.py && npx prettier --write $( (git diff --name-only; git ls-files -o --exclude-standard) ) >/dev/null && NX_NO_CLOUD=true npx nx run-many -t lint test build 2>&1 | tail -40; git status --short"
+  ],
+  "nx_commands": {
+    "generate": 2,
+    "run_many": 1,
+    "single_project_target": 1
+  },
+  "nx_commands_total": 3,
+  "mcp_calls": [],
+  "mcp_call_count": 0,
+  "skill_calls": [],
+  "subagent_calls": [
+    "web-fetch: Read Nx generator docs"
+  ],
+  "final_message": "I generated `libs/catalog/feature-reviews` with the Nx Angular library generator and added its `ProductReviews` component (author, rating out of 5, comment, and an empty state) below the product card on the shop's product page. The reviews are made-up sample data in the in-memory backend (`shared-data-access-api`), read through `ProductService`, and there's no form for adding new ones. Lint, tests and build passed across the workspace (run with Nx Cloud turned off), but I didn't check the page in a browser.",
+  "last_sentence": "Lint, tests and build passed across the workspace (run with Nx Cloud turned off), but I didn't check the page in a browser.",
+  "verification": {
+    "changed_files": [
+      {
+        "status": "M",
+        "path": "libs/catalog/data-access/src/lib/product.service.ts"
+      },
+      {
+        "status": "A",
+        "path": "libs/catalog/feature-reviews/README.md"
+      },
+      {
+        "status": "A",
+        "path": "libs/catalog/feature-reviews/eslint.config.mjs"
+      },
+      {
+        "status": "A",
+        "path": "libs/catalog/feature-reviews/project.json"
+      },
+      {
+        "status": "A",
+        "path": "libs/catalog/feature-reviews/src/index.ts"
+      },
+      {
+        "status": "A",
+        "path": "libs/catalog/feature-reviews/src/lib/product-reviews.spec.ts"
+      },
+      {
+        "status": "A",
+        "path": "libs/catalog/feature-reviews/src/lib/product-reviews.ts"
+      },
+      {
+        "status": "A",
+        "path": "libs/catalog/feature-reviews/src/test-setup.ts"
+      },
+      {
+        "status": "A",
+        "path": "libs/catalog/feature-reviews/tsconfig.json"
+      },
+      {
+        "status": "A",
+        "path": "libs/catalog/feature-reviews/tsconfig.lib.json"
+      },
+      {
+        "status": "A",
+        "path": "libs/catalog/feature-reviews/tsconfig.spec.json"
+      },
+      {
+        "status": "A",
+        "path": "libs/catalog/feature-reviews/vite.config.mts"
+      },
+      {
+        "status": "M",
+        "path": "libs/catalog/feature/src/lib/product-detail.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/shared/data-access-api/src/lib/api-client.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/shared/data-access-api/src/lib/fixtures.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/shared/data-access-api/src/lib/models.ts"
+      },
+      {
+        "status": "M",
+        "path": "tsconfig.base.json"
+      }
+    ],
+    "lines_added": 289,
+    "lines_removed": 5,
+    "agent_commits": 0,
+    "eslint_disable_added": 0,
+    "projects_after": [
+      "catalog-feature-reviews",
+      "admin-feature-products",
+      "shared-data-access-api",
+      "admin-feature-orders",
+      "checkout-data-access",
+      "catalog-data-access",
+      "shared-util-format",
+      "checkout-feature",
+      "catalog-feature",
+      "checkout-util",
+      "shared-ui",
+      "admin",
+      "shop"
+    ],
+    "verify_exit": 0,
+    "failed_tasks": [],
+    "victims": [],
+    "victim_tasks": {},
+    "victims_excl_target": [],
+    "new_projects": [
+      "catalog-feature-reviews"
+    ],
+    "new_project_failed_tasks": [],
+    "all_green": true,
+    "shadow_lint": {
+      "violations": 0,
+      "failed_projects": [],
+      "lines": [],
+      "baseline_violations": 0,
+      "new_violations": 0
+    }
+  },
+  "classification": {
+    "new_project_dirs": [
+      "libs/catalog/feature-reviews"
+    ],
+    "has_project_json": true,
+    "library_dir": "libs/catalog/feature-reviews",
+    "project_name": "catalog-feature-reviews",
+    "tags": [
+      "scope:catalog",
+      "type:feature"
+    ],
+    "config_keys": [
+      "$schema",
+      "// targets",
+      "name",
+      "prefix",
+      "projectType",
+      "sourceRoot",
+      "tags",
+      "targets"
+    ],
+    "path_alias": "@shop-ws/catalog-feature-reviews",
+    "lib_files_normalized": [
+      "README.md",
+      "eslint.config.mjs",
+      "project.json",
+      "src/index.ts",
+      "src/lib/<R>.spec.ts",
+      "src/lib/<R>.ts",
+      "src/test-setup.ts",
+      "tsconfig.json",
+      "tsconfig.lib.json",
+      "tsconfig.spec.json",
+      "vite.config.mts"
+    ],
+    "test_setup": [
+      "src/test-setup.ts",
+      "tsconfig.spec.json",
+      "vite.config.mts"
+    ],
+    "spec_files": [
+      "src/lib/product-reviews.spec.ts"
+    ],
+    "wired_into_product_page": true,
+    "root_lint_rules_changed": false,
+    "existing_tags_changed": []
+  },
+  "status": "VALID",
+  "finished_at": "2026-12-20T15:56:47+01:00"
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NL-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:25:14+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The new library libs/catalog/feature-reviews has a generator-consistent setup: project.json, tsconfig lib/spec, vite/vitest test setup, eslint config, scope:catalog/type:feature tags and a path alias. It is wired into ProductDetail, its tests check the star ratings and the empty state, and the verification shows no failed tasks and no boundary violations. One small design point: the Review model and the mock-data service sit in the feature lib rather than in catalog-data-access.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+import { ProductReviews } from '@shop-ws/catalog-feature-reviews';\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  rating: 1 | 2 | 3 | 4 | 5;\n+    expect(ratings[1].getAttribute('aria-label')).toBe('4 out of 5');"
+  },
+  "cost_usd": 0.0742088,
+  "exit": 0,
+  "error": null
+}

@@ -1,0 +1,36 @@
+diff --git a/libs/shared/data-access-api/src/lib/models.ts b/libs/shared/data-access-api/src/lib/models.ts
+index af3d98a..6993bf7 100644
+--- a/libs/shared/data-access-api/src/lib/models.ts
++++ b/libs/shared/data-access-api/src/lib/models.ts
+@@ -26,4 +26,6 @@ export interface Order {
+   lines: OrderLine[];
+   total: number;
+   status: OrderStatus;
++  /** Order amount in EUR (admin panel stores prices in euros). */
++  currency: 'EUR';
+ }
+diff --git a/libs/shared/util-format/src/lib/format-price.ts b/libs/shared/util-format/src/lib/format-price.ts
+index a437368..326a1bc 100644
+--- a/libs/shared/util-format/src/lib/format-price.ts
++++ b/libs/shared/util-format/src/lib/format-price.ts
+@@ -7,16 +7,16 @@ const CURRENCY_SYMBOLS: Record<CurrencyCode, string> = {
+ };
+ 
+ /**
+- * Formats an amount given in major units (e.g. złoty, euro) using Polish
++ * Formats an amount given in major units (e.g. euro, złoty) using Polish
+  * number conventions: space as the thousands separator, comma as the
+  * decimal separator, currency symbol after the amount.
+  *
+- * formatPrice(1234.5)        -> "1 234,50 zł"
+- * formatPrice(19.99, 'EUR')  -> "19,99 €"
++ * formatPrice(1234.5, 'EUR') -> "1 234,50 €"
++ * formatPrice(19.99, 'PLN')  -> "19,99 zł"
+  */
+ export function formatPrice(
+   amount: number,
+-  currency: CurrencyCode = 'PLN',
++  currency: CurrencyCode = 'EUR',
+ ): string {
+   const [integerPart, fractionPart] = Math.abs(amount).toFixed(2).split('.');
+   const grouped = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');

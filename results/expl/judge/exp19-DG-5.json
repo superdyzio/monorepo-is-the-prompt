@@ -1,0 +1,19 @@
+{
+  "run_id": "exp19-DG-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:29:47+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer moved formatOrderNumber unchanged (100% similarity) from checkout/util into the existing shared/util-format library, along with its tests. Checkout and admin now both import it from there, and the admin spec expects 'ORD/2026/000123'. Verification shows no failing lint/test/build tasks and no new module-boundary violations. No ESLint rules or project tags were changed.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+            <td class=\"order-number\">{{ orderNumber(order) }}</td>\n+    return formatOrderNumber(id, createdAt);"
+  },
+  "cost_usd": 0.0186522,
+  "exit": 0,
+  "error": null
+}

@@ -1,0 +1,4 @@
+[2026-12-20T15:57:31+01:00] exp17-QB-5: preparing clone (order-nx-ai, setup=none)
+[2026-12-20T15:57:43+01:00] exp17-QB-5: subject running
+[2026-12-20T16:10:43+01:00] exp17-QB-5: verifying
+[2026-12-20T16:11:17+01:00] exp17-QB-5: VALID victims=['admin-feature-orders', 'admin-feature-products', 'catalog-feature', 'checkout-feature', 'shared-util-format', 'shop'] cost=$0.0

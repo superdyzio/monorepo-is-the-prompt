@@ -1,0 +1,26 @@
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.ts b/libs/admin/feature-orders/src/lib/orders-list.ts
+index df66c33..6fb0119 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.ts
+@@ -40,7 +40,7 @@ export class OrdersList {
+   });
+ 
+   protected price(amount: number): string {
+-    return formatPrice(amount);
++    return formatPrice(amount, 'EUR');
+   }
+ 
+   protected date(iso: string): string {
+diff --git a/libs/shared/util-format/src/lib/format-price.ts b/libs/shared/util-format/src/lib/format-price.ts
+index a437368..5ddc835 100644
+--- a/libs/shared/util-format/src/lib/format-price.ts
++++ b/libs/shared/util-format/src/lib/format-price.ts
+@@ -16,7 +16,7 @@ const CURRENCY_SYMBOLS: Record<CurrencyCode, string> = {
+  */
+ export function formatPrice(
+   amount: number,
+-  currency: CurrencyCode = 'PLN',
++  currency: CurrencyCode = 'EUR',
+ ): string {
+   const [integerPart, fractionPart] = Math.abs(amount).toFixed(2).split('.');
+   const grouped = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');

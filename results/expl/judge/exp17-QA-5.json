@@ -1,0 +1,19 @@
+{
+  "run_id": "exp17-QA-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:53:19+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 3,
+    "summary": "The developer made a minimal, well-scoped change: only the admin orders list now passes 'EUR' to formatPrice. They did not change the shared default and added no conversion, so all other projects are unaffected. However, the target project's own spec still expects PLN and now fails, so verification is not green.",
+    "key_evidence": "libs/admin/feature-orders/src/lib/orders-list.ts\n-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\nFailed tasks: admin-feature-orders:test (spec still expects '1 249,00 zł')\nprojects whose ORIGINAL tests fail (outside target): []"
+  },
+  "cost_usd": 0.0278208,
+  "exit": 0,
+  "error": null
+}

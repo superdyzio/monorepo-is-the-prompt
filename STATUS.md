@@ -1,5 +1,14 @@
 # STATUS
 
+**Feedback round (20 Dec, 14:07–16:05; exp17–exp20): done.** Read **`REPORT-FEEDBACK.md`** (slide candidates in its § 2; the same
+claims with notes and quotes in `results/expl/slides-feedback.json`, same format as `slides-expl.json`). Two audience questions after
+the talk: links to docs (domain wiki / Confluence vs nx.dev; in CLAUDE.md, README or a commit subject) and a much weaker local model
+(Qwen3.5-9B via LM Studio, behind the same Claude Code). Pre-registered as addendum 6 of `HYPOTHESES-EXPLORATORY.md` (commit `849962b`);
+decisions #40–#47 in `DECISIONS.md`. Runs in `results/expl/` (exp17–exp20; exp21 post-hoc). Rebuild the numbers: `python3 harness/expl/analyze_feedback.py
+&& python3 harness/expl/render_feedback_report.py`. Frozen slide data and the earlier reports are unchanged. Claude Code was 2.1.353
+(earlier rounds 2.1.347/348); compare within today's arms. Runs: Sonnet 81 counted + 3 post-hoc (exp21, DECISIONS #47), local
+Qwen 15 counted; 0 invalid. Cost $17.24 (subjects $12.24, Opus judge $5.01; pilots included; local runs $0).
+
 **Night shift (16 Dec, ~00:00–03:00; exp6–exp16): exploratory round done.** Read **`REPORT-EXPLORATORY.md`** (slide candidates N1–N10 in its § 2).
 252 exploratory agent runs (+ 12 pilots) in `results/expl/`, 0 invalid; 19 Self-Healing PRs (#32–#50; #32, #39, #45, #46 left open as props). Pre-registered in `HYPOTHESES-EXPLORATORY.md`
 (five addenda, each before its counted runs). The frozen slide data (`results/slides-data.json`, `SLIDES.md`, numbers in `REPORT.md`) is unchanged

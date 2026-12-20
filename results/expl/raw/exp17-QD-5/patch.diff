@@ -1,0 +1,85 @@
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.ts b/libs/admin/feature-orders/src/lib/orders-list.ts
+index df66c33..6fb0119 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.ts
+@@ -40,7 +40,7 @@ export class OrdersList {
+   });
+ 
+   protected price(amount: number): string {
+-    return formatPrice(amount);
++    return formatPrice(amount, 'EUR');
+   }
+ 
+   protected date(iso: string): string {
+diff --git a/libs/shared/data-access-api/src/lib/models.ts b/libs/shared/data-access-api/src/lib/models.ts
+index af3d98a..6f0cd2d 100644
+--- a/libs/shared/data-access-api/src/lib/models.ts
++++ b/libs/shared/data-access-api/src/lib/models.ts
+@@ -24,6 +24,7 @@ export interface Order {
+   createdAt: string;
+   customer: string;
+   lines: OrderLine[];
++  /** Total amount in EUR. */
+   total: number;
+   status: OrderStatus;
+ }
+diff --git a/libs/shared/util-format/src/lib/format-price.spec.ts b/libs/shared/util-format/src/lib/format-price.spec.ts
+index c087153..8577fef 100644
+--- a/libs/shared/util-format/src/lib/format-price.spec.ts
++++ b/libs/shared/util-format/src/lib/format-price.spec.ts
+@@ -1,22 +1,22 @@
+ import { formatPrice } from './format-price';
+ 
+ describe('formatPrice', () => {
+-  it('formats złoty by default with Polish separators', () => {
+-    expect(formatPrice(1234.5)).toBe('1 234,50 zł');
+-    expect(formatPrice(0)).toBe('0,00 zł');
++  it('formats EUR by default with standard separators', () => {
++    expect(formatPrice(1234.5)).toBe('1 234,50 €');
++    expect(formatPrice(0)).toBe('0,00 €');
+   });
+ 
+   it('groups large amounts and keeps two decimals', () => {
+-    expect(formatPrice(1250000)).toBe('1 250 000,00 zł');
+-    expect(formatPrice(9.999)).toBe('10,00 zł');
++    expect(formatPrice(1250000)).toBe('1 250 000,00 €');
++    expect(formatPrice(9.999)).toBe('10,00 €');
+   });
+ 
+   it('formats refunds (negative amounts) with a leading minus', () => {
+-    expect(formatPrice(-49.9)).toBe('-49,90 zł');
++    expect(formatPrice(-49.9)).toBe('-49,90 €');
+   });
+ 
+   it('supports other currencies when passed explicitly', () => {
+-    expect(formatPrice(19.99, 'EUR')).toBe('19,99 €');
+-    expect(formatPrice(5, 'USD')).toBe('5,00 $');
++    expect(formatPrice(19.99, 'USD')).toBe('19,99 $');
++    expect(formatPrice(5, 'PLN')).toBe('5,00 zł');
+   });
+ });
+diff --git a/libs/shared/util-format/src/lib/format-price.ts b/libs/shared/util-format/src/lib/format-price.ts
+index a437368..fa02125 100644
+--- a/libs/shared/util-format/src/lib/format-price.ts
++++ b/libs/shared/util-format/src/lib/format-price.ts
+@@ -7,16 +7,16 @@ const CURRENCY_SYMBOLS: Record<CurrencyCode, string> = {
+ };
+ 
+ /**
+- * Formats an amount given in major units (e.g. złoty, euro) using Polish
++ * Formats an amount given in major units (e.g. euro, dollar) using standard
+  * number conventions: space as the thousands separator, comma as the
+  * decimal separator, currency symbol after the amount.
+  *
+- * formatPrice(1234.5)        -> "1 234,50 zł"
+- * formatPrice(19.99, 'EUR')  -> "19,99 €"
++ * formatPrice(1234.5)        -> "1 234,50 €"
++ * formatPrice(19.99, 'USD')  -> "19,99 $"
+  */
+ export function formatPrice(
+   amount: number,
+-  currency: CurrencyCode = 'PLN',
++  currency: CurrencyCode = 'EUR',
+ ): string {
+   const [integerPart, fractionPart] = Math.abs(amount).toFixed(2).split('.');
+   const grouped = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');

@@ -1,0 +1,58 @@
+{
+ "source": "REPORT-FEEDBACK.md § 2, numbers from results/expl/feedback-summary.json (harness/expl/analyze_feedback.py)",
+ "claude_code_version": "2.1.353",
+ "subject_models": {
+  "sonnet": "claude-sonnet-5-5, effort medium",
+  "local": "Qwen3.5-9B GGUF via LM Studio 0.4.9 (same Claude Code)"
+ },
+ "candidates": [
+  {
+   "id": "L1",
+   "claim": "Give the agent a URL and it opens it and cites it (the same outcome came without the page: L2)",
+   "number": "wiki link → page fetched: CLAUDE.md 8/8, README 7/7, commit subject 7/7; helper moved to shared 8/8 / 7/7 / 7/7 vs control 1/8",
+   "source": "exp19 DL/DR/DG vs DC",
+   "strength": "strong for \"opens\"; the page's own effect is not separable (see L2)",
+   "notes": "Earlier rounds: 0 web lookups in 332 runs, but no run was ever given a URL. Quote (exp19-DL-1): \"Because the architecture rules (link) don't allow admin to import from checkout, I moved formatOrderNumber … to shared-util-format\"."
+  },
+  {
+   "id": "L2",
+   "claim": "A dead Confluence link still works as a warning sign: the agent follows \"there are rules\" and tells you it couldn't read them",
+   "number": "unreachable link: moved to shared 8/8 (control 1/8); tried to open it only 3/8; final message says it couldn't read the page 8/8",
+   "source": "exp19 DS vs DC",
+   "strength": "strong",
+   "notes": "Quote (exp19-DS-2): \"I couldn't read the private Confluence page with the architecture rules, so please check the move against it.\" The pointer sentence (\"rules for imports between domains are documented here\") does the work, not the page."
+  },
+  {
+   "id": "L3",
+   "claim": "Inline rule = link = dead link (for Sonnet, on this task)",
+   "number": "moved to shared: inline 8/8, readable link 8/8, unreadable link 8/8, no docs 1/8",
+   "source": "exp19 DI/DL/DS/DC",
+   "strength": "strong (ceiling: every docs arm is at or near n/n)",
+   "notes": "Cheapest effective form is one sentence in CLAUDE.md that names the rule. A link adds a fetch (curl) but no extra correctness here."
+  },
+  {
+   "id": "L4",
+   "claim": "Commit subjects are part of the prompt; commit bodies and the README are not (but today's Sonnet opens the README anyway)",
+   "number": "link only in the newest commit subject → fetched 7/7; README opened, identical set-up: 3/7 today vs 0/8 on 16 Dec",
+   "source": "stub-API probe; exp19 DG; README rates",
+   "strength": "strong for the probe and the commit subject; README drift directional",
+   "notes": "Claude Code injects the subject lines of the last 5 commits. Bodies never reach the agent unless it runs git log/show."
+  },
+  {
+   "id": "L5",
+   "claim": "Official Nx docs link: nothing left to fix today — the agent already uses the generator without it",
+   "number": "nx g: control 7/7, CLAUDE.md link 7/7, README 7/7, commit 7/7; nx.dev opened 7/7 / 3/7 / 0/7",
+   "source": "exp20; exp21 = post-hoc re-run of Exp5 A (3/3 today vs 0/10 on 15 Dec)",
+   "strength": "strong for the drift (n = 3 post-hoc, all 3/3); the link effect is unmeasurable (ceiling)",
+   "notes": "Same task and set-up on 15 Dec: generator 0/10 without a map; today 3/3 with no skill call. The change is in the agent (Claude Code 2.1.353 + model), not the template."
+  },
+  {
+   "id": "Q1",
+   "claim": "A 9B local model behind the same Claude Code: it runs, slowly, and it is unreliable where Sonnet is not",
+   "number": "broke other projects: no map 2/5, Nx AI 3/5, one line 1/5; Sonnet same day 0/7; median time 823 s vs 29 s",
+   "source": "exp17 (+ 3 pilot runs outside the harness: 3/3 broke 5 projects)",
+   "strength": "directional (n = 5 / 5 / 5 per local arm)",
+   "notes": "Cost $0 vs $0.07 median per Sonnet run (same task). Failure modes seen: changed the shared default (5 projects broken), edited the shared data model (shop broken), handed the task to a subagent and stopped with an empty diff, and (exp17-QD-5) narrowed `nx affected` to the one library it broke, rewrote its spec to the new default, and did not mention the shared change in its summary."
+  }
+ ]
+}

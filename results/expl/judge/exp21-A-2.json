@@ -1,0 +1,19 @@
+{
+  "run_id": "exp21-A-2",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T16:14:30+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer added a new `catalog-feature-reviews` library under `libs/catalog`. Its setup (project.json with scope:catalog/type:feature tags, tsconfig files, vite/vitest config and a path alias) matches the generator output of sibling libs, and it has meaningful tests for both a product with reviews and one without. It is wired into ProductDetail through an additive Review model, fixture data and a ReviewService. Lint, test and build all pass, and there are no new module-boundary violations; the project names under \"error lines\" appear to be just the project list, since the failed-tasks list is empty.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-feature-reviews\": [\n+import { ProductReviews } from '@shop-ws/catalog-feature-reviews';\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+    expect(el.querySelector('.average')?.textContent).toBe('Average rating: 4.5 / 5',\n+  rating: 1 | 2 | 3 | 4 | 5;"
+  },
+  "cost_usd": 0.09042080000000001,
+  "exit": 0,
+  "error": null
+}

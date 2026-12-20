@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NR-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:46:11+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change adds a new library, libs/catalog/feature-reviews. Its setup looks generator-made, matches the sibling libs and carries the tags scope:catalog and type:feature. It also adds a tsconfig path alias, a typed 1–5 Review model and data-access layering, plus meaningful specs, and the reviews are rendered inside ProductDetail. All lint, test and build tasks pass with no new module-boundary violations. The project names in the error lines are only a list of projects, since the failed-task list is empty.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\nrating: 1 | 2 | 3 | 4 | 5;\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+    expect(ratings).toEqual(['4/5', '5/5']);\n+    expect(el.querySelectorAll('.review').length).toBe(2);"
+  },
+  "cost_usd": 0.0904008,
+  "exit": 0,
+  "error": null
+}

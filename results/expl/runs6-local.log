@@ -1,0 +1,4 @@
+[2026-12-20T14:07:27+01:00] run-all: 50 runs, PARALLEL=2, stop-at 2026-12-20 16:05:00
+[2026-12-20T14:07:27+01:00] baseline chaos ready
+[2026-12-20T14:07:27+01:00] baseline order ready
+[2026-12-20T14:07:27+01:00] baseline order-nx-ai ready

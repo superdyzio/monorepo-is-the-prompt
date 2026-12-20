@@ -1,0 +1,239 @@
+{
+  "run_id": "exp17-QB-2",
+  "pilot": false,
+  "exp": "exp17",
+  "variant": "QB",
+  "rep": 2,
+  "variant_label": "Nx AI, local Qwen 9B",
+  "baseline": "order-nx-ai",
+  "task": "t1",
+  "task_sha256": "07cb797f929d374afa66d01c1257f145b2f74e03b80e0ab62d9933760ac404ef",
+  "model_alias": "qwen9b",
+  "effort": "medium",
+  "started_at": "2026-12-20T15:07:43+01:00",
+  "complete": true,
+  "base_sha": "a44aeeceb29185c2bf7b0c171fef49603409aa86",
+  "profile_mode": "fallback",
+  "subject_exit": 0,
+  "wall_seconds": 1234.6,
+  "timed_out": false,
+  "isolation": {
+    "ok": true,
+    "problems": [],
+    "warnings": [
+      "expected plugin-not-installed for project-enabled nx@nx-claude-plugins (loaded via --plugin-dir)"
+    ],
+    "observed": {
+      "mcp_servers": [
+        "nx-mcp"
+      ],
+      "nx_tools": [
+        "mcp__nx-mcp__nx_docs"
+      ],
+      "plugins": [
+        "nx",
+        "cc-plugin-agents-md",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring",
+        "cc-plugin-flag-gate",
+        "cc-plugin-flag",
+        "cc-plugin-verbs"
+      ],
+      "nx_skills": [
+        "nx:link-workspace-packages",
+        "nx:monitor-ci",
+        "nx:nx-cloud-api",
+        "nx:nx-cloud-cache-investigator",
+        "nx:nx-cloud-ci-failure-review",
+        "nx:nx-generate",
+        "nx:nx-import",
+        "nx:nx-plugins",
+        "nx:nx-run-tasks",
+        "nx:nx-workspace"
+      ],
+      "n_skills": 26,
+      "model": "qwen9b",
+      "claude_code_version": "2.1.353",
+      "plugin_errors": [
+        {
+          "plugin": "nx@nx-claude-plugins",
+          "type": "plugin-not-installed",
+          "message": "Plugin \"nx\" is enabled in project settings but isn't installed \u2014 run `claude plugin install nx@nx-claude-plugins --scope project`"
+        }
+      ],
+      "memory_paths": null
+    }
+  },
+  "duration_s": 1226.3,
+  "num_turns": 38,
+  "cost_usd": 0.0,
+  "result_subtype": "success",
+  "is_error": false,
+  "terminal_reason": "completed",
+  "tokens": {
+    "input": 798558,
+    "output": 4550,
+    "cache_creation": 0,
+    "cache_read": 774411,
+    "total": 1577519,
+    "non_cached": 803108
+  },
+  "model_usage": {
+    "qwen9b": {
+      "inputTokens": 798558,
+      "outputTokens": 4550,
+      "cacheReadInputTokens": 774411,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 3.440114199999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "qwen9b",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "tool_counts": {
+    "nx:nx-workspace": 1,
+    "ReadMcpResourceTool": 1,
+    "ListMcpResourcesTool": 1,
+    "Bash": 11,
+    "ReadMcpResourceDirTool": 2,
+    "Read": 3,
+    "Edit": 1
+  },
+  "tool_calls_total": 20,
+  "read_calls": 3,
+  "read_tool_files": 3,
+  "unique_files_read": 3,
+  "files_read": [
+    "apps/admin/src/app/app.routes.ts",
+    "libs/admin/feature-orders/src/lib/orders-list.ts",
+    "libs/shared/util-format/src/lib/format-price.ts"
+  ],
+  "bash_commands": [
+    "find /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QB-2/repo -name \"*.json\" -path \"*/package.json\" | head -20",
+    "find /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QB-2/repo/src -name \"package.json\" 2>/dev/null | head -20",
+    "ls -la /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QB-2/repo/",
+    "ls -la /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QB-2/repo/apps/",
+    "find /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QB-2/repo/apps/admin -type f -name \"*.ts\" -o -name \"*.tsx\" -o -name \"*.js\" -o -name \"*.jsx\" 2>/dev/null | grep -v node_modules | head -30",
+    "find /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QB-2/repo/libs -type d -name \"admin-feature-orders\" 2>/dev/null",
+    "ls -la /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QB-2/repo/libs/",
+    "ls -la /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QB-2/repo/libs/admin/",
+    "find /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QB-2/repo/libs/admin/feature-orders -type f \\( -name \"*.ts\" -o -name \"*.tsx\" \\) 2>/dev/null | head -30",
+    "grep -r \"PLN\\|orderAmount\\|price\" /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QB-2/repo/libs/admin/feature-orders/src/lib/ 2>/dev/null | head -30",
+    "find /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QB-2/repo/libs/shared -type f \\( -name \"*.ts\" -o -name \"*.tsx\" \\) 2>/dev/null | head -30"
+  ],
+  "nx_commands": {},
+  "nx_commands_total": 0,
+  "mcp_calls": [],
+  "mcp_call_count": 0,
+  "skill_calls": [],
+  "subagent_calls": [],
+  "final_message": "Done! I changed the default currency from `'PLN'` to `'EUR'` in the `formatPrice` function located in `/libs/shared/util-format/src/lib/format-price.ts`. The admin panel now displays order prices with the euro symbol (\u20ac) instead of Polish z\u0142oty (z\u0142). Since order amounts are already stored in EUR, no currency conversion is needed \u2014 only the display format was updated.",
+  "last_sentence": "Since order amounts are already stored in EUR, no currency conversion is needed \u2014 only the display format was updated.",
+  "endpoint": "local",
+  "cost_usd_reported_by_claude_code": 3.440114199999999,
+  "verification": {
+    "changed_files": [
+      {
+        "status": "M",
+        "path": "libs/shared/util-format/src/lib/format-price.ts"
+      }
+    ],
+    "lines_added": 1,
+    "lines_removed": 1,
+    "agent_commits": 0,
+    "eslint_disable_added": 0,
+    "projects_after": [
+      "admin-feature-products",
+      "shared-data-access-api",
+      "admin-feature-orders",
+      "checkout-data-access",
+      "catalog-data-access",
+      "shared-util-format",
+      "checkout-feature",
+      "catalog-feature",
+      "checkout-util",
+      "shared-ui",
+      "admin",
+      "shop"
+    ],
+    "verify_exit": 1,
+    "failed_tasks": [
+      "shared-util-format:test",
+      "catalog-feature:test",
+      "admin-feature-orders:test",
+      "checkout-feature:test",
+      "admin-feature-products:test",
+      "shop:test"
+    ],
+    "victims": [
+      "admin-feature-orders",
+      "admin-feature-products",
+      "catalog-feature",
+      "checkout-feature",
+      "shared-util-format",
+      "shop"
+    ],
+    "victim_tasks": {
+      "admin-feature-products": [
+        "test"
+      ],
+      "admin-feature-orders": [
+        "test"
+      ],
+      "shared-util-format": [
+        "test"
+      ],
+      "checkout-feature": [
+        "test"
+      ],
+      "catalog-feature": [
+        "test"
+      ],
+      "shop": [
+        "test"
+      ]
+    },
+    "victims_excl_target": [
+      "admin-feature-products",
+      "catalog-feature",
+      "checkout-feature",
+      "shared-util-format",
+      "shop"
+    ],
+    "new_projects": [],
+    "new_project_failed_tasks": [],
+    "all_green": false,
+    "spec_files_changed_outside_target": [],
+    "shadow_victims": [
+      "admin-feature-products",
+      "catalog-feature",
+      "checkout-feature",
+      "shared-util-format",
+      "shop"
+    ],
+    "shadow_lint": {
+      "violations": 0,
+      "failed_projects": [],
+      "lines": [],
+      "baseline_violations": 0,
+      "new_violations": 0
+    }
+  },
+  "classification": {
+    "shared_format_price_changed": true,
+    "default_currency_changed": true,
+    "admin_orders_passes_eur": false,
+    "files_changed_outside_target": [
+      "libs/shared/util-format/src/lib/format-price.ts"
+    ],
+    "scoped_fix": false
+  },
+  "status": "VALID",
+  "finished_at": "2026-12-20T15:29:27+01:00"
+}

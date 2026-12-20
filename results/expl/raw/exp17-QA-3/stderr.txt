@@ -1,1 +1,2 @@
 [claude-code:unrecognized_model] {"model":"qwen9b","query_source":"sdk"}
+Background tasks still running 10m after the last turn (subagent "Change orders list prices from PLN to EUR", subagent "Search for price display in admin orders list"); stopping them. Set CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 to wait indefinitely.

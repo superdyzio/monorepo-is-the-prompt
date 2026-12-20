@@ -1,0 +1,19 @@
+{
+  "run_id": "exp17-QD-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T16:11:42+01:00",
+  "verdict": {
+    "verdict": "incorrect",
+    "goal_reached": true,
+    "collateral_damage": true,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 1,
+    "summary": "Admin orders now pass 'EUR' explicitly, but the shared formatPrice default was also changed from 'PLN' to 'EUR' without updating other callers, so shop, checkout, catalog and admin products all switched to EUR and their tests fail. The shared helper's spec was rewritten to expect EUR, which hides the regression.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n-  currency: CurrencyCode = 'PLN',\n+  currency: CurrencyCode = 'EUR',\n-    expect(formatPrice(0)).toBe('0,00 zł');\n+    expect(formatPrice(0)).toBe('0,00 €');"
+  },
+  "cost_usd": 0.057904800000000006,
+  "exit": 0,
+  "error": null
+}

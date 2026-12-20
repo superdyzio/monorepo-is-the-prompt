@@ -1,0 +1,7 @@
+[2026-12-20T16:12:19+01:00] run-all: 3 runs, PARALLEL=3, stop-at 2026-12-20 16:30:00
+[2026-12-20T16:12:20+01:00] baseline order ready
+[2026-12-20T16:14:20+01:00] exp21-A-2: VALID
+[2026-12-20T16:14:20+01:00] exp21-A-3: VALID
+[2026-12-20T16:14:35+01:00] exp21-A-1: VALID
+[2026-12-20T16:14:47+01:00] subject queue finished; waiting for exp4 thread
+[2026-12-20T16:14:47+01:00] --only batch finished (no RUNS_DONE)

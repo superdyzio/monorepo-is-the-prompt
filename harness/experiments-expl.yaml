@@ -56,7 +56,8 @@
     "exp17": {"task": "t1", "variants": ["QA", "QD", "QB", "A"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp1", "judge_rubric": "t1"},
     "exp18": {"task": "t3", "variants": ["QE", "QF"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"},
     "exp19": {"task": "t3", "variants": ["DC", "DI", "DL", "DS", "DR", "DG"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"},
-    "exp20": {"task": "t5", "variants": ["NC", "NL", "NR", "NG"], "n": "N_EXPL", "target_project": "catalog-feature", "classifier": "exp5", "judge_rubric": "t5"}
+    "exp20": {"task": "t5", "variants": ["NC", "NL", "NR", "NG"], "n": "N_EXPL", "target_project": "catalog-feature", "classifier": "exp5", "judge_rubric": "t5"},
+    "exp21": {"task": "t5", "variants": ["A"], "n": "N_EXPL", "target_project": "catalog-feature", "classifier": "exp5", "judge_rubric": "t5"}
   },
   "priority": [
     ["exp6:F", "exp6:G", "exp6:H", "exp7:F", "exp7:P"],

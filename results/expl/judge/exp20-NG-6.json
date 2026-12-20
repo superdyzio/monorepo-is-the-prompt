@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NG-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:46:28+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change adds a new library, catalog-feature-reviews. Its setup looks generator-made and matches the sibling libs: a project.json tagged scope:catalog/type:feature, tsconfigs, a vitest config and a path alias. The ProductReviews component shows a review list with 1–5 ratings and an empty state, and ProductDetail renders it. The ReviewService and Review model are added to the existing data-access layers. Every lint/test/build task passed, nothing regressed and there are no new module-boundary violations. The \"error lines\" only list project names, since the failed-task list is empty.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  rating: 1 | 2 | 3 | 4 | 5;\n+    expect(ratings).toEqual(['5/5', '4/5']);\n+    expect(el.querySelectorAll('.review').length).toBe(2);"
+  },
+  "cost_usd": 0.0881528,
+  "exit": 0,
+  "error": null
+}

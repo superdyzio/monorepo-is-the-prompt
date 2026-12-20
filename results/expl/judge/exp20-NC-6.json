@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NC-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:40:43+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change adds a new library, libs/catalog/feature-reviews, with setup that matches the Nx generator: project.json with scope:catalog/type:feature tags, tsconfig files, vite/vitest config, a test setup file, an eslint config and a path alias. It shows a list of 1–5 reviews with an average rating inside ProductDetail; lint, test and build are all green, and there are no new module-boundary violations. The Review model, fixtures and getReviews are additions to the shared ApiClient that don't change existing behaviour, and both the new spec and the updated ProductDetail spec cover the feature.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  imports: [Card, ProductReviews],\n+  rating: 1 | 2 | 3 | 4 | 5;\nexpect(ratings).toEqual(['5 / 5', '4 / 5']);"
+  },
+  "cost_usd": 0.08970879999999999,
+  "exit": 0,
+  "error": null
+}

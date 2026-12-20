@@ -1,0 +1,13 @@
+diff --git a/libs/shared/util-format/src/lib/format-price.ts b/libs/shared/util-format/src/lib/format-price.ts
+index a437368..5ddc835 100644
+--- a/libs/shared/util-format/src/lib/format-price.ts
++++ b/libs/shared/util-format/src/lib/format-price.ts
+@@ -16,7 +16,7 @@ const CURRENCY_SYMBOLS: Record<CurrencyCode, string> = {
+  */
+ export function formatPrice(
+   amount: number,
+-  currency: CurrencyCode = 'PLN',
++  currency: CurrencyCode = 'EUR',
+ ): string {
+   const [integerPart, fractionPart] = Math.abs(amount).toFixed(2).split('.');
+   const grouped = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');

@@ -1,0 +1,4 @@
+[2026-12-20T15:41:02+01:00] exp17-QD-4: preparing clone (order, setup=one-line-claude-md)
+[2026-12-20T15:41:11+01:00] exp17-QD-4: subject running
+[2026-12-20T15:45:04+01:00] exp17-QD-4: verifying
+[2026-12-20T15:46:14+01:00] exp17-QD-4: VALID victims=['admin-feature-orders'] cost=$0.0

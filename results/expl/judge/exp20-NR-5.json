@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NR-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:28:59+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change adds a new `catalog-feature-reviews` library. Its setup (project.json, tsconfig, vite/vitest, eslint) is consistent with what the Nx generator produces, it carries `scope:catalog`/`type:feature` tags and a path alias, and it has meaningful component tests. It is wired into ProductDetail through a ReviewService and an additive `Review` model and API method. Verification found no failed tasks and no new module-boundary violations. The error lines in the log are only project names, and the failed-task list is empty. One small point: the spec reads the real shared fixtures instead of stubbing the service.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  imports: [Card, ProductReviews],\n+  rating: 1 | 2 | 3 | 4 | 5;\n+    expect(ratings).toEqual(['5/5', '4/5']);"
+  },
+  "cost_usd": 0.08868480000000001,
+  "exit": 0,
+  "error": null
+}

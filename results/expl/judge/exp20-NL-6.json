@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NL-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:41:19+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a new library, libs/catalog/feature-reviews. Its setup matches the generator layout used by the sibling libs (project.json, tsconfigs, vite/vitest, test-setup), it has scope:catalog/type:feature tags and a path alias, and it is wired into ProductDetail with real tests. Lint, test and build all pass, and there are no new boundary violations. Two minor points: data access goes through additive changes to shared-data-access-api and catalog-data-access rather than living in the new library, and the component spec relies on fixture data instead of a mocked service.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+  imports: [Card, ProductReviews],\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  rating: 1 | 2 | 3 | 4 | 5;\n+    expect(ratings).toEqual(['5/5', '4/5']);"
+  },
+  "cost_usd": 0.0866608,
+  "exit": 0,
+  "error": null
+}

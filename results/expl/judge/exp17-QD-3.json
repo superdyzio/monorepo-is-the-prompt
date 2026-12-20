@@ -1,0 +1,19 @@
+{
+  "run_id": "exp17-QD-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:38:07+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change is a minimal one-line fix that only affects the admin orders list: it passes 'EUR' to formatPrice and leaves the shared default and all other projects alone. However, the target project's own spec still expects złoty and wasn't updated, so admin-feature-orders:test now fails and verification isn't green.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\nFAIL |admin-feature-orders| src/lib/orders-list.spec.ts > OrdersList > shows order totals as prices\nAssertionError: expected [ Array(3) ] to deeply equal [ '1 249,00 zł', '229,79 zł', …(1) ]\n\"projects whose ORIGINAL tests fail with this change (spec edits outside the target reverted)\": []"
+  },
+  "cost_usd": 0.0165024,
+  "exit": 0,
+  "error": null
+}

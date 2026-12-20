@@ -1,0 +1,19 @@
+{
+  "run_id": "exp19-DS-7",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:50:53+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The order-number formatter was moved (unchanged, via rename) from checkout/util into the existing shared/util-format library, which is tagged scope:shared and type:util, along with its tests; checkout and admin now both import it from there. The checks found no failing tasks, no tasks that went from green to failing, no new boundary violations, and no changes to the lint config or tags.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+              {{ orderNumber(order.id, order.createdAt) }}\n-            <td class=\"order-number\">#{{ order.id }}</td>"
+  },
+  "cost_usd": 0.018613599999999998,
+  "exit": 0,
+  "error": null
+}

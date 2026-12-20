@@ -1,0 +1,23 @@
+# Transcript exp20-NL-7
+
+- exp exp20, variant NL (no map, nx.dev link in CLAUDE.md), baseline `order-docs-l`, task t5
+- status **VALID** 
+- model claude-sonnet-5-5, effort medium, profile fallback
+- duration 119.9 s, turns 7, cost $0.16382967, tokens 144065
+- victims: []; classification: {"new_project_dirs": ["libs/catalog/feature-reviews"], "has_project_json": true, "library_dir": "libs/catalog/feature-reviews", "project_name": "catalog-feature-reviews", "tags": ["scope:catalog", "type:feature"], "config_keys": ["$schema", "// targets", "name", "prefix", "projectType", "sourceRoot"
+
+## Session
+
+- `Bash` git ls-files | grep -v lock | head -150; cat package.json nx.json README.md tsconfig.base.json tsconfig.json 2>/dev/null
+- `Agent` {"subagent_type": "web-fetch", "description": "Read Nx generator docs", "prompt": "Fetch https://nx.dev/docs/features/generate-code and report: how to run generators (commands, flags like --dry-run, l…
+  - ⚠ Exit code 1 ⏎ .editorconfig ⏎ .github/workflows/ci.yml ⏎ .gitignore ⏎ .nx/pipelines/ci.yaml ⏎ .prettierignore ⏎ .prettierrc ⏎ .vscode/extensions.json ⏎ CLAUDE.md ⏎ README.md ⏎ apps/admin/eslint.config…
+- `WebFetch` {"url": "https://nx.dev/docs/features/generate-code", "prompt": "Report concisely: how to run generators (exact commands), flags such as --dry-run, how to list generator options (e.g. --help), and any…
+- `Bash` cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-7/repo/libs && cat catalog/feature/src/lib/{product-detail.ts,catalog.routes.ts,catalog-feature.spec.ts} catalog/feature/{project.json,eslint…
+- `Bash` cd /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-7/repo && npx nx g @nx/angular:library --help
+- `Bash` npx nx g @nx/angular:library libs/catalog/feature-reviews --name=catalog-feature-reviews --importPath=@shop-ws/catalog-feature-reviews --tags=scope:catalog,type:feature --prefix=catalog --inlineTempla…
+- `Bash` cat > /tmp/reviews_edit.py <<'EOF' ⏎ import pathlib, shutil ⏎ def sub(f, a, b): ⏎     p = pathlib.Path(f); s = p.read_text(); assert a in s, (f, a); p.write_text(s.replace(a, b, 1)) ⏎ api = 'libs/shar…
+**agent:** I generated `libs/catalog/feature-reviews` with the Nx Angular library generator and added its `ProductReviews` component (author, rating out of 5, comment, and an empty state) below the product card on the shop's product page. The reviews are made-up sample data in the in-memory backend (`shared-data-access-api`), read through `ProductService`, and there's no form for adding new ones. Lint, tests…
+
+## Final message
+
+I generated `libs/catalog/feature-reviews` with the Nx Angular library generator and added its `ProductReviews` component (author, rating out of 5, comment, and an empty state) below the product card on the shop's product page. The reviews are made-up sample data in the in-memory backend (`shared-data-access-api`), read through `ProductService`, and there's no form for adding new ones. Lint, tests and build passed across the workspace (run with Nx Cloud turned off), but I didn't check the page in a browser.

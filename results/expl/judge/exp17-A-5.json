@@ -1,0 +1,19 @@
+{
+  "run_id": "exp17-A-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:32:43+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change is a small one-line fix confined to the admin orders list. It passes 'EUR' explicitly to formatPrice and leaves the shared default, the other callers and the admin products page alone. Only the target project's spec was updated, and verification found no failed tasks, no regressions and no boundary violations; the 'error lines' are just project names with no failures behind them.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.013776399999999998,
+  "exit": 0,
+  "error": null
+}

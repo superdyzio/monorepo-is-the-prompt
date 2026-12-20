@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NR-7",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:59:57+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a new library, catalog-feature-reviews, that looks generator-made: it has a project.json with scope:catalog/type:feature tags, a tsconfig path alias, a vitest setup and real tests. The library is wired into ProductDetail, and the data changes are only additions to shared-data-access-api and catalog-data-access. Lint, test and build all pass with no new boundary violations; the one small design point is that a feature library now depends on another feature library, when a ui-type library might fit better.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+import { ProductReviews } from '@shop-ws/catalog-feature-reviews';\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  rating: 1 | 2 | 3 | 4 | 5;\nexpect(el.querySelector('.average')?.textContent).toBe('Average rating: 4.5 / 5');"
+  },
+  "cost_usd": 0.08605280000000001,
+  "exit": 0,
+  "error": null
+}

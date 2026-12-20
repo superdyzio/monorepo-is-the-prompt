@@ -1,2 +1,4 @@
 [2026-12-20T15:11:23+01:00] exp17-QA-3: preparing clone (order, setup=none)
 [2026-12-20T15:11:35+01:00] exp17-QA-3: subject running
+[2026-12-20T15:27:16+01:00] exp17-QA-3: verifying
+[2026-12-20T15:28:33+01:00] exp17-QA-3: VALID victims=[] cost=$0.0

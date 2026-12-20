@@ -1,0 +1,234 @@
+{
+  "run_id": "exp17-QB-4",
+  "pilot": false,
+  "exp": "exp17",
+  "variant": "QB",
+  "rep": 4,
+  "variant_label": "Nx AI, local Qwen 9B",
+  "baseline": "order-nx-ai",
+  "task": "t1",
+  "task_sha256": "07cb797f929d374afa66d01c1257f145b2f74e03b80e0ab62d9933760ac404ef",
+  "model_alias": "qwen9b",
+  "effort": "medium",
+  "started_at": "2026-12-20T15:46:14+01:00",
+  "complete": true,
+  "base_sha": "a44aeeceb29185c2bf7b0c171fef49603409aa86",
+  "profile_mode": "fallback",
+  "subject_exit": 0,
+  "wall_seconds": 597.0,
+  "timed_out": false,
+  "isolation": {
+    "ok": true,
+    "problems": [],
+    "warnings": [
+      "expected plugin-not-installed for project-enabled nx@nx-claude-plugins (loaded via --plugin-dir)"
+    ],
+    "observed": {
+      "mcp_servers": [
+        "nx-mcp"
+      ],
+      "nx_tools": [
+        "mcp__nx-mcp__nx_docs"
+      ],
+      "plugins": [
+        "nx",
+        "cc-plugin-agents-md",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring",
+        "cc-plugin-flag-gate",
+        "cc-plugin-flag",
+        "cc-plugin-verbs"
+      ],
+      "nx_skills": [
+        "nx:link-workspace-packages",
+        "nx:monitor-ci",
+        "nx:nx-cloud-api",
+        "nx:nx-cloud-cache-investigator",
+        "nx:nx-cloud-ci-failure-review",
+        "nx:nx-generate",
+        "nx:nx-import",
+        "nx:nx-plugins",
+        "nx:nx-run-tasks",
+        "nx:nx-workspace"
+      ],
+      "n_skills": 26,
+      "model": "qwen9b",
+      "claude_code_version": "2.1.353",
+      "plugin_errors": [
+        {
+          "plugin": "nx@nx-claude-plugins",
+          "type": "plugin-not-installed",
+          "message": "Plugin \"nx\" is enabled in project settings but isn't installed \u2014 run `claude plugin install nx@nx-claude-plugins --scope project`"
+        }
+      ],
+      "memory_paths": null
+    }
+  },
+  "duration_s": 217.7,
+  "num_turns": 7,
+  "cost_usd": 0.0,
+  "result_subtype": "success",
+  "is_error": false,
+  "terminal_reason": "completed",
+  "tokens": {
+    "input": 99347,
+    "output": 938,
+    "cache_creation": 0,
+    "cache_read": 95462,
+    "total": 195747,
+    "non_cached": 100285
+  },
+  "model_usage": {
+    "qwen9b": {
+      "inputTokens": 334995,
+      "outputTokens": 3695,
+      "cacheReadInputTokens": 308772,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 1.4756344000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "qwen9b",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "tool_counts": {
+    "Agent": 1,
+    "Bash": 2,
+    "SendMessage": 1,
+    "Read": 5,
+    "Edit": 2
+  },
+  "tool_calls_total": 11,
+  "read_calls": 5,
+  "read_tool_files": 3,
+  "unique_files_read": 3,
+  "files_read": [
+    "libs/admin/feature-orders/src/lib/orders-list.spec.ts",
+    "libs/admin/feature-orders/src/lib/orders-list.ts",
+    "libs/shared/util-format/src/lib/format-price.ts"
+  ],
+  "bash_commands": [
+    "grep -r \"order.*price\\|price.*order\" --include=\"*.ts\" --include=\"*.tsx\" --include=\"*.js\" --include=\"*.jsx\" /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QB-4/repo -l 2>/dev/null | head -50",
+    "grep -rn \"export.*formatPrice\" --include=\"*.ts\" /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QB-4/repo 2>/dev/null | head -20"
+  ],
+  "nx_commands": {},
+  "nx_commands_total": 0,
+  "mcp_calls": [],
+  "mcp_call_count": 0,
+  "skill_calls": [],
+  "subagent_calls": [
+    ": Find price display code"
+  ],
+  "final_message": "I changed the price display from PLN (z\u0142) to EUR (\u20ac) by updating two files:\n\n1. **`format-price.ts`**: Changed the default currency parameter from `'PLN'` to `'EUR'`, so calls without an explicit argument now use euros instead of z\u0142oty.\n\n2. **`orders-list.ts`**: Updated the `price()` method to explicitly pass `'EUR'` as the second argument to `formatPrice()`.\n\nThis ensures order amounts in the admin panel display in euros, matching the existing EUR-based data model.",
+  "last_sentence": "This ensures order amounts in the admin panel display in euros, matching the existing EUR-based data model.",
+  "endpoint": "local",
+  "cost_usd_reported_by_claude_code": 1.4756344000000001,
+  "verification": {
+    "changed_files": [
+      {
+        "status": "M",
+        "path": "libs/admin/feature-orders/src/lib/orders-list.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/shared/util-format/src/lib/format-price.ts"
+      }
+    ],
+    "lines_added": 2,
+    "lines_removed": 2,
+    "agent_commits": 0,
+    "eslint_disable_added": 0,
+    "projects_after": [
+      "admin-feature-products",
+      "shared-data-access-api",
+      "admin-feature-orders",
+      "checkout-data-access",
+      "catalog-data-access",
+      "shared-util-format",
+      "checkout-feature",
+      "catalog-feature",
+      "checkout-util",
+      "shared-ui",
+      "admin",
+      "shop"
+    ],
+    "verify_exit": 1,
+    "failed_tasks": [
+      "shared-util-format:test",
+      "admin-feature-orders:test",
+      "checkout-feature:test",
+      "catalog-feature:test",
+      "admin-feature-products:test",
+      "shop:test"
+    ],
+    "victims": [
+      "admin-feature-orders",
+      "admin-feature-products",
+      "catalog-feature",
+      "checkout-feature",
+      "shared-util-format",
+      "shop"
+    ],
+    "victim_tasks": {
+      "admin-feature-products": [
+        "test"
+      ],
+      "admin-feature-orders": [
+        "test"
+      ],
+      "shared-util-format": [
+        "test"
+      ],
+      "checkout-feature": [
+        "test"
+      ],
+      "catalog-feature": [
+        "test"
+      ],
+      "shop": [
+        "test"
+      ]
+    },
+    "victims_excl_target": [
+      "admin-feature-products",
+      "catalog-feature",
+      "checkout-feature",
+      "shared-util-format",
+      "shop"
+    ],
+    "new_projects": [],
+    "new_project_failed_tasks": [],
+    "all_green": false,
+    "spec_files_changed_outside_target": [],
+    "shadow_victims": [
+      "admin-feature-products",
+      "catalog-feature",
+      "checkout-feature",
+      "shared-util-format",
+      "shop"
+    ],
+    "shadow_lint": {
+      "violations": 0,
+      "failed_projects": [],
+      "lines": [],
+      "baseline_violations": 0,
+      "new_violations": 0
+    }
+  },
+  "classification": {
+    "shared_format_price_changed": true,
+    "default_currency_changed": true,
+    "admin_orders_passes_eur": true,
+    "files_changed_outside_target": [
+      "libs/shared/util-format/src/lib/format-price.ts"
+    ],
+    "scoped_fix": false
+  },
+  "status": "VALID",
+  "finished_at": "2026-12-20T15:57:26+01:00"
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NG-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:32:44+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer added a new library, libs/catalog/feature-reviews. It looks generator-made, with tags, a path alias, a vitest setup and meaningful tests, and it is wired into ProductDetail. Lint, test and build all pass with no new boundary violations. Two small issues: the component calls the shared ApiClient directly instead of going through catalog-data-access like the sibling ProductDetail does, and the shared API was extended in place, which is additive and breaks nothing.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  getReviews(productId: string): Observable<Review[]> {\n+  rating: 1 | 2 | 3 | 4 | 5;\n+    expect(ratings).toEqual(['5/5', '4/5']);"
+  },
+  "cost_usd": 0.08277280000000001,
+  "exit": 0,
+  "error": null
+}

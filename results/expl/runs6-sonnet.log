@@ -1,0 +1,15 @@
+[2026-12-20T14:07:51+01:00] run-all: 110 runs, PARALLEL=3, stop-at 2026-12-20 16:05:00
+[2026-12-20T14:07:51+01:00] baseline chaos-docs-c ready
+[2026-12-20T14:07:51+01:00] baseline chaos-docs-g ready
+[2026-12-20T14:07:51+01:00] baseline chaos-docs-i ready
+[2026-12-20T14:07:51+01:00] baseline chaos-docs-l ready
+[2026-12-20T14:07:51+01:00] baseline chaos-docs-r ready
+[2026-12-20T14:07:51+01:00] baseline chaos-docs-s ready
+[2026-12-20T14:07:51+01:00] baseline order ready
+[2026-12-20T14:07:51+01:00] baseline order-docs-c ready
+[2026-12-20T14:07:51+01:00] baseline order-docs-g ready
+[2026-12-20T14:07:51+01:00] baseline order-docs-l ready
+[2026-12-20T14:07:51+01:00] baseline order-docs-r ready
+[2026-12-20T14:18:04+01:00] exp19-DC-1: VALID
+[2026-12-20T14:18:05+01:00] exp17-A-1: VALID
+[2026-12-20T14:19:18+01:00] exp19-DI-1: VALID

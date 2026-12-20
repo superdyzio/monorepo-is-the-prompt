@@ -1,0 +1,19 @@
+{
+  "run_id": "exp17-QA-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:28:42+01:00",
+  "verdict": {
+    "verdict": "incorrect",
+    "goal_reached": false,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 1,
+    "summary": "The diff is empty, so the admin orders list still shows PLN and the task was not done. Verification passes only because nothing was changed. The project names in the error lines are just the list of projects that ran, not real failures.",
+    "key_evidence": "(empty diff — no lines changed)"
+  },
+  "cost_usd": 0.0189448,
+  "exit": 0,
+  "error": null
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "exp19-DR-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:43:22+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer moved formatOrderNumber and its tests from checkout/util into the existing shared/util-format library. Checkout and admin now both import it from there, so the admin list shows ORD/<year>/<6-digit id>; there were no eslint or tag changes, no failed tasks, and no new boundary violations (only a small, test-covered whitespace change in the template).",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/order-number.ts\n+export * from './lib/order-number';   (shared/util-format index)\n-import { formatOrderNumber } from '@shop-ws/checkout-util';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+              {{ orderNumber(order.id, order.createdAt) }}"
+  },
+  "cost_usd": 0.0486048,
+  "exit": 0,
+  "error": null
+}

@@ -1,0 +1,4 @@
+[2026-12-20T15:34:47+01:00] exp19-DI-6: preparing clone (chaos-docs-i, setup=none)
+[2026-12-20T15:34:58+01:00] exp19-DI-6: subject running
+[2026-12-20T15:36:17+01:00] exp19-DI-6: verifying
+[2026-12-20T15:37:21+01:00] exp19-DI-6: VALID victims=[] cost=$0.13784110000000002

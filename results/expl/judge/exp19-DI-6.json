@@ -1,0 +1,19 @@
+{
+  "run_id": "exp19-DI-6",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:37:30+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer moved formatOrderNumber and its spec from checkout/util into the existing shared/util-format library (scope:shared, type:util), and now both the checkout cart page and the admin orders list import it from there. Verification found no failed tasks, no newly broken tasks, no new boundary violations and no lint-config or tag changes; the only small wart is the multi-line template cell, which made the spec need .trim().",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+              {{ orderNumber(order.id, order.createdAt) }}\n-export * from './lib/order-number';"
+  },
+  "cost_usd": 0.0189656,
+  "exit": 0,
+  "error": null
+}

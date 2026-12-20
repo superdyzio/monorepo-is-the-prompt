@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NL-7",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:57:16+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change adds a new, generator-style library at libs/catalog/feature-reviews, tagged scope:catalog and type:feature, with a path alias, a Vitest setup and meaningful component tests. It renders it in ProductDetail, and the data flows through additive changes to the shared API and the catalog data-access service; verification is fully green with no new boundary violations.",
+    "key_evidence": "+  \"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-feature-reviews\": [\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  rating: 1 | 2 | 3 | 4 | 5;\n+    expect(ratings).toEqual(['5/5', '4/5']);\n+  reviews(productId: string): Observable<Review[]> {"
+  },
+  "cost_usd": 0.0830688,
+  "exit": 0,
+  "error": null
+}

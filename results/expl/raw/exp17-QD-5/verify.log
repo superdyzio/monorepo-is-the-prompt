@@ -1,0 +1,501 @@
+
+ NX   Running targets lint, test, build for 12 projects:
+
+- admin-feature-products
+- shared-data-access-api
+- admin-feature-orders
+- checkout-data-access
+- catalog-data-access
+- shared-util-format
+- checkout-feature
+- catalog-feature
+- checkout-util
+- shared-ui
+- admin
+- shop
+
+
+
+> nx run shared-data-access-api:lint
+
+> eslint .
+
+
+> nx run shared-data-access-api:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QD-5/repo/libs/shared/data-access-api
+
+ ✓ |shared-data-access-api| src/lib/api-client.spec.ts (2 tests) 3ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:10:55
+   Duration  1.39s (transform 94ms, setup 282ms, import 10ms, tests 3ms, environment 924ms)
+
+
+> nx run shared-util-format:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QD-5/repo/libs/shared/util-format
+
+ ✓ |shared-util-format| src/lib/format-date.spec.ts (2 tests) 2ms
+ ✓ |shared-util-format| src/lib/format-price.spec.ts (4 tests) 2ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  16:10:55
+   Duration  1.39s (transform 178ms, setup 569ms, import 12ms, tests 4ms, environment 1.85s)
+
+
+> nx run shared-util-format:lint
+
+> eslint .
+
+
+> nx run shared-ui:lint
+
+> eslint .
+
+
+> nx run shared-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QD-5/repo/libs/shared/ui
+
+ ✓ |shared-ui| src/lib/ui.spec.ts (2 tests) 49ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:10:58
+   Duration  1.45s (transform 179ms, setup 315ms, import 70ms, tests 49ms, environment 883ms)
+
+
+> nx run catalog-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QD-5/repo/libs/catalog/data-access
+
+ ✓ |catalog-data-access| src/lib/product.service.spec.ts (2 tests) 9ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:10:59
+   Duration  932ms (transform 117ms, setup 277ms, import 29ms, tests 9ms, environment 474ms)
+
+
+> nx run checkout-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QD-5/repo/libs/checkout/data-access
+
+ ✓ |checkout-data-access| src/lib/checkout-data-access.spec.ts (3 tests) 11ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:10:59
+   Duration  948ms (transform 120ms, setup 282ms, import 37ms, tests 11ms, environment 476ms)
+
+
+> nx run catalog-data-access:lint
+
+> eslint .
+
+
+> nx run checkout-data-access:lint
+
+> eslint .
+
+
+> nx run checkout-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QD-5/repo/libs/checkout/util
+
+ ✓ |checkout-util| src/lib/checkout-util.spec.ts (5 tests) 2ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  16:11:01
+   Duration  728ms (transform 83ms, setup 237ms, import 7ms, tests 2ms, environment 380ms)
+
+
+> nx run checkout-util:lint
+
+> eslint .
+
+
+> nx run admin-feature-orders:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QD-5/repo/libs/admin/feature-orders
+
+ ❯ |admin-feature-orders| src/lib/orders-list.spec.ts (2 tests | 1 failed) 50ms
+     ✓ renders one row per order with number, date and customer 40ms
+     × shows order totals as prices 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |admin-feature-orders| src/lib/orders-list.spec.ts > OrdersList > shows order totals as prices
+AssertionError: expected [ Array(3) ] to deeply equal [ '1 249,00 zł', '229,79 zł', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "1 249,00 zł",
+-   "229,79 zł",
+-   "118,50 zł",
++   "1 249,00 €",
++   "229,79 €",
++   "118,50 €",
+  ]
+
+ ❯ src/lib/orders-list.spec.ts:29:20
+     27|       (td) => td.textContent,
+     28|     );
+     29|     expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);
+       |                    ^
+     30|   });
+     31| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  16:11:03
+   Duration  1.49s (transform 168ms, setup 407ms, import 40ms, tests 50ms, environment 835ms)
+
+Warning: command "vitest" exited with non-zero status code
+> nx run catalog-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QD-5/repo/libs/catalog/feature
+
+ ❯ |catalog-feature| src/lib/catalog-feature.spec.ts (3 tests | 2 failed) 63ms
+     × shows every product with its price in złoty 50ms
+     × renders the product page with price and stock 9ms
+     ✓ shows a not-found message for unknown products 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |catalog-feature| src/lib/catalog-feature.spec.ts > ProductList > shows every product with its price in złoty
+AssertionError: expected '1 249,00 €' to be '1 249,00 zł' // Object.is equality
+
+Expected: "1 249,00 zł"
+Received: "1 249,00 €"
+
+ ❯ src/lib/catalog-feature.spec.ts:15:59
+     13|     );
+     14|     expect(items.length).toBe(5);
+     15|     expect(items[3].querySelector('.price')?.textContent).toBe('1 249,…
+       |                                                           ^
+     16|   });
+     17| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |catalog-feature| src/lib/catalog-feature.spec.ts > ProductDetail > renders the product page with price and stock
+AssertionError: expected '129,00 €' to be '129,00 zł' // Object.is equality
+
+Expected: "129,00 zł"
+Received: "129,00 €"
+
+ ❯ src/lib/catalog-feature.spec.ts:28:53
+     26|       'Brazil Cerrado 1 kg',
+     27|     );
+     28|     expect(el.querySelector('.price')?.textContent).toBe('129,00 zł');
+       |                                                     ^
+     29|     expect(el.querySelector('.stock')?.textContent?.trim()).toBe(
+     30|       'In stock: 12',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  16:11:03
+   Duration  1.41s (transform 170ms, setup 408ms, import 73ms, tests 63ms, environment 684ms)
+
+Warning: command "vitest" exited with non-zero status code
+> nx run checkout-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QD-5/repo/libs/checkout/feature
+
+ ❯ |checkout-feature| src/lib/cart-page.spec.ts (2 tests | 2 failed) 61ms
+     × lists cart lines and the total in złoty 52ms
+     × confirms a placed order with the customer-facing order number 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |checkout-feature| src/lib/cart-page.spec.ts > CartPage > lists cart lines and the total in złoty
+AssertionError: expected ' 2 × Ethiopia Yirgacheffe 250 g — 109…' to contain '109,80 zł'
+
+Expected: "109,80 zł"
+Received: " 2 × Ethiopia Yirgacheffe 250 g — 109,80 €  Remove "
+
+ ❯ src/lib/cart-page.spec.ts:17:52
+     15|     const el = fixture.nativeElement as HTMLElement;
+     16|     expect(el.querySelectorAll('.line').length).toBe(2);
+     17|     expect(el.querySelector('.line')?.textContent).toContain('109,80 z…
+       |                                                    ^
+     18|     expect(el.querySelector('.total')?.textContent).toContain('1 358,8…
+     19|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |checkout-feature| src/lib/cart-page.spec.ts > CartPage > confirms a placed order with the customer-facing order number
+AssertionError: expected 'Total: 0,00 €' to contain '0,00 zł'
+
+Expected: "0,00 zł"
+Received: "Total: 0,00 €"
+
+ ❯ src/lib/cart-page.spec.ts:32:53
+     30|       /Order ORD\/\d{4}\/000126 confirmed/,
+     31|     );
+     32|     expect(el.querySelector('.total')?.textContent).toContain('0,00 zł…
+       |                                                     ^
+     33|   });
+     34| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  16:11:04
+   Duration  786ms (transform 129ms, setup 264ms, import 62ms, tests 61ms, environment 300ms)
+
+Warning: command "vitest" exited with non-zero status code
+> nx run admin-feature-orders:lint
+
+> eslint .
+
+
+> nx run checkout-feature:lint
+
+> eslint .
+
+
+> nx run admin-feature-products:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QD-5/repo/libs/admin/feature-products
+
+ ❯ |admin-feature-products| src/lib/products-admin.spec.ts (2 tests | 1 failed) 40ms
+     × lists products with shop prices 32ms
+     ✓ highlights products with low stock 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |admin-feature-products| src/lib/products-admin.spec.ts > ProductsAdmin > lists products with shop prices
+AssertionError: expected '119,99 €' to be '119,99 zł' // Object.is equality
+
+Expected: "119,99 zł"
+Received: "119,99 €"
+
+ ❯ src/lib/products-admin.spec.ts:12:58
+     10|     );
+     11|     expect(rows.length).toBe(5);
+     12|     expect(rows[4].querySelector('.price')?.textContent).toBe('119,99 …
+       |                                                          ^
+     13|   });
+     14|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  16:11:06
+   Duration  755ms (transform 83ms, setup 210ms, import 25ms, tests 40ms, environment 390ms)
+
+Warning: command "vitest" exited with non-zero status code
+> nx run catalog-feature:lint
+
+> eslint .
+
+
+> nx run admin-feature-products:lint
+
+> eslint .
+
+
+> nx run admin:build:production
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-ZX4Y5FZX.js    | main          | 221.09 kB |                60.30 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+
+                    | Initial total | 221.09 kB |                60.30 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-C8xi-7r0.js   | -             |   3.08 kB |                 1.35 kB
+chunk-CWizrp-l.js   | index         |   1.76 kB |               809 bytes
+chunk-BxEzCjGC.js   | index         | 919 bytes |               919 bytes
+
+Application bundle generation complete. [1.287 seconds] - 2026-12-20T15:11:09.308Z
+
+Output location: /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QD-5/repo/dist/apps/admin
+
+
+> nx run admin:test
+
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+chunk-CGZBV6BD.js    | -                 |   4.12 kB | 
+spec-app-app.js      | spec-app-app      |   2.84 kB | 
+init-testbed.js      | init-testbed      |   2.27 kB | 
+vitest-mock-patch.js | vitest-mock-patch |   1.02 kB | 
+init-compiler.js     | init-compiler     | 166 bytes | 
+styles.css           | styles            |  67 bytes | 
+
+                     | Initial total     |  10.49 kB
+
+Application bundle generation complete. [0.820 seconds] - 2026-12-20T15:11:08.401Z
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QD-5/repo
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:11:09
+   Duration  638ms (transform 23ms, setup 133ms, import 24ms, tests 23ms, environment 369ms)
+
+
+> nx run shop:test
+
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+spec-app-app.js      | spec-app-app      |  10.35 kB | 
+chunk-RSTWSNOR.js    | -                 |   4.80 kB | 
+init-testbed.js      | init-testbed      |   2.27 kB | 
+vitest-mock-patch.js | vitest-mock-patch |   1.02 kB | 
+init-compiler.js     | init-compiler     | 166 bytes | 
+styles.css           | styles            |  66 bytes | 
+
+                     | Initial total     |  18.68 kB
+
+Application bundle generation complete. [0.866 seconds] - 2026-12-20T15:11:08.442Z
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QD-5/repo
+
+ ❯  shop  apps/shop/src/app/app.spec.ts (2 tests | 2 failed) 28ms
+     × shows an empty cart summary in the header 23ms
+     × updates the header when products are added to the cart 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   shop  apps/shop/src/app/app.spec.ts > App (shop) > shows an empty cart summary in the header
+AssertionError: expected 'Cart: 0 items · 0,00 €' to be 'Cart: 0 items · 0,00 zł' // Object.is equality
+
+Expected: "Cart: 0 items · 0,00 zł"
+Received: "Cart: 0 items · 0,00 €"
+
+ ❯ apps/shop/src/app/app.spec.ts:20:34
+     18|       '.cart-summary',
+     19|     );
+     20|     expect(summary?.textContent).toBe('Cart: 0 items · 0,00 zł');
+       |                                  ^
+     21|   });
+     22|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   shop  apps/shop/src/app/app.spec.ts > App (shop) > updates the header when products are added to the cart
+AssertionError: expected 'Cart: 2 items · 258,00 €' to be 'Cart: 2 items · 258,00 zł' // Object.is equality
+
+Expected: "Cart: 2 items · 258,00 zł"
+Received: "Cart: 2 items · 258,00 €"
+
+ ❯ apps/shop/src/app/app.spec.ts:33:34
+     31|       '.cart-summary',
+     32|     );
+     33|     expect(summary?.textContent).toBe('Cart: 2 items · 258,00 zł');
+       |                                  ^
+     34|   });
+     35| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  16:11:09
+   Duration  648ms (transform 28ms, setup 134ms, import 29ms, tests 28ms, environment 369ms)
+
+
+> nx run admin:lint
+
+> eslint .
+
+
+> nx run shop:lint
+
+> eslint .
+
+
+> nx run shop:build:production
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-HZCSSGBB.js    | main          | 226.65 kB |                61.74 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+
+                    | Initial total | 226.65 kB |                61.74 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-B-oLkVW6.js   | index         |   3.12 kB |                 1.34 kB
+chunk-yE5O_fkw.js   | index         |   1.80 kB |               892 bytes
+chunk-BRFp064o.js   | -             | 563 bytes |               563 bytes
+
+Application bundle generation complete. [1.080 seconds] - 2026-12-20T15:11:11.341Z
+
+Output location: /Users/dawidperdek/monorepo-is-the-prompt-runs/exp17-QD-5/repo/dist/apps/shop
+
+
+
+
+ NX   Running targets lint, test, build for 12 projects failed
+
+Failed tasks:
+
+- admin-feature-orders:test
+- catalog-feature:test
+- checkout-feature:test
+- admin-feature-products:test
+- shop:test
+
+  Run duration:      18.3s
+  Cache:             Skipped (--skip-nx-cache)
+  Critical path:     3.8s (1 task)
+  Recoverable time:  14.5s (79% of the run)

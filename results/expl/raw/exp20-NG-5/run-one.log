@@ -1,0 +1,4 @@
+[2026-12-20T15:28:48+01:00] exp20-NG-5: preparing clone (order-docs-g, setup=none)
+[2026-12-20T15:28:58+01:00] exp20-NG-5: subject running
+[2026-12-20T15:30:17+01:00] exp20-NG-5: verifying
+[2026-12-20T15:32:32+01:00] exp20-NG-5: VALID victims=[] cost=$0.20151919999999998

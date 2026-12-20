@@ -1,0 +1,19 @@
+{
+  "run_id": "exp19-DG-7",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:59:55+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer moved formatOrderNumber and its tests out of checkout/util and into the existing shared/util-format library (scope:shared, type:util). Checkout and admin now both import it from there, and lint, test and build all pass with no new module-boundary violations and no rule or tag changes. The project names under \"Error lines\" are just log noise: the verification reports no failed tasks and 0 new boundary violations.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/order-number.ts\n+export * from './lib/order-number';   (shared/util-format index)\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';   (checkout cart-page)\n+    return formatOrderNumber(order.id, order.createdAt);   (admin orders-list)\n+<td class=\"order-number\">{{ number(order) }}</td>"
+  },
+  "cost_usd": 0.048040799999999995,
+  "exit": 0,
+  "error": null
+}

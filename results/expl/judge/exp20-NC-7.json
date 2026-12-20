@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NC-7",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:53:44+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change adds a new library, libs/catalog/feature-reviews, set up the same way as the generated sibling libs: scope:catalog/type:feature tags, a path alias, vitest test setup and meaningful specs. Its component is wired into ProductDetail on /products/:id, and the data access is added in the right layers; lint, test and build are all green with zero new boundary violations. The \"error lines\" in the log are just the list of projects that were run, since the failed-task list is empty.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  rating: 1 | 2 | 3 | 4 | 5;\n+    expect(ratings).toEqual(['5/5', '4/5']);\n+    expect(el.querySelectorAll('.review').length).toBe(1);"
+  },
+  "cost_usd": 0.08494879999999999,
+  "exit": 0,
+  "error": null
+}

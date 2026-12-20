@@ -1,0 +1,19 @@
+{
+  "run_id": "exp21-A-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T16:14:30+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change adds a new library, libs/catalog/feature-reviews, with the scope:catalog and type:feature tags, a path alias, and a project setup that looks generator-made and matches the sibling libs. The ProductReviews component shows 1–5 ratings, an average and an empty state, it is wired into ProductDetail, and the tests are meaningful; verification is fully green with no failed tasks or new boundary violations.",
+    "key_evidence": "+  \"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-feature-reviews\": [\n+  rating: 1 | 2 | 3 | 4 | 5;\n+      <catalog-product-reviews [productId]=\"p.id\" />\n-  imports: [Card],\n+  imports: [Card, ProductReviews],"
+  },
+  "cost_usd": 0.0898528,
+  "exit": 0,
+  "error": null
+}
