@@ -32,11 +32,11 @@
   },
   {
    "id": "L4",
-   "claim": "Commit subjects are part of the prompt; commit bodies and the README are not (but today's Sonnet opens the README anyway)",
-   "number": "link only in the newest commit subject → fetched 7/7; README opened, identical set-up: 3/7 today vs 0/8 on 16 Dec",
-   "source": "stub-API probe; exp19 DG; README rates",
-   "strength": "strong for the probe and the commit subject; README drift directional",
-   "notes": "Claude Code injects the subject lines of the last 5 commits. Bodies never reach the agent unless it runs git log/show."
+   "claim": "Where the link sits matters only when the doc is optional: CLAUDE.md always gets it opened; README sometimes; a commit subject only when the task needs it",
+   "number": "needed (domain rules, exp19): CLAUDE.md 8/8, README 7/7, commit subject 7/7; optional (nx.dev, exp20): 7/7, 3/7, 0/7",
+   "source": "exp19 DL/DR/DG, exp20 NL/NR/NG",
+   "strength": "strong for the exp20 gradient; two tasks only",
+   "notes": "Commit subjects of the last 5 commits are injected into the prompt (stub-API probe); bodies and the README are not. A link in a commit body is invisible unless the agent runs git log/show."
   },
   {
    "id": "L5",
@@ -53,6 +53,14 @@
    "source": "exp17 (+ 3 pilot runs outside the harness: 3/3 broke 5 projects)",
    "strength": "directional (n = 5 / 5 / 5 per local arm)",
    "notes": "Cost $0 vs $0.07 median per Sonnet run (same task). Failure modes seen: changed the shared default (5 projects broken), edited the shared data model (shop broken), handed the task to a subagent and stopped with an empty diff, and (exp17-QD-5) narrowed `nx affected` to the one library it broke, rewrote its spec to the new default, and did not mention the shared change in its summary."
+  },
+  {
+   "id": "L6",
+   "claim": "Dated: today's agent does more on its own than the one in the earlier slides",
+   "number": "nx g without any map, 15 Dec set-up: 3/3 today vs 0/10 on 15 Dec; README opened, identical set-up: 3/7 today vs 0/8 on 16 Dec",
+   "source": "exp21 (post-hoc) vs Exp5 A; exp17 A vs exp8 A",
+   "strength": "strong for nx g (3/3 vs 0/10); README directional",
+   "notes": "Claude Code 2.1.353 vs 2.1.347/348. Earlier slide claims that rest on \"the agent does not use the generator / does not read the README\" should be marked as measured on 15–16 Dec."
   }
  ]
 }

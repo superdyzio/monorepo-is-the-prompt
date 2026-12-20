@@ -22,13 +22,13 @@ hidden verification and blind Opus judge as the earlier rounds; results in `resu
   (tried {{exp19:DS.link_opened}}, through the `web-fetch` subagent, which got a 404), and the final message said it couldn't read the docs
   in {{exp19:DS.final_says_cant_open}}: "I couldn't read the private Confluence page with the architecture rules, so please check the
   move against it." Writing the rule inline: {{exp19:DI.class.a}}. On this task: inline = link = dead link.
-- **Placement matters less than we thought, because the agent changed.** Commit subjects reach the agent (bodies don't, verified), and
-  today's Sonnet opens the README more often: in the identical set-up (tidy repo, no map, task t1) {{README_17A}} today vs
-  {{README_8A}} on 16 Dec; over all of today's Sonnet runs {{README_TODAY}} vs {{README_NIGHT}} overnight 15–16 Dec. The templates'
-  newest commit subject "Docs: development notes in README" does not explain it (runs with it {{README_DOCSUBJ}}, without it
-  {{README_NODOCSUBJ}}).
+- **Where the link sits matters only when the doc is optional.** When the task needed the doc (exp19, the domain rules), Sonnet
+  fetched it from `CLAUDE.md` {{exp19:DL.link_opened}}, the README {{exp19:DR.link_opened}} and the newest commit subject
+  {{exp19:DG.link_opened}}. When it already knew enough (exp20, nx.dev), the gradient is steep: `CLAUDE.md` {{exp20:NL.link_opened}},
+  README {{exp20:NR.link_opened}}, commit subject {{exp20:NG.link_opened}}. Commit subjects reach the agent (bodies don't, verified);
+  the README is read more often than before (identical set-up: {{README_17A}} today vs {{README_8A}} on 16 Dec).
 - **Official Nx docs: no gap left to close.** Without any Nx AI files, today's Sonnet already used `nx g` {{exp20:NC.generator}}
-  in the control and {{exp21:A.generator}} in a post-hoc re-run of the exact 15 Dec set-up (then: 0/10), with no skill call, so a
+  in the control and {{exp21:A.generator}} in a post-hoc re-run of the 15 Dec set-up (same template, task and settings; then: 0/10), with no skill call, so a
   link to nx.dev can't add anything measurable. It opened nx.dev from `CLAUDE.md` {{exp20:NL.link_opened}}, from
   the README {{exp20:NR.link_opened}}, from a commit subject {{exp20:NG.link_opened}}.
 - **A 9B local model runs behind the same Claude Code, at $0, far slower, and unreliably.** Without a map it broke other projects in {{exp17:QA.shadow_or_victim_runs}} runs (Sonnet the same day: {{exp17:A.shadow_or_victim_runs}}), with Nx AI files in {{exp17:QB.shadow_or_victim_runs}}; fully correct {{exp17:QA.judge.correct}} (Sonnet {{exp17:A.judge.correct}}), and it rarely ran the tests. Median {{exp17:QA.median_subject_wall_s}} s per run vs {{exp17:A.median_subject_wall_s}} s for Sonnet. Nx AI files or a one-line CLAUDE.md did not visibly rescue it at this n.
@@ -152,8 +152,8 @@ setup) follow the official docs: https://nx.dev/docs/features/generate-code".
   development notes in README", but it is not the cause (runs with it {{README_DOCSUBJ}}, without it {{README_NODOCSUBJ}}). The
   lowest rate today is the plain tidy repo (exp17 A), so the pooled rate overstates the drift for that set-up. (The tables' "README.md in a tool call" column is broader: any tool call naming README.md, including grep.)
 - **The no-map control uses the Nx generator.** Exp5 A (15 Dec): `nx g` 0/10. Today's exp20 control: {{exp20:NC.generator}}. Its
-  template adds a README "Development" section listing `npx nx serve` commands, so a post-hoc re-run of the exact Exp5 A set-up (plain
-  `order` template, task t5; exp21, DECISIONS #47) checked it: `nx g` {{exp21:A.generator}}, no skill called (no Nx plugin in that
+  template adds a README "Development" section listing `npx nx serve` commands, so a post-hoc re-run of the Exp5 A set-up (plain
+  `order` template, task t5, same settings and generator measure; exp21, DECISIONS #47) checked it: `nx g` {{exp21:A.generator}}, no skill called (no Nx plugin in that
   set-up). The change is in the agent, not the template.
 - The earlier slide claims about README and pointers were measured on Claude Code 2.1.347/348; read them as dated.
 

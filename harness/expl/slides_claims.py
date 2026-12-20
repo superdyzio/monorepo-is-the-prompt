@@ -24,11 +24,12 @@ def CLAIMS(t):
            'no docs {{exp19:DC.class.a}}'),
          'exp19 DI/DL/DS/DC', 'strong (ceiling: every docs arm is at or near n/n)',
          'Cheapest effective form is one sentence in CLAUDE.md that names the rule. A link adds a fetch (curl) but no extra correctness here.'),
-        ('L4', 'Commit subjects are part of the prompt; commit bodies and the README are not (but today\'s Sonnet opens the README anyway)',
-         t('link only in the newest commit subject → fetched {{exp19:DG.link_opened}}; README opened, identical set-up: '
-           '{{README_17A}} today vs {{README_8A}} on 16 Dec'),
-         'stub-API probe; exp19 DG; README rates', 'strong for the probe and the commit subject; README drift directional',
-         'Claude Code injects the subject lines of the last 5 commits. Bodies never reach the agent unless it runs git log/show.'),
+        ('L4', 'Where the link sits matters only when the doc is optional: CLAUDE.md always gets it opened; README sometimes; a commit subject only when the task needs it',
+         t('needed (domain rules, exp19): CLAUDE.md {{exp19:DL.link_opened}}, README {{exp19:DR.link_opened}}, commit subject '
+           '{{exp19:DG.link_opened}}; optional (nx.dev, exp20): {{exp20:NL.link_opened}}, {{exp20:NR.link_opened}}, {{exp20:NG.link_opened}}'),
+         'exp19 DL/DR/DG, exp20 NL/NR/NG', 'strong for the exp20 gradient; two tasks only',
+         'Commit subjects of the last 5 commits are injected into the prompt (stub-API probe); bodies and the README are not. '
+         'A link in a commit body is invisible unless the agent runs git log/show.'),
         ('L5', 'Official Nx docs link: nothing left to fix today — the agent already uses the generator without it',
          t('nx g: control {{exp20:NC.generator}}, CLAUDE.md link {{exp20:NL.generator}}, README {{exp20:NR.generator}}, commit '
            '{{exp20:NG.generator}}; nx.dev opened {{exp20:NL.link_opened}} / {{exp20:NR.link_opened}} / {{exp20:NG.link_opened}}'),
@@ -42,4 +43,10 @@ def CLAIMS(t):
          'Cost $0 vs ${{exp17:A.median_cost_usd}} median per Sonnet run (same task). Failure modes seen: changed the shared default (5 projects broken), edited the shared '
          'data model (shop broken), handed the task to a subagent and stopped with an empty diff, and (exp17-QD-5) narrowed `nx affected` '
          'to the one library it broke, rewrote its spec to the new default, and did not mention the shared change in its summary.'),
+        ('L6', 'Dated: today\'s agent does more on its own than the one in the earlier slides',
+         t('nx g without any map, 15 Dec set-up: {{exp21:A.generator}} today vs 0/10 on 15 Dec; README opened, identical set-up: '
+           '{{README_17A}} today vs {{README_8A}} on 16 Dec'),
+         'exp21 (post-hoc) vs Exp5 A; exp17 A vs exp8 A', 'strong for nx g (3/3 vs 0/10); README directional',
+         'Claude Code 2.1.353 vs 2.1.347/348. Earlier slide claims that rest on "the agent does not use the generator / does not read '
+         'the README" should be marked as measured on 15–16 Dec.'),
     ]
