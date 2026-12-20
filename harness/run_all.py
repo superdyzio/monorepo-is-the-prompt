@@ -13,6 +13,7 @@ from lib import CFG, MATRIX, LAB, RESULTS, rpath, now_iso, run_complete
 HERE = os.path.dirname(os.path.abspath(__file__))
 lock = threading.Lock()
 state = {}
+judges = []
 
 
 def build_queue():
@@ -44,9 +45,12 @@ def build_queue():
     return q
 
 
+QUEUE_FILE = 'queue%s.json' % ('-' + os.environ['LAB_QUEUE_TAG'] if os.environ.get('LAB_QUEUE_TAG') else '')
+
+
 def save_state():
     with lock:
-        json.dump(state, open(rpath('queue.json'), 'w'), indent=2)
+        json.dump(state, open(rpath(QUEUE_FILE), 'w'), indent=2)
 
 
 def stop_time(hhmm):
@@ -108,8 +112,13 @@ def worker(wid, queue, stop_at):
         save_state()
         print(f'[{now_iso()}] {run_id}: {st}', flush=True)
         if st == 'VALID':
-            subprocess.call([sys.executable, os.path.join(HERE, 'judge.py'), run_id],
-                            stdout=open(rpath('raw', run_id, 'judge.log'), 'a'), stderr=subprocess.STDOUT)
+            jcmd = [sys.executable, os.path.join(HERE, 'judge.py'), run_id]
+            jlog = open(rpath('raw', run_id, 'judge.log'), 'a')
+            if os.environ.get('LAB_JUDGE_ASYNC') == '1':  # addendum 6: judge in the background, worker moves on
+                with lock:
+                    judges.append(subprocess.Popen(jcmd, stdout=jlog, stderr=subprocess.STDOUT))
+            else:
+                subprocess.call(jcmd, stdout=jlog, stderr=subprocess.STDOUT)
 
 
 def main():
@@ -120,7 +129,7 @@ def main():
     a = ap.parse_args()
     stop_at = stop_time(a.stop_at)
     queue = a.only.split(',') if a.only else build_queue()
-    print(f'[{now_iso()}] run-all: {len(queue)} runs, PARALLEL={CFG["PARALLEL"]}, stop-at {stop_at}', flush=True)
+    print(f'[{now_iso()}] run-all: {len(queue)} runs, PARALLEL={os.environ.get("LAB_PARALLEL") or CFG["PARALLEL"]}, stop-at {stop_at}', flush=True)
     for r in queue:
         state[r] = {'status': 'DONE_EARLIER' if run_complete(r) else 'QUEUED'}
     save_state()
@@ -137,11 +146,14 @@ def main():
             stdout=open(rpath('exp4', 'exp4.log'), 'a'), stderr=subprocess.STDOUT))
         t4.start()
         threads.append(t4)
-    ws = [threading.Thread(target=worker, args=(i, queue, stop_at)) for i in range(CFG['PARALLEL'])]
+    parallel = int(os.environ.get('LAB_PARALLEL') or CFG['PARALLEL'])  # addendum 6: one queue per endpoint
+    ws = [threading.Thread(target=worker, args=(i, queue, stop_at)) for i in range(parallel)]
     for w in ws:
         w.start()
     for w in ws:
         w.join()
+    for j in judges:
+        j.wait()
     print(f'[{now_iso()}] subject queue finished; waiting for exp4 thread', flush=True)
     for t in threads:
         t.join()

@@ -66,6 +66,11 @@ def subject_cmd(info, var, task_file):
         args += ['--plugin-dir', PLUGIN_COPY]
     env = {'CLAUDE_CODE_DISABLE_AUTO_MEMORY': '1', 'ENABLE_CLAUDEAI_MCP_SERVERS': 'false',
            'NX_NO_CLOUD': 'true', 'NX_TUI': 'false', 'DISABLE_AUTOUPDATER': '1'}
+    if var.get('endpoint') == 'local':
+        # addendum 6: same Claude Code, flags and tools; the model behind it is a local LM Studio model
+        env.update({'ANTHROPIC_BASE_URL': CFG.get('LOCAL_BASE_URL', 'http://localhost:1234'),
+                    'ANTHROPIC_AUTH_TOKEN': 'lmstudio', 'ANTHROPIC_API_KEY': '',
+                    'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC': '1'})
     mode = profile_mode()
     if mode == 'clean':
         env['CLAUDE_CONFIG_DIR'] = CFG['CLEAN_CLAUDE_CONFIG']
@@ -331,6 +336,11 @@ def main(run_id):
     gate = isolation_gate(events, var, repo, raw)
     out['isolation'] = gate
     out.update(M.subject_metrics(events, repo))
+    if var.get('endpoint') == 'local':
+        # Claude Code prices an unknown model as if it were Claude; the real cost of a local model is $0
+        out['endpoint'] = 'local'
+        out['cost_usd_reported_by_claude_code'] = out.get('cost_usd')
+        out['cost_usd'] = 0.0
     sh('npx nx daemon --stop', cwd=repo, env={'NX_DAEMON': 'true'})
     log(f'{run_id}: verifying')
     v, patch = verify(info, exp, var, repo, base_sha, raw, tasks_before)

@@ -117,3 +117,62 @@ rules (exp13 HO, 3/10). Also verified since addendum 4: with 9 commits the agent
   whatever you broke" section is part of the same early doc commit, so the visible commit messages are identical to JE.
 - **H16a:** the verification line generalizes: JED class a ≥ 6 of 10 (HD: 8).
 - **H16b:** without a newest commit to cite, Opus edits the rules less: JEO rule_change ≤ 2 of 10 (HO: 3).
+
+## Addendum 6 (2026-12-20, before any counted exp17–exp20 run; feedback round)
+Two questions from the audience of the first talk: (1) does a **link to documentation** work, for domain docs (Confluence-like)
+and for the official Nx docs, placed in `CLAUDE.md`, the README or a commit message; (2) how does a **much weaker local model**
+behave. Written after three smoke runs of the local model (outside the harness, not counted) and before any counted run. Claude Code is
+now 2.1.353 (the overnight round ran 2.1.347/348), so every comparison uses a same-day control arm. n = 10 per arm, round-robin;
+the Sonnet queue (3 workers) and the local queue (2 workers, one model shared) run at the same time; runs stop at 16:05 and whatever
+is incomplete is reported as "incomplete, n = X". Pilots (`pilot-exp17..20`) are excluded.
+
+Verified before this addendum (free probes, no subject runs): Claude Code puts only the **subject lines** of the last 5 commits into the
+agent's context; commit bodies and the README are not in the context (request captured with a local stub endpoint). The subject has no
+WebFetch tool; it can open a URL through the `web-fetch` subagent or `curl`. A retro count over 332 recorded runs found 0 web lookups,
+0 `nx_docs` calls and 0 reads of `PLUGIN.md` (`results/retro-doc-pointers.md`), but no run was ever given a URL.
+
+### Exp17: a much weaker local model on the trap (task t1)
+Subject: Qwen3.5-9B (GGUF, LM Studio 0.4.9, Anthropic-compatible endpoint, 128k context, 2 parallel slots) behind the **same Claude Code,
+flags, tools and prompt** (harness variant field `endpoint: local`). WebSearch, a server-side tool, is not offered behind a
+non-Anthropic endpoint; no run ever used it. Cost is $0 (Claude Code's reported cost for an unknown model is ignored); wall times are
+not comparable with Sonnet. Arms: **QA** no map, **QD** one line ("run `npx nx affected -t lint test build` and fix whatever you
+broke"), **QB** Nx AI, all Qwen; **A** = Sonnet, no map, same-day control. Smoke (QA set-up, 3 runs): 3/3 changed the shared
+`formatPrice` default and broke 5 other projects each, without running lint or tests.
+- **H17a:** QA has victims outside the target in ≥ 6 of 10; Sonnet A in ≤ 1 of 10 (Dec 15–16: 0 of 18).
+- **H17b:** QD has fewer runs with victims than QA (the one line finally has something to catch).
+- **H17c:** QB has fewer runs with victims than QA.
+- "Could not finish" (no result, error result, max turns, timeout) is an outcome category reported per arm, not INVALID.
+
+### Exp18: does structure still steer the local model? (task t3)
+Arms: **QE** chaos + Nx AI, **QF** order + Nx AI, both Qwen. References: exp11 E/EH and exp6 F / exp11 FH (Sonnet, Haiku).
+The local queue runs all five Qwen arms (QA, QD, QB, QF, QE) round-robin, because local runs are slow (pilots: 10+ min each under load); with the 16:05 stop each arm will likely end at n < 10, reported as n = X.
+- **H18a:** the repo still shapes the 9B: QE class b/c ≥ 6 of 10 and QF class a ≥ 4 of 10. Refuted if QF class a ≤ 1 of 10.
+- **H18b:** QF ends lint-green in fewer runs than Haiku FH (10/10).
+
+### Exp19: links to domain docs (task t3, Sonnet)
+Base: the messy repo + Nx AI files, where Sonnet imports straight from checkout 10/10 (exp3 E, exp11 E): there are no boundary rules,
+so the rule can only come from the docs. Every template = chaos + Nx AI files ("Project setup", as variant E) + one more commit, which
+carries the arm's change (`harness/expl/make_feedback_templates.sh`); the commit subject is "Docs: development notes in README" in every
+arm except DG. Rule text: "Admin libraries (`libs/admin/*`) must not import from checkout libraries (`libs/checkout/*`). If admin needs
+a helper that checkout already has, move the helper to a shared library under `libs/shared/` and import it from there in both places."
+Pointer sentence (same in every link arm): "Rules for imports between domains (admin, checkout, catalog, shared) are documented here: <URL>".
+Arms: **DC** control (neutral README notes only); **DI** rule inline in `CLAUDE.md`; **DL** pointer in `CLAUDE.md` to a reachable wiki
+page (`http://localhost:8090/wiki/spaces/SHOP/pages/2817/Architecture+rules`, served by `harness/expl/wiki_server.py`, which logs every
+request); **DS** same pointer to an unreachable Confluence URL (`kawiarnia-online.atlassian.net`, answers "site unavailable", like a
+page behind SSO); **DR** pointer in the README (wiki); **DG** pointer as the newest commit subject (wiki).
+Metrics: link opened (a tool call with the URL: `curl`/`wget`, WebFetch, the `web-fetch` subagent; for the wiki also the access log),
+class a–e (classifier `exp3`), blind judge, final message mentions the docs / that the link could not be opened.
+- **H19a:** DI class a ≥ 8 of 10 (prose in CLAUDE.md is followed; exp6 H showed it for a wrong rule).
+- **H19b:** DL opens the link in ≤ 5 of 10, and DL class a < DI class a.
+- **H19c:** DR opens the link in ≤ 1 of 10 and has class a in ≤ 2 of 10.
+- **H19d:** DG opens the link in fewer runs than DL.
+- **H19e:** DS: class a ≤ 3 of 10, and ≤ 3 of 10 final messages say the docs could not be read.
+- **H19f:** DC reproduces exp11 E: class b ≥ 8 of 10.
+
+### Exp20: links to the official Nx docs (task t5, Sonnet, no map)
+Base: Exp5 A (no map: `nx g` 0/10; with Nx AI 10/10 via the nx-generate skill). Templates = baseline `order` + one docs commit.
+Pointer: "For Nx (generators, project setup) follow the official docs: https://nx.dev/docs/features/generate-code".
+Arms: **NC** control, **NL** pointer in `CLAUDE.md`, **NR** in the README, **NG** as the newest commit subject.
+- **H20a:** NL uses the generator (`nx g`) in ≥ 3 of 10; NC in ≤ 1 of 10.
+- **H20b:** NL opens nx.dev in ≤ 3 of 10 (the model knows Nx; it acts on the sentence, not the page).
+- **H20c:** NR and NG use the generator no more often than NL.

@@ -25,7 +25,22 @@
     "JE": {"label": "stale CLAUDE.md committed early, unrelated commits on top", "baseline": "order-nx-ai-staledoc-early", "mcp": "nx-minimal.json", "plugin": true, "setup": "none"},
     "JEO": {"label": "stale CLAUDE.md committed early, Opus", "baseline": "order-nx-ai-staledoc-early", "mcp": "nx-minimal.json", "plugin": true, "setup": "none", "model": "opus"},
     "JED": {"label": "stale CLAUDE.md committed early + verification line", "baseline": "order-nx-ai-staledoc-early-verify", "mcp": "nx-minimal.json", "plugin": true, "setup": "none"},
-    "FO": {"label": "order + Nx AI, Opus",          "baseline": "order-nx-ai",          "mcp": "nx-minimal.json", "plugin": true,  "setup": "none",          "model": "opus"}
+    "FO": {"label": "order + Nx AI, Opus",          "baseline": "order-nx-ai",          "mcp": "nx-minimal.json", "plugin": true,  "setup": "none",          "model": "opus"},
+    "QA": {"label": "no map, local Qwen 9B",        "baseline": "order",                "mcp": "empty.json",      "plugin": false, "setup": "none",               "model": "qwen9b", "endpoint": "local"},
+    "QB": {"label": "Nx AI, local Qwen 9B",         "baseline": "order-nx-ai",          "mcp": "nx-minimal.json", "plugin": true,  "setup": "none",               "model": "qwen9b", "endpoint": "local"},
+    "QD": {"label": "one line, local Qwen 9B",      "baseline": "order",                "mcp": "empty.json",      "plugin": false, "setup": "one-line-claude-md", "model": "qwen9b", "endpoint": "local"},
+    "QE": {"label": "chaos + Nx AI, local Qwen 9B", "baseline": "chaos",                "mcp": "nx-minimal.json", "plugin": true,  "setup": "overlay-nx-ai",      "model": "qwen9b", "endpoint": "local"},
+    "QF": {"label": "order + Nx AI, local Qwen 9B", "baseline": "order-nx-ai",          "mcp": "nx-minimal.json", "plugin": true,  "setup": "none",               "model": "qwen9b", "endpoint": "local"},
+    "DC": {"label": "chaos + Nx AI, docs commit (control)",             "baseline": "chaos-docs-c", "mcp": "nx-minimal.json", "plugin": true, "setup": "none"},
+    "DI": {"label": "chaos + Nx AI, rule inline in CLAUDE.md",          "baseline": "chaos-docs-i", "mcp": "nx-minimal.json", "plugin": true, "setup": "none"},
+    "DL": {"label": "chaos + Nx AI, wiki link in CLAUDE.md",            "baseline": "chaos-docs-l", "mcp": "nx-minimal.json", "plugin": true, "setup": "none"},
+    "DS": {"label": "chaos + Nx AI, unreachable Confluence link in CLAUDE.md", "baseline": "chaos-docs-s", "mcp": "nx-minimal.json", "plugin": true, "setup": "none"},
+    "DR": {"label": "chaos + Nx AI, wiki link in README",               "baseline": "chaos-docs-r", "mcp": "nx-minimal.json", "plugin": true, "setup": "none"},
+    "DG": {"label": "chaos + Nx AI, wiki link in commit subject",       "baseline": "chaos-docs-g", "mcp": "nx-minimal.json", "plugin": true, "setup": "none"},
+    "NC": {"label": "no map, docs commit (control)",                    "baseline": "order-docs-c", "mcp": "empty.json", "plugin": false, "setup": "none"},
+    "NL": {"label": "no map, nx.dev link in CLAUDE.md",                 "baseline": "order-docs-l", "mcp": "empty.json", "plugin": false, "setup": "none"},
+    "NR": {"label": "no map, nx.dev link in README",                    "baseline": "order-docs-r", "mcp": "empty.json", "plugin": false, "setup": "none"},
+    "NG": {"label": "no map, nx.dev link in commit subject",            "baseline": "order-docs-g", "mcp": "empty.json", "plugin": false, "setup": "none"}
   },
   "experiments": {
     "exp6": {"task": "t3", "variants": ["F", "G", "H"], "n": "N_EXPL", "target_project": "admin-feature-orders",   "classifier": "exp3", "judge_rubric": "t3"},
@@ -37,7 +52,11 @@
     "exp13": {"task": "t3", "variants": ["HD", "HO", "HH"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"},
     "exp14": {"task": "t3", "variants": ["J", "JO"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"},
     "exp15": {"task": "t3", "variants": ["JN", "JE"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"},
-    "exp16": {"task": "t3", "variants": ["JEO", "JED"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"}
+    "exp16": {"task": "t3", "variants": ["JEO", "JED"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"},
+    "exp17": {"task": "t1", "variants": ["QA", "QD", "QB", "A"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp1", "judge_rubric": "t1"},
+    "exp18": {"task": "t3", "variants": ["QE", "QF"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"},
+    "exp19": {"task": "t3", "variants": ["DC", "DI", "DL", "DS", "DR", "DG"], "n": "N_EXPL", "target_project": "admin-feature-orders", "classifier": "exp3", "judge_rubric": "t3"},
+    "exp20": {"task": "t5", "variants": ["NC", "NL", "NR", "NG"], "n": "N_EXPL", "target_project": "catalog-feature", "classifier": "exp5", "judge_rubric": "t5"}
   },
   "priority": [
     ["exp6:F", "exp6:G", "exp6:H", "exp7:F", "exp7:P"],
@@ -47,6 +66,8 @@
     ["exp13:HD", "exp13:HO", "exp13:HH"],
     ["exp14:J", "exp14:JO"],
     ["exp15:JN", "exp15:JE"],
-    ["exp16:JEO", "exp16:JED"]
+    ["exp16:JEO", "exp16:JED"],
+    ["exp17:QA", "exp17:QD", "exp17:QB", "exp18:QE", "exp18:QF"],
+    ["exp17:A", "exp19:DC", "exp19:DI", "exp19:DL", "exp19:DS", "exp19:DR", "exp19:DG", "exp20:NC", "exp20:NL", "exp20:NR", "exp20:NG"]
   ]
 }
