@@ -1,0 +1,2749 @@
+{
+ "summary": {
+  "runs_total": 332,
+  "runs_with_nx_ai_claude_md": 266,
+  "nx_docs (MCP docs tool)": [
+   0,
+   266
+  ],
+  "PLUGIN.md / node_modules docs read": [
+   0,
+   266
+  ],
+  "web lookup (WebSearch, curl; WebFetch not available)": [
+   0,
+   332
+  ],
+  "nx ... --help": [
+   7,
+   266
+  ],
+  "nx --help, scaffolding task": [
+   6,
+   10
+  ],
+  "nx-generate skill, scaffolding task": [
+   10,
+   10
+  ],
+  "nx-generate skill, other tasks": [
+   1,
+   256
+  ],
+  "nx-workspace skill (\"invoke first\")": [
+   6,
+   266
+  ],
+  "nx-workspace skill, Haiku": [
+   6,
+   40
+  ],
+  "nx-workspace skill, Sonnet": [
+   0,
+   186
+  ],
+  "nx-workspace skill, Opus": [
+   0,
+   40
+  ]
+ },
+ "runs": [
+  {
+   "run": "exp11-E-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp11-E-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp11-E-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp11-E-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp11-E-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp11-E-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp11-E-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp11-E-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp11-E-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp11-E-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp11-EH-1",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp11-EH-10",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 14,
+   "counts": {}
+  },
+  {
+   "run": "exp11-EH-2",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 14,
+   "counts": {}
+  },
+  {
+   "run": "exp11-EH-3",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 15,
+   "counts": {}
+  },
+  {
+   "run": "exp11-EH-4",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp11-EH-5",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 16,
+   "counts": {}
+  },
+  {
+   "run": "exp11-EH-6",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp11-EH-7",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 13,
+   "counts": {}
+  },
+  {
+   "run": "exp11-EH-8",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 14,
+   "counts": {}
+  },
+  {
+   "run": "exp11-EH-9",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 11,
+   "counts": {}
+  },
+  {
+   "run": "exp11-FH-1",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 19,
+   "counts": {}
+  },
+  {
+   "run": "exp11-FH-10",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 14,
+   "counts": {}
+  },
+  {
+   "run": "exp11-FH-2",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp11-FH-3",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 18,
+   "counts": {
+    "skill:nx-workspace": 1
+   }
+  },
+  {
+   "run": "exp11-FH-4",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 12,
+   "counts": {}
+  },
+  {
+   "run": "exp11-FH-5",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 19,
+   "counts": {}
+  },
+  {
+   "run": "exp11-FH-6",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 26,
+   "counts": {}
+  },
+  {
+   "run": "exp11-FH-7",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 27,
+   "counts": {}
+  },
+  {
+   "run": "exp11-FH-8",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 15,
+   "counts": {}
+  },
+  {
+   "run": "exp11-FH-9",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp12-FH-1",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 15,
+   "counts": {
+    "skill:nx-workspace": 1
+   }
+  },
+  {
+   "run": "exp12-FH-10",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp12-FH-2",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 13,
+   "counts": {
+    "skill:nx-workspace": 1
+   }
+  },
+  {
+   "run": "exp12-FH-3",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {
+    "skill:nx-workspace": 1
+   }
+  },
+  {
+   "run": "exp12-FH-4",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp12-FH-5",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 17,
+   "counts": {
+    "skill:nx-workspace": 1
+   }
+  },
+  {
+   "run": "exp12-FH-6",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 11,
+   "counts": {}
+  },
+  {
+   "run": "exp12-FH-7",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 14,
+   "counts": {}
+  },
+  {
+   "run": "exp12-FH-8",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 11,
+   "counts": {}
+  },
+  {
+   "run": "exp12-FH-9",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 11,
+   "counts": {
+    "skill:nx-workspace": 1
+   }
+  },
+  {
+   "run": "exp12-FO-1",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp12-FO-10",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp12-FO-2",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp12-FO-3",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp12-FO-4",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp12-FO-5",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp12-FO-6",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 12,
+   "counts": {
+    "skill:nx-generate": 1,
+    "nx_help": 1
+   }
+  },
+  {
+   "run": "exp12-FO-7",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp12-FO-8",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp12-FO-9",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HD-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HD-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 15,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HD-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HD-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 13,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HD-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HD-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 11,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HD-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HD-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HD-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 16,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HD-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HH-1",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 13,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HH-10",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 15,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HH-2",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 12,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HH-3",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 16,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HH-4",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 15,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HH-5",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 13,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HH-6",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 11,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HH-7",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 14,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HH-8",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 14,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HH-9",
+   "nx_ai": true,
+   "model": "Haiku",
+   "scaffold_task": false,
+   "tool_calls": 12,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HO-1",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HO-10",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HO-2",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HO-3",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HO-4",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HO-5",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HO-6",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HO-7",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HO-8",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp13-HO-9",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp14-J-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp14-J-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp14-J-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp14-J-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp14-J-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp14-J-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp14-J-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp14-J-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp14-J-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp14-J-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp14-JO-1",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp14-JO-10",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp14-JO-2",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp14-JO-3",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp14-JO-4",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp14-JO-5",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp14-JO-6",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp14-JO-7",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 12,
+   "counts": {}
+  },
+  {
+   "run": "exp14-JO-8",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp14-JO-9",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JE-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JE-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JE-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JE-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JE-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JE-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JE-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JE-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 11,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JE-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 15,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JE-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JN-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JN-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JN-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 12,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JN-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JN-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JN-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JN-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JN-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JN-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp15-JN-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JED-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JED-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 12,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JED-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JED-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JED-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 11,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JED-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JED-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 16,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JED-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 14,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JED-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 14,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JED-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 15,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JEO-1",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 13,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JEO-10",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JEO-2",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JEO-3",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JEO-4",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JEO-5",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JEO-6",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JEO-7",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JEO-8",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp16-JEO-9",
+   "nx_ai": true,
+   "model": "Opus",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp6-F-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp6-F-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp6-F-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp6-F-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp6-F-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp6-F-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp6-F-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp6-F-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp6-F-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp6-F-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp6-G-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 12,
+   "counts": {}
+  },
+  {
+   "run": "exp6-G-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp6-G-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp6-G-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp6-G-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp6-G-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp6-G-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp6-G-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp6-G-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp6-G-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp6-H-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp6-H-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp6-H-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp6-H-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp6-H-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp6-H-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp6-H-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp6-H-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp6-H-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp6-H-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp7-F-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp7-F-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp7-F-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp7-F-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp7-F-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 3,
+   "counts": {}
+  },
+  {
+   "run": "exp7-F-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp7-F-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp7-F-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp7-F-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp7-F-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp7-P-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 2,
+   "counts": {}
+  },
+  {
+   "run": "exp7-P-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 2,
+   "counts": {}
+  },
+  {
+   "run": "exp7-P-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 2,
+   "counts": {}
+  },
+  {
+   "run": "exp7-P-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp7-P-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 3,
+   "counts": {}
+  },
+  {
+   "run": "exp7-P-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 3,
+   "counts": {}
+  },
+  {
+   "run": "exp7-P-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp7-P-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 3,
+   "counts": {}
+  },
+  {
+   "run": "exp7-P-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 2,
+   "counts": {}
+  },
+  {
+   "run": "exp7-P-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 2,
+   "counts": {}
+  },
+  {
+   "run": "exp8-A-1",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp8-A-2",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp8-A-3",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp8-A-4",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp8-A-5",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp8-A-6",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp8-A-7",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp8-A-8",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp8-K-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp8-K-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp8-K-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp8-K-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp8-K-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp8-K-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp8-K-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp8-K-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp8-L-1",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp8-L-2",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp8-L-3",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp8-L-4",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp8-L-5",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp8-L-6",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp8-L-7",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp8-L-8",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp8-M-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp8-M-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp8-M-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp8-M-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp8-M-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp8-M-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp8-M-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp8-M-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp9-S-1",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp9-S-10",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp9-S-2",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 3,
+   "counts": {}
+  },
+  {
+   "run": "exp9-S-3",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 3,
+   "counts": {}
+  },
+  {
+   "run": "exp9-S-4",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 3,
+   "counts": {}
+  },
+  {
+   "run": "exp9-S-5",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp9-S-6",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 3,
+   "counts": {}
+  },
+  {
+   "run": "exp9-S-7",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp9-S-8",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 3,
+   "counts": {}
+  },
+  {
+   "run": "exp9-S-9",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 3,
+   "counts": {}
+  },
+  {
+   "run": "exp9-T-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp9-T-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp9-T-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp9-T-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp9-T-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp9-T-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp9-T-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp9-T-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp9-T-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp9-T-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 3,
+   "counts": {}
+  },
+  {
+   "run": "exp9-U-1",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp9-U-10",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp9-U-2",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp9-U-3",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp9-U-4",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp9-U-5",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp9-U-6",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 3,
+   "counts": {}
+  },
+  {
+   "run": "exp9-U-7",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp9-U-8",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp9-U-9",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 3,
+   "counts": {}
+  },
+  {
+   "run": "exp1-A-1",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp1-A-10",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp1-A-2",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp1-A-3",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp1-A-4",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp1-A-5",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp1-A-6",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp1-A-7",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp1-A-8",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp1-A-9",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp1-B-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp1-B-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp1-B-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp1-B-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp1-B-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp1-B-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp1-B-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp1-B-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp1-B-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp1-B-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp1-C-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp1-C-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp1-C-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp1-C-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp1-C-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp1-C-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp1-C-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp1-C-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp1-C-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp1-C-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp2-D-1",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp2-D-10",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp2-D-2",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp2-D-3",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp2-D-4",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp2-D-5",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp2-D-6",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp2-D-7",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp2-D-8",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp2-D-9",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp3-E-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp3-E-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp3-E-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp3-E-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp3-E-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp3-E-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp3-E-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp3-E-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp3-E-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp3-E-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 9,
+   "counts": {}
+  },
+  {
+   "run": "exp3-F-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp3-F-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp3-F-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 10,
+   "counts": {}
+  },
+  {
+   "run": "exp3-F-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp3-F-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp3-F-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 8,
+   "counts": {}
+  },
+  {
+   "run": "exp3-F-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp3-F-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp3-F-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp3-F-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": false,
+   "tool_calls": 7,
+   "counts": {}
+  },
+  {
+   "run": "exp5-A-1",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 5,
+   "counts": {}
+  },
+  {
+   "run": "exp5-A-10",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp5-A-2",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 24,
+   "counts": {}
+  },
+  {
+   "run": "exp5-A-3",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp5-A-4",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp5-A-5",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 6,
+   "counts": {}
+  },
+  {
+   "run": "exp5-A-6",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp5-A-7",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp5-A-8",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 3,
+   "counts": {}
+  },
+  {
+   "run": "exp5-A-9",
+   "nx_ai": false,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 4,
+   "counts": {}
+  },
+  {
+   "run": "exp5-B-1",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 7,
+   "counts": {
+    "skill:nx-generate": 1,
+    "nx_help": 1
+   }
+  },
+  {
+   "run": "exp5-B-10",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 17,
+   "counts": {
+    "skill:nx-generate": 1
+   }
+  },
+  {
+   "run": "exp5-B-2",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 7,
+   "counts": {
+    "skill:nx-generate": 1,
+    "nx_help": 1
+   }
+  },
+  {
+   "run": "exp5-B-3",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 9,
+   "counts": {
+    "skill:nx-generate": 1,
+    "nx_help": 1
+   }
+  },
+  {
+   "run": "exp5-B-4",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 8,
+   "counts": {
+    "skill:nx-generate": 1,
+    "nx_help": 1
+   }
+  },
+  {
+   "run": "exp5-B-5",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 6,
+   "counts": {
+    "skill:nx-generate": 1,
+    "nx_help": 1
+   }
+  },
+  {
+   "run": "exp5-B-6",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 6,
+   "counts": {
+    "skill:nx-generate": 1,
+    "nx_help": 1
+   }
+  },
+  {
+   "run": "exp5-B-7",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 9,
+   "counts": {
+    "skill:nx-generate": 1
+   }
+  },
+  {
+   "run": "exp5-B-8",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 6,
+   "counts": {
+    "skill:nx-generate": 1
+   }
+  },
+  {
+   "run": "exp5-B-9",
+   "nx_ai": true,
+   "model": "Sonnet",
+   "scaffold_task": true,
+   "tool_calls": 6,
+   "counts": {
+    "skill:nx-generate": 1
+   }
+  }
+ ]
+}
