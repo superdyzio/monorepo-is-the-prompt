@@ -58,7 +58,9 @@ def subject_cmd(info, var, task_file):
     args = ['claude', '-p', f'"$(cat {task_file})"',
             '--model', var.get('model', CFG['SUBJECT_MODEL']), '--effort', CFG['SUBJECT_EFFORT'],
             '--output-format', 'stream-json', '--verbose',
-            '--max-turns', str(CFG['MAX_TURNS']), '--max-budget-usd', CFG['MAX_BUDGET_USD_PER_RUN'],
+            '--max-turns', str(CFG['MAX_TURNS']),
+            # local model: Claude Code bills it as uncached Claude, so the $ cap would end long runs early (DECISIONS #43)
+            '--max-budget-usd', '100000' if var.get('endpoint') == 'local' else CFG['MAX_BUDGET_USD_PER_RUN'],
             '--permission-mode', 'bypassPermissions', '--permission-prompts', 'none',
             '--strict-mcp-config', '--mcp-config', mcp,
             '--disallowedTools', *DISALLOWED]
