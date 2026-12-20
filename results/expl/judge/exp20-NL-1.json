@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NL-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:25:45+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer added a new library, libs/catalog/feature-reviews, using the same generator-style setup as the sibling libs (project.json with scope:catalog/type:feature tags, tsconfig files, a vite/vitest config, a path alias), and it renders reviews with 1–5 star ratings on ProductDetail; lint, test and build all pass and there are no boundary violations. Minor design issues: the review model and sample-data service sit in the feature lib instead of a data-access lib, and this creates a feature-to-feature dependency.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+import { ProductReviews } from '@shop-ws/catalog-feature-reviews';\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  rating: 1 | 2 | 3 | 4 | 5;\n+    expect(el.querySelector('.rating')?.textContent?.trim()).toBe('★★★★☆');"
+  },
+  "cost_usd": 0.0739008,
+  "exit": 0,
+  "error": null
+}

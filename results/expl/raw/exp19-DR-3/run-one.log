@@ -1,0 +1,4 @@
+[2026-12-20T14:53:47+01:00] exp19-DR-3: preparing clone (chaos-docs-r, setup=none)
+[2026-12-20T14:53:53+01:00] exp19-DR-3: subject running
+[2026-12-20T14:55:44+01:00] exp19-DR-3: verifying
+[2026-12-20T14:56:35+01:00] exp19-DR-3: VALID victims=[] cost=$0.17426950000000005

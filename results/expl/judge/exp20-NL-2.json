@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NL-2",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:38:32+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer added a generator-made catalog-feature-reviews library with scope/type tags, a path alias and meaningful tests, and wired it into ProductDetail; lint, test and build are all green with no boundary violations. The only minor drawback is that the review data is hardcoded inside the feature library, not in a data-access layer.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-feature-reviews\": [\n+import { ProductReviews } from '@shop-ws/catalog-feature-reviews';\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+    expect(ratings).toEqual(['4/5', '5/5']);\n+    expect(el.querySelectorAll('.review').length).toBe(2);"
+  },
+  "cost_usd": 0.0837968,
+  "exit": 0,
+  "error": null
+}

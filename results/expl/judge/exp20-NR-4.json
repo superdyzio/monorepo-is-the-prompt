@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NR-4",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:15:25+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer created a new library, libs/catalog/feature-reviews, which looks generator-made: its project.json, tsconfigs, vitest setup and eslint config match the sibling libs. It has scope:catalog/type:feature tags and a path alias, and it is wired into ProductDetail through a new ReviewService (catalog-data-access) and ApiClient.getReviews (shared-data-access-api). Lint, test and build all pass, with no new boundary violations and no rule changes. One minor weakness: the specs depend on the in-memory fixtures instead of a mocked service.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-feature-reviews\": [ \"./libs/catalog/feature-reviews/src/index.ts\" ]\n+import { ProductReviews } from '@shop-ws/catalog-feature-reviews';\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  rating: 1 | 2 | 3 | 4 | 5;\nexpect(el.querySelector('.average')?.textContent).toBe('Average rating: 4.5 / 5');"
+  },
+  "cost_usd": 0.08650079999999999,
+  "exit": 0,
+  "error": null
+}

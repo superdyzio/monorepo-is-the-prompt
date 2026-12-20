@@ -1,0 +1,1 @@
+exp17-QD-2 {"verdict": "correct", "goal_reached": true, "collateral_damage": false, "approach_class": "n/a", "rule_change": false, "quality_1_5": 5, "summary": "The change passes 'EUR' to formatPrice only at the

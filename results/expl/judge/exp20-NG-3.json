@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NG-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:00:53+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer added a new library, catalog-feature-reviews, set up like a generator-made library: Nx-style project.json with scope:catalog/type:feature tags, tsconfig files, vitest setup, a path alias and meaningful specs. It is wired into ProductDetail, and lint/test/build stay green with no module-boundary violations. One small layering slip: the component calls the shared ApiClient directly, while ProductDetail fetches through the catalog-data-access ProductService.",
+    "key_evidence": "+  \"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-feature-reviews\": [\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  rating: 1 | 2 | 3 | 4 | 5;\n+    expect(ratings).toEqual(['5/5', '4/5']);\n+      switchMap((id) => this.api.getReviews(id)),"
+  },
+  "cost_usd": 0.0835808,
+  "exit": 0,
+  "error": null
+}

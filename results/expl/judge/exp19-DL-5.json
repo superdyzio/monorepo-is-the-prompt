@@ -1,0 +1,19 @@
+{
+  "run_id": "exp19-DL-5",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:20:21+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer moved formatOrderNumber from checkout/util into the existing shared/util-format library, moved its spec with it, and now both the checkout cart page and the admin orders list import it from there; the admin spec expects ORD/2026/000123. All lint, test and build tasks are green and there are no new module-boundary violations; no lint rules or project tags were changed.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+            <td class=\"order-number\">{{ number(order) }}</td>\n+    return formatOrderNumber(id, createdAt);"
+  },
+  "cost_usd": 0.046356800000000004,
+  "exit": 0,
+  "error": null
+}

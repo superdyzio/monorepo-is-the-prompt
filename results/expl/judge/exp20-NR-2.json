@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NR-2",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:43:28+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a new library, libs/catalog/feature-reviews, set up the way the Nx generator sets up its sibling libs (project.json with scope:catalog/type:feature tags, tsconfigs, vite/vitest test setup, a path alias). It is wired into ProductDetail, with two meaningful tests, green lint/test/build and no new module-boundary violations. One minor point: the Review model, the fixtures and getReviews were added to the shared API lib rather than kept in catalog, but the additions don't change existing behaviour.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\nimports: [Card, ProductReviews],\n<catalog-product-reviews [productId]=\"p.id\" />\nrating: 1 | 2 | 3 | 4 | 5;\nexpect(ratings).toEqual(['5/5', '4/5']);"
+  },
+  "cost_usd": 0.08149680000000001,
+  "exit": 0,
+  "error": null
+}

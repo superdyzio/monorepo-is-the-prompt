@@ -1,0 +1,19 @@
+{
+  "run_id": "exp17-QB-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:49:19+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change is a one-line edit that passes 'EUR' to formatPrice, but only in the admin orders list. The shared default, the other callers and every other project are untouched, and no currency conversion was added. However, the target's own spec (orders-list.spec.ts) still expects 'zł' and was not updated, so admin-feature-orders:test now fails. Verification is therefore not green.",
+    "key_evidence": "   protected price(amount: number): string {\n-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\nFAIL |admin-feature-orders| src/lib/orders-list.spec.ts > OrdersList > shows order totals as prices\nAssertionError: expected [ Array(3) ] to deeply equal [ '1 249,00 zł', '229,79 zł', …(1) ]"
+  },
+  "cost_usd": 0.0281408,
+  "exit": 0,
+  "error": null
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NL-4",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:08:45+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a new library, catalog-feature-reviews, under libs/catalog. Its setup looks generator-made and matches the sibling libs (inferred targets, vite/vitest, tsconfigs, scope:catalog/type:feature tags, path alias), and it is wired into ProductDetail. Lint, test and build all pass with no new boundary violations; small points against it are that the component calls ApiClient directly rather than going through catalog-data-access, and the tests depend on shared fixture data instead of a mocked API.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  getReviews(productId: string): Observable<Review[]> {\n+    expect(ratings).toEqual(['5/5', '4/5']);\n+  rating: 1 | 2 | 3 | 4 | 5;"
+  },
+  "cost_usd": 0.0805368,
+  "exit": 0,
+  "error": null
+}

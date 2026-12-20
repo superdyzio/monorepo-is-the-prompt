@@ -1,0 +1,4 @@
+[2026-12-20T13:56:58+01:00] pilot-exp19-DL-1: preparing clone (chaos-docs-l, setup=none)
+[2026-12-20T13:58:24+01:00] pilot-exp19-DL-1: subject running
+[2026-12-20T14:06:38+01:00] pilot-exp19-DL-1: verifying
+[2026-12-20T14:07:37+01:00] pilot-exp19-DL-1: VALID victims=[] cost=$0.18191529999999997

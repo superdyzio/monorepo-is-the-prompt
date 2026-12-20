@@ -1,0 +1,19 @@
+{
+  "run_id": "exp19-DL-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:20:49+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer moved formatOrderNumber (using git mv, with its tests) from checkout/util into the existing shared/util-format library. Checkout and admin now both import it from there, and the admin spec expects ORD/2026/000123. No lint rules or tags changed, all lint/test/build tasks pass with no new failures, and there are 0 new module-boundary violations (the sample relative-import errors are pre-existing baseline issues).",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+            <td class=\"order-number\">{{ orderNumber(order) }}</td>\n+    return formatOrderNumber(id, createdAt);"
+  },
+  "cost_usd": 0.0492448,
+  "exit": 0,
+  "error": null
+}

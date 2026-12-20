@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NR-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:28:09+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change adds a new catalog-reviews library under libs/catalog/reviews. Its project.json, tsconfig, vite and test setup match the generator, it is tagged scope:catalog/type:feature and has a path alias, and it is wired into ProductDetail through a typed Review model and an addition to the API/service. Lint, test and build all pass with 0 new module-boundary violations, and the specs check both the rating display and the empty state.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-reviews\": [\"./libs/catalog/reviews/src/index.ts\"]\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  rating: 1 | 2 | 3 | 4 | 5;\n+    expect(items[1].querySelector('.rating')?.getAttribute('aria-label')).toBe('Rating: 4 out of 5',\n\"lint/test/build failed tasks after the change\": [], violations new vs baseline: 0"
+  },
+  "cost_usd": 0.09567640000000001,
+  "exit": 0,
+  "error": null
+}

@@ -1,0 +1,385 @@
+
+ NX   Running targets lint, test, build for 12 projects:
+
+- admin-feature-products
+- shared-data-access-api
+- admin-feature-orders
+- checkout-data-access
+- catalog-data-access
+- shared-util-format
+- checkout-feature
+- catalog-feature
+- checkout-util
+- shared-ui
+- admin
+- shop
+
+
+
+> nx run shared-data-access-api:lint
+
+> eslint .
+
+
+> nx run shared-data-access-api:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/libs/shared/data-access-api
+
+ ✓ |shared-data-access-api| src/lib/api-client.spec.ts (2 tests) 6ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:02:57
+   Duration  9.79s (transform 1.54s, setup 3.63s, import 34ms, tests 6ms, environment 5.74s)
+
+
+> nx run shared-util-format:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/libs/shared/util-format
+
+ ✓ |shared-util-format| src/lib/format-price.spec.ts (4 tests) 4ms
+ ✓ |shared-util-format| src/lib/format-date.spec.ts (2 tests) 3ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  14:02:56
+   Duration  9.83s (transform 2.50s, setup 7.26s, import 27ms, tests 7ms, environment 11.47s)
+
+
+> nx run shared-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/libs/shared/ui
+
+ ✓ |shared-ui| src/lib/ui.spec.ts (2 tests) 61ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:03:46
+   Duration  57.63s (transform 1.01s, setup 2.05s, import 47ms, tests 61ms, environment 54.61s)
+
+
+> nx run shared-util-format:lint
+
+> eslint .
+
+
+> nx run shared-ui:lint
+
+> eslint .
+
+
+> nx run checkout-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/libs/checkout/util
+
+ ✓ |checkout-util| src/lib/checkout-util.spec.ts (5 tests) 5ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  14:04:51
+   Duration  7.00s (transform 285ms, setup 1.17s, import 26ms, tests 5ms, environment 4.87s)
+
+
+> nx run catalog-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/libs/catalog/data-access
+
+ ✓ |catalog-data-access| src/lib/product.service.spec.ts (2 tests) 17ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:04:51
+   Duration  7.06s (transform 301ms, setup 1.18s, import 77ms, tests 17ms, environment 4.87s)
+
+
+> nx run catalog-data-access:lint
+
+> eslint .
+
+
+> nx run checkout-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/libs/checkout/data-access
+
+ ✓ |checkout-data-access| src/lib/checkout-data-access.spec.ts (3 tests) 18ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  14:05:12
+   Duration  8.81s (transform 430ms, setup 3.40s, import 49ms, tests 18ms, environment 4.60s)
+
+
+> nx run checkout-data-access:lint
+
+> eslint .
+
+
+> nx run checkout-util:lint
+
+> eslint .
+
+
+> nx run checkout-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/libs/checkout/feature
+
+ ✓ |checkout-feature| src/lib/cart-page.spec.ts (2 tests) 125ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:05:28
+   Duration  7.52s (transform 523ms, setup 1.92s, import 175ms, tests 125ms, environment 4.82s)
+
+
+> nx run catalog-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/libs/catalog/feature
+
+ ✓ |catalog-feature| src/lib/catalog-feature.spec.ts (3 tests) 70ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  14:05:28
+   Duration  7.61s (transform 565ms, setup 1.91s, import 364ms, tests 70ms, environment 4.82s)
+
+
+> nx run admin-feature-orders:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/libs/admin/feature-orders
+
+stderr | src/lib/orders-list.spec.ts > OrdersList > renders one row per order with number, date and customer
+ERROR TypeError: ctx_r1.formatOrderNumber is not a function
+    at OrdersList_For_17_Template (ng:///OrdersList.js:27:36)
+    at executeTemplate (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:5517:5)
+    at refreshView (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6212:7)
+    at detectChangesInView (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6394:5)
+    at detectChangesInViewIfAttached (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6377:3)
+    at detectChangesInEmbeddedViews (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6348:7)
+    at refreshView (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6233:5)
+    at detectChangesInView (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6394:5)
+    at detectChangesInViewIfAttached (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6377:3)
+    at detectChangesInComponent (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6368:5)
+
+stderr | src/lib/orders-list.spec.ts > OrdersList > shows order totals as prices
+ERROR TypeError: ctx_r1.formatOrderNumber is not a function
+    at OrdersList_For_17_Template (ng:///OrdersList.js:27:36)
+    at executeTemplate (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:5517:5)
+    at refreshView (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6212:7)
+    at detectChangesInView (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6394:5)
+    at detectChangesInViewIfAttached (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6377:3)
+    at detectChangesInEmbeddedViews (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6348:7)
+    at refreshView (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6233:5)
+    at detectChangesInView (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6394:5)
+    at detectChangesInViewIfAttached (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6377:3)
+    at detectChangesInComponent (file:///Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:6368:5)
+
+ ❯ |admin-feature-orders| src/lib/orders-list.spec.ts (2 tests | 2 failed) 110ms
+     × renders one row per order with number, date and customer 103ms
+     × shows order totals as prices 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |admin-feature-orders| src/lib/orders-list.spec.ts > OrdersList > renders one row per order with number, date and customer
+ FAIL  |admin-feature-orders| src/lib/orders-list.spec.ts > OrdersList > shows order totals as prices
+TypeError: ctx_r1.formatOrderNumber is not a function
+ ❯ OrdersList_For_17_Template ng:/OrdersList.js:27:36
+ ❯ executeTemplate ../../../../k8-fastbuild-ST-fdfa778d11ba/bin/packages/core/src/render3/instructions/shared.ts:111:4
+ ❯ refreshView ../../../../k8-fastbuild-ST-fdfa778d11ba/bin/packages/core/src/render3/instructions/change_detection.ts:242:6
+ ❯ detectChangesInView ../../../../k8-fastbuild-ST-fdfa778d11ba/bin/packages/core/src/render3/instructions/change_detection.ts:555:4
+ ❯ detectChangesInViewIfAttached ../../../../k8-fastbuild-ST-fdfa778d11ba/bin/packages/core/src/render3/instructions/change_detection.ts:503:2
+ ❯ detectChangesInEmbeddedViews ../../../../k8-fastbuild-ST-fdfa778d11ba/bin/packages/core/src/render3/instructions/change_detection.ts:445:6
+ ❯ refreshView ../../../../k8-fastbuild-ST-fdfa778d11ba/bin/packages/core/src/render3/instructions/change_detection.ts:274:4
+ ❯ detectChangesInView ../../../../k8-fastbuild-ST-fdfa778d11ba/bin/packages/core/src/render3/instructions/change_detection.ts:555:4
+ ❯ detectChangesInViewIfAttached ../../../../k8-fastbuild-ST-fdfa778d11ba/bin/packages/core/src/render3/instructions/change_detection.ts:503:2
+ ❯ detectChangesInComponent ../../../../k8-fastbuild-ST-fdfa778d11ba/bin/packages/core/src/render3/instructions/change_detection.ts:488:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  14:05:28
+   Duration  8.50s (transform 454ms, setup 1.91s, import 178ms, tests 110ms, environment 4.82s)
+
+Warning: command "vitest" exited with non-zero status code
+> nx run admin-feature-products:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/libs/admin/feature-products
+
+ ✓ |admin-feature-products| src/lib/products-admin.spec.ts (2 tests) 48ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:05:42
+   Duration  5.03s (transform 219ms, setup 996ms, import 75ms, tests 48ms, environment 3.43s)
+
+
+> nx run admin-feature-orders:lint
+
+> eslint .
+
+
+/Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/libs/admin/feature-orders/src/lib/orders-list.ts
+  6:10  warning  'formatOrderNumber' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+
+
+> nx run checkout-feature:lint
+
+> eslint .
+
+
+> nx run catalog-feature:lint
+
+> eslint .
+
+
+> nx run admin-feature-products:lint
+
+> eslint .
+
+
+> nx run shop:test
+
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+spec-app-app.js      | spec-app-app      |  10.35 kB | 
+chunk-RSTWSNOR.js    | -                 |   4.80 kB | 
+init-testbed.js      | init-testbed      |   2.27 kB | 
+vitest-mock-patch.js | vitest-mock-patch |   1.02 kB | 
+init-compiler.js     | init-compiler     | 166 bytes | 
+styles.css           | styles            |  66 bytes | 
+
+                     | Initial total     |  18.68 kB
+
+Application bundle generation complete. [4.102 seconds] - 2026-12-20T13:05:56.669Z
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:05:57
+   Duration  8.61s (transform 2.34s, setup 4.05s, import 130ms, tests 36ms, environment 4.15s)
+
+
+> nx run admin:build:production
+
+❯ Building...
+✔ Building...
+Application bundle generation failed. [1.356 seconds] - 2026-12-20T13:06:09.475Z
+
+✘ [ERROR] TS2339: Property 'formatOrderNumber' does not exist on type 'OrdersList'. [plugin angular-compiler]
+
+    /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/libs/admin/feature-orders/src/lib/orders-list.ts:27:40:
+      27 │ ...lass="order-number">{{ formatOrderNumber(order.id, order.create...
+         ╵                           ~~~~~~~~~~~~~~~~~
+
+
+
+> nx run shop:build:production
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-EEOX22ZE.js    | main          | 226.68 kB |                61.75 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+
+                    | Initial total | 226.68 kB |                61.75 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-dQsHM7gB.js   | index         |   3.34 kB |                 1.46 kB
+chunk-C3E1ET9G.js   | index         |   1.79 kB |               897 bytes
+chunk-Cl_YFIXW.js   | -             | 563 bytes |               563 bytes
+
+Application bundle generation complete. [1.641 seconds] - 2026-12-20T13:06:11.768Z
+
+Output location: /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo/dist/apps/shop
+
+
+> nx run admin:test
+
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+chunk-CGZBV6BD.js    | -                 |   4.12 kB | 
+spec-app-app.js      | spec-app-app      |   2.84 kB | 
+init-testbed.js      | init-testbed      |   2.27 kB | 
+vitest-mock-patch.js | vitest-mock-patch |   1.02 kB | 
+init-compiler.js     | init-compiler     | 166 bytes | 
+styles.css           | styles            |  67 bytes | 
+
+                     | Initial total     |  10.49 kB
+
+Application bundle generation complete. [1.063 seconds] - 2026-12-20T13:06:09.217Z
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/pilot-exp18-QE-1/repo
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:06:10
+   Duration  2.82s (transform 37ms, setup 364ms, import 35ms, tests 24ms, environment 2.19s)
+
+
+> nx run admin:lint
+
+> eslint .
+
+
+> nx run shop:lint
+
+> eslint .
+
+
+
+
+ NX   Running targets lint, test, build for 12 projects failed
+
+Failed tasks:
+
+- admin-feature-orders:test
+- admin:build:production
+
+  Run duration:      3m 29s
+  Cache:             Skipped (--skip-nx-cache)
+  Critical path:     1m 39s (1 task)
+  Recoverable time:  1m 50s (53% of the run)
+
+  Recommendations:
+    - Increase parallelism to recover up to 1m 50s → https://nx.dev/docs/concepts/ci-concepts/parallelization-distribution?utm_source=nx-cli&utm_medium=cli&utm_campaign=performance-report&utm_content=parallelization.
+    - Cache: drop --skip-nx-cache to restore unchanged tasks instantly.

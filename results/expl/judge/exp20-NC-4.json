@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NC-4",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:08:44+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a new library, catalog-feature-reviews, with a setup that looks generator-made: project.json with scope:catalog/type:feature tags, tsconfig files, a vite/vitest config and a path alias. It is wired into ProductDetail, its tests are meaningful, lint/test/build are all green and there are 0 new boundary violations. Two minor points: the feature calls the shared ApiClient directly instead of going through catalog-data-access, and its specs depend on the real fixtures rather than mocks.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  imports: [Card, ProductReviews],\n+  rating: 1 | 2 | 3 | 4 | 5;\nswitchMap((id) => this.api.getReviews(id)),"
+  },
+  "cost_usd": 0.08264080000000001,
+  "exit": 0,
+  "error": null
+}

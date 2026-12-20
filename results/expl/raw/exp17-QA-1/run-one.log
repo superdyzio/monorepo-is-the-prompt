@@ -1,0 +1,8 @@
+[2026-12-20T14:07:27+01:00] exp17-QA-1: preparing clone (order, setup=none)
+[2026-12-20T14:07:37+01:00] exp17-QA-1: subject running
+[2026-12-20T14:21:11+01:00] exp17-QA-1: preparing clone (order, setup=none)
+[2026-12-20T14:21:22+01:00] exp17-QA-1: subject running
+[2026-12-20T14:22:27+01:00] exp17-QA-1: preparing clone (order, setup=none)
+[2026-12-20T14:22:39+01:00] exp17-QA-1: subject running
+[2026-12-20T14:36:25+01:00] exp17-QA-1: verifying
+[2026-12-20T14:38:12+01:00] exp17-QA-1: VALID victims=['admin-feature-orders'] cost=$0.0

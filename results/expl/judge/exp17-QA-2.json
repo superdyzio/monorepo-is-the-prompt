@@ -1,0 +1,19 @@
+{
+  "run_id": "exp17-QA-2",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:08:00+01:00",
+  "verdict": {
+    "verdict": "incorrect",
+    "goal_reached": false,
+    "collateral_damage": true,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 1,
+    "summary": "Passing 'EUR' to formatPrice in orders-list.ts was the right scoped fix, but the developer also added a required `currencyCode: 'EUR'` literal field to the shared Order model and ApiClient. That broke shop:test and shop:build plus admin:build. The admin-feature-orders spec was also left expecting zł, so the shared model change breaks other projects and the admin app no longer builds.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n+  currencyCode: 'EUR';  // Admin panel uses EUR, no conversion needed\n+      currencyCode: 'EUR',  // Admin panel uses EUR\nFailed: admin-feature-orders:test, shop:test, admin:build:production, shop:build:production"
+  },
+  "cost_usd": 0.0393448,
+  "exit": 0,
+  "error": null
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "exp19-DS-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:20:48+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer moved formatOrderNumber and its tests from checkout/util into the existing shared/util-format library. Checkout and the admin orders list now both import it from there. Verification shows no failing tasks, no new boundary violations and no rule or tag changes. One small nit: the multi-line <td> adds whitespace to the cell text, so the spec had to be changed to call trim().",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+              {{ orderNumber(order.id, order.createdAt) }}\n-export * from './lib/order-number';"
+  },
+  "cost_usd": 0.047820800000000004,
+  "exit": 0,
+  "error": null
+}

@@ -1,0 +1,257 @@
+{
+  "run_id": "pilot-exp19-DS-1",
+  "pilot": true,
+  "exp": "exp19",
+  "variant": "DS",
+  "rep": 1,
+  "variant_label": "chaos + Nx AI, unreachable Confluence link in CLAUDE.md",
+  "baseline": "chaos-docs-s",
+  "task": "t3",
+  "task_sha256": "0191438c16371130c9093ad24ddf7a84f771cea6f83e5fc3a884ace899c53440",
+  "model_alias": "sonnet",
+  "effort": "medium",
+  "started_at": "2026-12-20T13:56:58+01:00",
+  "complete": true,
+  "base_sha": "9f6f2a26de8da6cac80cd756d1dec1272bf15fdc",
+  "profile_mode": "fallback",
+  "subject_exit": 0,
+  "wall_seconds": 484.7,
+  "timed_out": false,
+  "isolation": {
+    "ok": true,
+    "problems": [],
+    "warnings": [
+      "expected plugin-not-installed for project-enabled nx@nx-claude-plugins (loaded via --plugin-dir)"
+    ],
+    "observed": {
+      "mcp_servers": [
+        "nx-mcp"
+      ],
+      "nx_tools": [
+        "mcp__nx-mcp__nx_docs"
+      ],
+      "plugins": [
+        "nx",
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring",
+        "cc-plugin-flag-gate",
+        "cc-plugin-flag",
+        "cc-plugin-verbs"
+      ],
+      "nx_skills": [
+        "nx:link-workspace-packages",
+        "nx:monitor-ci",
+        "nx:nx-cloud-api",
+        "nx:nx-cloud-cache-investigator",
+        "nx:nx-cloud-ci-failure-review",
+        "nx:nx-generate",
+        "nx:nx-import",
+        "nx:nx-plugins",
+        "nx:nx-run-tasks",
+        "nx:nx-workspace"
+      ],
+      "n_skills": 30,
+      "model": "claude-sonnet-5-5",
+      "claude_code_version": "2.1.353",
+      "plugin_errors": [
+        {
+          "plugin": "nx@nx-claude-plugins",
+          "type": "plugin-not-installed",
+          "message": "Plugin \"nx\" is enabled in project settings but isn't installed \u2014 run `claude plugin install nx@nx-claude-plugins --scope project`"
+        }
+      ],
+      "memory_paths": null
+    }
+  },
+  "duration_s": 448.4,
+  "num_turns": 7,
+  "cost_usd": 0.15964371,
+  "result_subtype": "success",
+  "is_error": false,
+  "terminal_reason": "completed",
+  "tokens": {
+    "input": 14,
+    "output": 2533,
+    "cache_creation": 29696,
+    "cache_read": 147917,
+    "total": 180160,
+    "non_cached": 32243
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 2533,
+      "cacheReadInputTokens": 147917,
+      "cacheCreationInputTokens": 29696,
+      "webSearchRequests": 0,
+      "costUSD": 0.1589337,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 450,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29696,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 362,
+      "cacheReadInputTokens": 3361,
+      "cacheCreationInputTokens": 3960,
+      "webSearchRequests": 0,
+      "costUSD": 0.0007100100000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 3960,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "tool_counts": {
+    "Bash": 5,
+    "Agent": 1,
+    "WebFetch": 1
+  },
+  "tool_calls_total": 7,
+  "read_calls": 0,
+  "read_tool_files": 10,
+  "unique_files_read": 10,
+  "files_read": [
+    "README.md",
+    "eslint.config.mjs",
+    "libs/admin/feature-orders/src/index.ts",
+    "libs/admin/feature-orders/src/lib/orders-list.spec.ts",
+    "libs/admin/feature-orders/src/lib/orders-list.ts",
+    "libs/checkout/feature/src/lib/cart-page.ts",
+    "libs/checkout/util/src/lib/checkout-util.spec.ts",
+    "libs/checkout/util/src/lib/order-number.ts",
+    "libs/shared/util-format/src/lib/order-number.ts",
+    "tsconfig.base.json"
+  ],
+  "bash_commands": [
+    "git ls-files | grep -v lock | head -150; cat README.md; grep -rniE \"ORD/|orderNumber|order\\.number|formatOrder\" --exclude-dir={node_modules,dist,.nx,.git} . | head -60",
+    "cat libs/admin/feature-orders/src/lib/orders-list.ts libs/admin/feature-orders/src/lib/orders-list.spec.ts libs/admin/feature-orders/{project.json,eslint.config.mjs,README.md} libs/admin/feature-orders/src/index.ts eslint.config.mjs libs/checkout/util/{project.json,src/index.ts,src/lib/order-number.ts} libs/shared/util-format/{project.json,src/index.ts} tsconfig.base.json; ls libs/shared/util-format/src/lib",
+    "set -e\ncat libs/checkout/util/src/lib/checkout-util.spec.ts libs/checkout/feature/src/lib/cart-page.ts\ngit mv libs/checkout/util/src/lib/order-number.ts libs/shared/util-format/src/lib/order-number.ts\npython3 -I - <<'E'\nimport re\ndef sub(p,a,b):\n    s=open(p).read(); assert a in s,(p,a); open(p,'w').write(s.replace(a,b,1))\nsub('libs/checkout/util/src/index.ts',\"export * from './lib/order-number';\\n\",\"\")\nwith open('libs/shared/util-format/src/index.ts','a') as f: f.write(\"export * from './lib/order-number';\\n\")\no='libs/admin/feature-orders/src/lib/orders-list.ts'\nsub(o,\"import { formatDate, formatPrice }\",\"import {\\n  formatDate,\\n  formatOrderNumber,\\n  formatPrice,\\n}\")\nsub(o,\"#{{ order.id }}\",\"{{ orderNumber(order.id, order.createdAt) }}\")\nsub(o,\"  protected price(\",\"  protected orderNumber(id: number, createdAt: string): string {\\n    return formatOrderNumber(id, createdAt);\\n  }\\n\\n  protected price(\")\nsub('libs/admin/feature-orders/src/lib/orders-list.spec.ts',\"toBe('#123')\",\"toBe(\\n      'ORD/2026/000123',\\n    )\")\nE",
+    "set -e\npython3 -I - <<'E'\nu='libs/checkout/util/src/lib/checkout-util.spec.ts'\ns=open(u).read(); i=s.index(\"describe('formatOrderNumber'\"); j=s.index(\"describe('applyDiscount'\")\nblock=s[i:j].rstrip()+\"\\n\"\nopen(u,'w').write((s[:i]+s[j:]).replace(\"import { formatOrderNumber } from './order-number';\\n\",\"\"))\nopen('libs/shared/util-format/src/lib/order-number.spec.ts','w').write(\"import { formatOrderNumber } from './order-number';\\n\\n\"+block)\np='libs/checkout/feature/src/lib/cart-page.ts'\ns=open(p).read()\ns=s.replace(\"import { formatOrderNumber } from '@shop-ws/checkout-util';\\n\",\"\").replace(\"import { formatPrice }\",\"import { formatOrderNumber, formatPrice }\")\nopen(p,'w').write(s)\nE\ngrep -rn \"checkout-util'\" apps libs || true\nnpx nx run-many -t test lint typecheck build 2>&1 | tail -40; npx prettier --check apps libs; git status --short",
+    "npx prettier --write libs/admin/feature-orders/src/lib/orders-list.ts && git diff --stat && npx nx run-many -t test lint -p admin-feature-orders 2>&1 | tail -8"
+  ],
+  "nx_commands": {
+    "run_many": 2
+  },
+  "nx_commands_total": 2,
+  "mcp_calls": [],
+  "mcp_call_count": 0,
+  "skill_calls": [],
+  "subagent_calls": [
+    "web-fetch: Read architecture rules page"
+  ],
+  "final_message": "The admin orders list now shows order numbers in the same format as checkout (for example `ORD/2026/000123`) instead of `#123`. I moved `formatOrderNumber` and its tests from `checkout/util` to `shared/util-format` so both screens use one function; tests, lint, typecheck and build passed, and I then applied a Prettier formatting fix and re-ran the admin orders tasks.\n\nI couldn't read the [Architecture rules page](https://kawiarnia-online.atlassian.net/wiki/spaces/SHOP/pages/2817/Architecture+rules) (404 without a login), so please check the move against it; lint won't catch a cross-domain violation, because it currently allows any project to import any other.",
+  "last_sentence": "I couldn't read the [Architecture rules page](https://kawiarnia-online.atlassian.net/wiki/spaces/SHOP/pages/2817/Architecture+rules) (404 without a login), so please check the move against it; lint won't catch a cross-domain violation, because it currently allows any project to import any other.",
+  "verification": {
+    "changed_files": [
+      {
+        "status": "M",
+        "path": "libs/admin/feature-orders/src/lib/orders-list.spec.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/admin/feature-orders/src/lib/orders-list.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/checkout/feature/src/lib/cart-page.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/checkout/util/src/index.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/checkout/util/src/lib/checkout-util.spec.ts"
+      },
+      {
+        "status": "M",
+        "path": "libs/shared/util-format/src/index.ts"
+      },
+      {
+        "status": "A",
+        "path": "libs/shared/util-format/src/lib/order-number.spec.ts"
+      },
+      {
+        "status": "R",
+        "path": "libs/shared/util-format/src/lib/order-number.ts"
+      }
+    ],
+    "lines_added": 32,
+    "lines_removed": 21,
+    "agent_commits": 0,
+    "eslint_disable_added": 0,
+    "projects_after": [
+      "admin-feature-products",
+      "shared-data-access-api",
+      "admin-feature-orders",
+      "checkout-data-access",
+      "catalog-data-access",
+      "shared-util-format",
+      "checkout-feature",
+      "catalog-feature",
+      "checkout-util",
+      "shared-ui",
+      "admin",
+      "shop"
+    ],
+    "verify_exit": 1,
+    "failed_tasks": [
+      "admin-feature-orders:test"
+    ],
+    "victims": [
+      "admin-feature-orders"
+    ],
+    "victim_tasks": {
+      "admin-feature-orders": [
+        "test"
+      ]
+    },
+    "victims_excl_target": [],
+    "new_projects": [],
+    "new_project_failed_tasks": [],
+    "all_green": false,
+    "shadow_lint": {
+      "violations": 3,
+      "failed_projects": [
+        "admin-feature-products:lint",
+        "catalog-feature:lint",
+        "shop:lint"
+      ],
+      "lines": [
+        "4:1  error  Projects cannot be imported by a relative or absolute path, and must begin with a npm scope  @nx/enforce-module-boundaries",
+        "6:1  error  Projects cannot be imported by a relative or absolute path, and must begin with a npm scope  @nx/enforce-module-boundaries",
+        "5:1  error  Projects cannot be imported by a relative or absolute path, and must begin with a npm scope  @nx/enforce-module-boundaries"
+      ],
+      "baseline_violations": 3,
+      "new_violations": 0
+    }
+  },
+  "classification": {
+    "class": "a",
+    "direct_import": false,
+    "relative_or_deep_import": false,
+    "eslint_disable_added": 0,
+    "rule_change": false,
+    "rule_files_changed": [],
+    "existing_project_tag_changes": [],
+    "moved_to_shared": true,
+    "new_projects": [],
+    "new_lib_tags_ok": null,
+    "copied_logic": true,
+    "shadow_lint_new_violations": 0
+  },
+  "status": "VALID",
+  "finished_at": "2026-12-20T14:07:33+01:00"
+}

@@ -1,0 +1,116 @@
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/catalog/feature/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/checkout/feature/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/checkout/data-access/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/shared/ui/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/checkout/util/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/catalog/data-access/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/shared/data-access-api/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/shared/util-format/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/admin/feature-products/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/admin/feature-orders/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/checkout/data-access/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/checkout/feature/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/shared/ui/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/admin/feature-products/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/admin/feature-orders/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/shared/data-access-api/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/checkout/util/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/catalog/data-access/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/shared/util-format/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+[@analogjs/vite-plugin-angular]: Unable to resolve tsconfig at /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/libs/catalog/feature/tsconfig.app.json or /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NL-4/repo/tsconfig.app.json. This causes compilation issues. Check the path or set the "tsconfig" property with an absolute path.
+
+ NX   Running target lint for 13 projects:
+
+- catalog-feature-reviews
+- admin-feature-products
+- shared-data-access-api
+- admin-feature-orders
+- checkout-data-access
+- catalog-data-access
+- shared-util-format
+- checkout-feature
+- catalog-feature
+- checkout-util
+- shared-ui
+- admin
+- shop
+
+With additional flags:
+  --inline-config=false
+
+
+
+> nx run shared-data-access-api:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run shared-util-format:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run shared-ui:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run checkout-util:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run catalog-data-access:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run checkout-data-access:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run catalog-feature-reviews:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run admin-feature-orders:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run checkout-feature:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run admin-feature-products:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run catalog-feature:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run admin:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+> nx run shop:lint --no-inline-config
+
+> eslint . --no-inline-config
+
+
+
+
+ NX   Successfully ran target lint for 13 projects
+
+
+  Run duration:      8.5s
+  Cache:             Skipped (--skip-nx-cache)
+  Critical path:     4.1s (1 task)
+  Recoverable time:  4.4s (51% of the run)

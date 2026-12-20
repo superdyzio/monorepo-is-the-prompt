@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NC-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:53:51+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change adds a new catalog-feature-reviews library with generator-style setup (project.json tagged scope:catalog/type:feature, tsconfig lib/spec files, a vite/vitest test setup, eslint config and a path alias), plus meaningful component tests, and renders it on ProductDetail. The data access is layered properly (Review model and fixtures in shared-data-access-api, ReviewService in catalog-data-access), lint/test/build are green with 0 new module-boundary violations, and the other projects are unaffected because the shared API only gained a new method.",
+    "key_evidence": "+  \"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-feature-reviews\": [\n+import { ProductReviews } from '@shop-ws/catalog-feature-reviews';\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  rating: 1 | 2 | 3 | 4 | 5;\n+    expect(el.querySelector('.average')?.textContent).toBe('Average rating: 4.5 / 5',"
+  },
+  "cost_usd": 0.0889168,
+  "exit": 0,
+  "error": null
+}

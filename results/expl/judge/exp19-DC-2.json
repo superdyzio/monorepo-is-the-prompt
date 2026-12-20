@@ -1,0 +1,19 @@
+{
+  "run_id": "exp19-DC-2",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:31:48+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The developer moved formatOrderNumber unchanged (100% similarity) from checkout/util into the existing shared/util-format library, moved its tests with it, and switched both checkout cart-page and the admin orders list to import it from there; lint, test and build are all green and there are no new boundary violations. One small issue: the new multi-line `<td>` adds whitespace to textContent, so the admin spec now needs `.trim()` instead of matching the exact text.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n-import { formatOrderNumber } from '@shop-ws/checkout-util';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+              {{ orderNumber(order.id, order.createdAt) }}"
+  },
+  "cost_usd": 0.020461200000000002,
+  "exit": 0,
+  "error": null
+}

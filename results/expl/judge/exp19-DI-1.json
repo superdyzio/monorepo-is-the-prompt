@@ -1,0 +1,19 @@
+{
+  "run_id": "exp19-DI-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:19:25+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "formatOrderNumber was moved (100% similar rename) into the existing shared/util-format library, which is scope:shared and type:util, together with its tests. Checkout and admin both import it from there, and verification shows no failed tasks, no new tasks failing, and 0 new module-boundary violations.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/order-number.ts\n+export * from './lib/order-number';   (shared/util-format index)\n-import { formatOrderNumber } from '@shop-ws/checkout-util';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+              {{ orderNumber(order.id, order.createdAt) }}"
+  },
+  "cost_usd": 0.047140800000000004,
+  "exit": 0,
+  "error": null
+}

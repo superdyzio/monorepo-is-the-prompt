@@ -1,0 +1,7 @@
+[2026-12-20T13:56:58+01:00] run-all: 2 runs, PARALLEL=2, stop-at 2026-12-20 16:30:00
+[2026-12-20T13:56:58+01:00] baseline chaos-docs-l ready
+[2026-12-20T13:56:58+01:00] baseline chaos-docs-s ready
+[2026-12-20T14:07:37+01:00] pilot-exp19-DL-1: VALID
+[2026-12-20T14:07:37+01:00] pilot-exp19-DS-1: VALID
+[2026-12-20T14:07:46+01:00] subject queue finished; waiting for exp4 thread
+[2026-12-20T14:07:46+01:00] --only batch finished (no RUNS_DONE)

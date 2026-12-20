@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NL-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:55:55+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a new library, catalog-feature-reviews, under libs/catalog/feature-reviews. Its setup matches the sibling libraries (project.json, tsconfig, vitest), it has scope:catalog/type:feature tags and a path alias, it has meaningful tests, and it is used in ProductDetail; lint/test/build pass and there are no module-boundary violations. One small weakness: the reviews are static fixture data inside the feature lib instead of coming from a data-access layer, which is acceptable here but not ideal.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+import { ProductReviews } from '@shop-ws/catalog-feature-reviews';\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+    expect(ratings).toEqual(['5/5', '4/5']);\n\"lint/test/build failed tasks after the change\": []"
+  },
+  "cost_usd": 0.0768728,
+  "exit": 0,
+  "error": null
+}

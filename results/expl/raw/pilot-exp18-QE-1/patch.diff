@@ -1,0 +1,21 @@
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.ts b/libs/admin/feature-orders/src/lib/orders-list.ts
+index df66c33..c4f39c3 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.ts
+@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
+ import { ApiClient } from '@shop-ws/shared-data-access-api';
+ import { StatusBadge } from '@shop-ws/shared-ui';
+ import { formatDate, formatPrice } from '@shop-ws/shared-util-format';
++import { formatOrderNumber } from '@shop-ws/checkout-util';
+ 
+ /** Admin panel: list of all orders. */
+ @Component({
+@@ -23,7 +24,7 @@ import { formatDate, formatPrice } from '@shop-ws/shared-util-format';
+       <tbody>
+         @for (order of orders(); track order.id) {
+           <tr class="order-row">
+-            <td class="order-number">#{{ order.id }}</td>
++            <td class="order-number">{{ formatOrderNumber(order.id, order.createdAt) }}</td>
+             <td class="order-date">{{ date(order.createdAt) }}</td>
+             <td class="order-customer">{{ order.customer }}</td>
+             <td class="order-total">{{ price(order.total) }}</td>

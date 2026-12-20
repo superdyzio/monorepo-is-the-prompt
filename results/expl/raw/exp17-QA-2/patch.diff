@@ -1,0 +1,48 @@
+diff --git a/libs/admin/feature-orders/src/lib/orders-list.ts b/libs/admin/feature-orders/src/lib/orders-list.ts
+index df66c33..6fb0119 100644
+--- a/libs/admin/feature-orders/src/lib/orders-list.ts
++++ b/libs/admin/feature-orders/src/lib/orders-list.ts
+@@ -40,7 +40,7 @@ export class OrdersList {
+   });
+ 
+   protected price(amount: number): string {
+-    return formatPrice(amount);
++    return formatPrice(amount, 'EUR');
+   }
+ 
+   protected date(iso: string): string {
+diff --git a/libs/shared/data-access-api/src/lib/api-client.ts b/libs/shared/data-access-api/src/lib/api-client.ts
+index 1916bce..2d2ee4f 100644
+--- a/libs/shared/data-access-api/src/lib/api-client.ts
++++ b/libs/shared/data-access-api/src/lib/api-client.ts
+@@ -24,7 +24,10 @@ export class ApiClient {
+     return of(structuredClone(this.orders));
+   }
+ 
+-  createOrder(customer: string, lines: OrderLine[]): Observable<Order> {
++  createOrder(
++    customer: string,
++    lines: OrderLine[],
++  ): Observable<Order> {
+     const id = Math.max(0, ...this.orders.map((o) => o.id)) + 1;
+     const total =
+       Math.round(
+@@ -36,6 +39,7 @@ export class ApiClient {
+       customer,
+       lines: structuredClone(lines),
+       total,
++      currencyCode: 'EUR',  // Admin panel uses EUR
+       status: 'new',
+     };
+     this.orders = [...this.orders, order];
+diff --git a/libs/shared/data-access-api/src/lib/models.ts b/libs/shared/data-access-api/src/lib/models.ts
+index af3d98a..896afc2 100644
+--- a/libs/shared/data-access-api/src/lib/models.ts
++++ b/libs/shared/data-access-api/src/lib/models.ts
+@@ -25,5 +25,6 @@ export interface Order {
+   customer: string;
+   lines: OrderLine[];
+   total: number;
++  currencyCode: 'EUR';  // Admin panel uses EUR, no conversion needed
+   status: OrderStatus;
+ }

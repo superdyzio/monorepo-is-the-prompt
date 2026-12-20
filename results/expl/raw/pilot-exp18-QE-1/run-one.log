@@ -1,0 +1,4 @@
+[2026-12-20T13:48:35+01:00] pilot-exp18-QE-1: preparing clone (chaos, setup=overlay-nx-ai)
+[2026-12-20T13:48:59+01:00] pilot-exp18-QE-1: subject running
+[2026-12-20T14:01:46+01:00] pilot-exp18-QE-1: verifying
+[2026-12-20T14:07:18+01:00] pilot-exp18-QE-1: VALID victims=['admin-feature-orders'] cost=$0.0

@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NG-4",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:15:25+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a new library generated with the Nx generator, libs/catalog/feature-reviews, tagged scope:catalog/type:feature and given a path alias and Vitest tests that test real behaviour. It is used in ProductDetail, lint/test/build all pass and there are no new boundary violations. One small design point: the review data comes from the shared ApiClient through additions to the model, fixtures and API, not through a catalog data-access layer like sibling features use. That change only adds code and breaks nothing.",
+    "key_evidence": "+  \"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-feature-reviews\": [\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+    expect(ratings).toEqual(['4/5', '3/5']);\n+  getReviews(productId: string): Observable<Review[]> {\n+  rating: 1 | 2 | 3 | 4 | 5;"
+  },
+  "cost_usd": 0.0820728,
+  "exit": 0,
+  "error": null
+}

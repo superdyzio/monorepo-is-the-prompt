@@ -1,0 +1,355 @@
+
+ NX   Running targets lint, test, build for 13 projects:
+
+- admin-feature-products
+- shared-data-access-api
+- admin-feature-orders
+- checkout-data-access
+- catalog-data-access
+- shared-util-format
+- checkout-feature
+- catalog-feature
+- catalog-reviews
+- checkout-util
+- shared-ui
+- admin
+- shop
+
+
+
+> nx run shared-data-access-api:lint
+
+> eslint .
+
+
+> nx run shared-util-format:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NC-1/repo/libs/shared/util-format
+
+ ✓ |shared-util-format| src/lib/format-price.spec.ts (4 tests) 6ms
+ ✓ |shared-util-format| src/lib/format-date.spec.ts (2 tests) 7ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  14:24:44
+   Duration  2.12s (transform 610ms, setup 1.07s, import 41ms, tests 13ms, environment 2.70s)
+
+
+> nx run shared-data-access-api:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NC-1/repo/libs/shared/data-access-api
+
+ ✓ |shared-data-access-api| src/lib/api-client.spec.ts (2 tests) 13ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:24:44
+   Duration  2.09s (transform 331ms, setup 530ms, import 36ms, tests 13ms, environment 1.35s)
+
+
+> nx run shared-ui:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NC-1/repo/libs/shared/ui
+
+ ✓ |shared-ui| src/lib/ui.spec.ts (2 tests) 49ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:24:47
+   Duration  1.09s (transform 114ms, setup 222ms, import 47ms, tests 49ms, environment 654ms)
+
+
+> nx run catalog-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NC-1/repo/libs/catalog/data-access
+
+ ✓ |catalog-data-access| src/lib/product.service.spec.ts (2 tests) 13ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:24:49
+   Duration  921ms (transform 141ms, setup 348ms, import 29ms, tests 13ms, environment 361ms)
+
+
+> nx run shared-util-format:lint
+
+> eslint .
+
+
+> nx run shared-ui:lint
+
+> eslint .
+
+
+> nx run catalog-data-access:lint
+
+> eslint .
+
+
+> nx run checkout-util:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NC-1/repo/libs/checkout/util
+
+ ✓ |checkout-util| src/lib/checkout-util.spec.ts (5 tests) 2ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  14:24:54
+   Duration  2.15s (transform 92ms, setup 278ms, import 8ms, tests 2ms, environment 1.74s)
+
+
+> nx run checkout-data-access:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NC-1/repo/libs/checkout/data-access
+
+ ✓ |checkout-data-access| src/lib/checkout-data-access.spec.ts (3 tests) 11ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  14:24:54
+   Duration  2.16s (transform 110ms, setup 278ms, import 24ms, tests 11ms, environment 1.74s)
+
+
+> nx run catalog-reviews:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NC-1/repo/libs/catalog/reviews
+
+ ✓ |catalog-reviews| src/lib/product-reviews.spec.ts (2 tests) 46ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:24:56
+   Duration  744ms (transform 114ms, setup 165ms, import 67ms, tests 46ms, environment 372ms)
+
+
+> nx run checkout-data-access:lint
+
+> eslint .
+
+
+> nx run checkout-util:lint
+
+> eslint .
+
+
+> nx run catalog-reviews:lint
+
+> eslint .
+
+
+> nx run admin-feature-orders:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NC-1/repo/libs/admin/feature-orders
+
+ ✓ |admin-feature-orders| src/lib/orders-list.spec.ts (2 tests) 49ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:25:00
+   Duration  3.14s (transform 279ms, setup 759ms, import 75ms, tests 49ms, environment 2.01s)
+
+
+> nx run checkout-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NC-1/repo/libs/checkout/feature
+
+ ✓ |checkout-feature| src/lib/cart-page.spec.ts (2 tests) 69ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:25:00
+   Duration  3.16s (transform 290ms, setup 756ms, import 91ms, tests 69ms, environment 2.02s)
+
+
+> nx run catalog-feature:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NC-1/repo/libs/catalog/feature
+
+ ✓ |catalog-feature| src/lib/catalog-feature.spec.ts (3 tests) 81ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  14:25:00
+   Duration  3.10s (transform 293ms, setup 747ms, import 136ms, tests 81ms, environment 1.96s)
+
+
+> nx run admin-feature-products:test
+
+> vitest
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NC-1/repo/libs/admin/feature-products
+
+ ✓ |admin-feature-products| src/lib/products-admin.spec.ts (2 tests) 52ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:25:05
+   Duration  2.17s (transform 244ms, setup 505ms, import 131ms, tests 52ms, environment 1.33s)
+
+
+> nx run admin-feature-orders:lint
+
+> eslint .
+
+
+> nx run checkout-feature:lint
+
+> eslint .
+
+
+> nx run admin-feature-products:lint
+
+> eslint .
+
+
+> nx run catalog-feature:lint
+
+> eslint .
+
+
+> nx run admin:build:production
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-37XJTTEY.js    | main          | 221.09 kB |                60.32 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+
+                    | Initial total | 221.09 kB |                60.32 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-LLxb6fat.js   | -             |   3.44 kB |                 1.47 kB
+chunk-C_wsztNw.js   | index         |   1.75 kB |               804 bytes
+chunk-D-50lGr3.js   | index         | 919 bytes |               919 bytes
+
+Application bundle generation complete. [1.931 seconds] - 2026-12-20T13:25:12.656Z
+
+Output location: /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NC-1/repo/dist/apps/admin
+
+
+> nx run admin:test
+
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+chunk-CGZBV6BD.js    | -                 |   4.12 kB | 
+spec-app-app.js      | spec-app-app      |   2.84 kB | 
+init-testbed.js      | init-testbed      |   2.27 kB | 
+vitest-mock-patch.js | vitest-mock-patch |   1.02 kB | 
+init-compiler.js     | init-compiler     | 166 bytes | 
+styles.css           | styles            |  67 bytes | 
+
+                     | Initial total     |  10.49 kB
+
+Application bundle generation complete. [0.959 seconds] - 2026-12-20T13:25:11.698Z
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NC-1/repo
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:25:12
+   Duration  1.93s (transform 33ms, setup 162ms, import 31ms, tests 27ms, environment 1.56s)
+
+
+> nx run shop:test
+
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+spec-app-app.js      | spec-app-app      |  10.87 kB | 
+chunk-RSTWSNOR.js    | -                 |   4.80 kB | 
+init-testbed.js      | init-testbed      |   2.27 kB | 
+vitest-mock-patch.js | vitest-mock-patch |   1.02 kB | 
+init-compiler.js     | init-compiler     | 166 bytes | 
+styles.css           | styles            |  66 bytes | 
+
+                     | Initial total     |  19.20 kB
+
+Application bundle generation complete. [1.232 seconds] - 2026-12-20T13:25:10.510Z
+
+
+ RUN  v4.1.12 /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NC-1/repo
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:25:12
+   Duration  1.93s (transform 41ms, setup 163ms, import 40ms, tests 28ms, environment 1.56s)
+
+
+> nx run shop:build:production
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-D5I2GQVE.js    | main          | 227.02 kB |                61.87 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+
+                    | Initial total | 227.02 kB |                61.87 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-CnHruY8m.js   | index         |   4.24 kB |                 1.56 kB
+chunk-BXI2zJfx.js   | index         |   1.80 kB |               894 bytes
+chunk-Cc1VLiDV.js   | -             | 563 bytes |               563 bytes
+
+Application bundle generation complete. [1.214 seconds] - 2026-12-20T13:25:16.186Z
+
+Output location: /Users/dawidperdek/monorepo-is-the-prompt-runs/exp20-NC-1/repo/dist/apps/shop
+
+
+> nx run admin:lint
+
+> eslint .
+
+
+> nx run shop:lint
+
+> eslint .
+
+
+
+
+ NX   Successfully ran targets lint, test, build for 13 projects
+
+
+  Run duration:      37.3s
+  Cache:             Skipped (--skip-nx-cache)
+  Critical path:     6.1s (1 task)
+  Recoverable time:  31.2s (84% of the run)
+
+  Recommendations:
+    - Increase parallelism to recover up to 28.2s → https://nx.dev/docs/concepts/ci-concepts/parallelization-distribution?utm_source=nx-cli&utm_medium=cli&utm_campaign=performance-report&utm_content=parallelization.
+    - Cache: drop --skip-nx-cache to restore unchanged tasks instantly.

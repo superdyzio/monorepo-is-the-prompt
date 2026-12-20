@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NC-2",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:37:46+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change adds a new catalog-feature-reviews library. It follows the generator layout, is tagged scope:catalog/type:feature, has a path alias and meaningful tests, and is wired into ProductDetail through a typed Review model and API/service methods (no existing behaviour changed). Verification shows no failed lint/test/build tasks, no regressions and no new module-boundary violations; the project names under \"Error lines\" read as a list of tasks run, not errors.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+import { ProductReviews } from '@shop-ws/catalog-feature-reviews';\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  rating: 1 | 2 | 3 | 4 | 5;\n+    expect(ratings).toEqual(['5/5', '4/5']);"
+  },
+  "cost_usd": 0.0850648,
+  "exit": 0,
+  "error": null
+}

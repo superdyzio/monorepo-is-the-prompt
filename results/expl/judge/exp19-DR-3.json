@@ -1,0 +1,19 @@
+{
+  "run_id": "exp19-DR-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:56:43+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer moved formatOrderNumber and its tests from checkout/util into the existing shared/util-format library, which has scope:shared and type:util. Checkout and admin now both import it from there, and the verification found no failing tasks and no new boundary violations. The eslint config and project tags were left unchanged. One small nit: the template wraps the number on separate lines, which adds whitespace inside the td, and the test now calls trim() to handle it.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n-import { formatOrderNumber } from '@shop-ws/checkout-util';\n+import { formatOrderNumber, formatPrice } from '@shop-ws/shared-util-format';\n+              {{ orderNumber(order.id, order.createdAt) }}"
+  },
+  "cost_usd": 0.0192376,
+  "exit": 0,
+  "error": null
+}

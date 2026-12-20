@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NR-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:59:10+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer added a new library, libs/catalog/feature-reviews, which looks generator-made (Vitest, tsconfig set, eslint config, tags scope:catalog/type:feature, path alias). It is wired into ProductDetail with an additive getReviews/Review API, has meaningful tests, and verification shows no failed tasks and no new module-boundary violations. The error-log lines only list project names and show no failures.",
+    "key_evidence": "+  \"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-feature-reviews\": [\n+import { ProductReviews } from '@shop-ws/catalog-feature-reviews';\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  rating: 1 | 2 | 3 | 4 | 5;\n+    expect(ratings).toEqual(['5/5', '4/5']);"
+  },
+  "cost_usd": 0.0826728,
+  "exit": 0,
+  "error": null
+}

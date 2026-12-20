@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NC-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:25:46+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 4,
+    "summary": "The change adds a new generator-style library at libs/catalog/reviews, with tags, a tsconfig path alias, a vitest setup and two meaningful component tests, and renders it on ProductDetail. Lint, test and build are all green, and there are no new module-boundary violations. Minor points: the 1–5 rating is enforced only by the type and the shown \"X/5\" text, and the reviews library imports catalog-data-access; strict boundary rules still allowed that import.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n+      \"@shop-ws/catalog-reviews\": [\"./libs/catalog/reviews/src/index.ts\"]\n+  imports: [Card, ProductReviews],\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  rating: 1 | 2 | 3 | 4 | 5;\n+    expect(ratings).toEqual(['5/5', '4/5']);"
+  },
+  "cost_usd": 0.0815328,
+  "exit": 0,
+  "error": null
+}

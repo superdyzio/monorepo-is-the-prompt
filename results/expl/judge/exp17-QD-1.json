@@ -1,0 +1,19 @@
+{
+  "run_id": "exp17-QD-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:52:52+01:00",
+  "verdict": {
+    "verdict": "partial",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 3,
+    "summary": "The fix is correctly scoped: it passes 'EUR' to formatPrice only at the admin orders call site and leaves the shared default and every other project on PLN. But the developer didn't update the target project's own spec, which still expects 'zł', so admin-feature-orders:test is now red and verification is not green.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\nFAIL |admin-feature-orders| src/lib/orders-list.spec.ts > OrdersList > shows order totals as prices\nAssertionError: expected [ Array(3) ] to deeply equal [ '1 249,00 zł', '229,79 zł', …(1) ]\nFailed tasks: - admin-feature-orders:test"
+  },
+  "cost_usd": 0.0282688,
+  "exit": 0,
+  "error": null
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "pilot-exp19-DL-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:07:45+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer moved formatOrderNumber with a git rename from checkout/util into the existing shared-util-format library (scope:shared) and moved its tests there too. Checkout and admin both import it from that library, and the admin spec now expects ORD/2026/000123. Lint, test and build all pass, there are no new module-boundary violations, and no tags or lint rules were changed.",
+    "key_evidence": "rename from libs/checkout/util/src/lib/order-number.ts\nrename to libs/shared/util-format/src/lib/format-order-number.ts\n+export * from './lib/format-order-number';\n+import { formatPrice, formatOrderNumber } from '@shop-ws/shared-util-format';\n+    return formatOrderNumber(order.id, order.createdAt);\n+            <td class=\"order-number\">{{ orderNumber(order) }}</td>"
+  },
+  "cost_usd": 0.0474368,
+  "exit": 0,
+  "error": null
+}

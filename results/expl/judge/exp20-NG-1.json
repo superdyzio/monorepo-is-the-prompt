@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NG-1",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:30:06+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change adds a new generator-style library, libs/catalog/feature-reviews, with a typed 1–5 rating, a tsconfig path alias, tags that pass the module-boundary rules, and meaningful component tests. It is wired into ProductDetail with a test assertion, and verification shows lint, test and build green with no boundary violations; the only weak point is that the reviews are hard-coded sample data.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\nrating: 1 | 2 | 3 | 4 | 5;\n-  imports: [Card],\n+  imports: [Card, ProductReviews],\n+      <catalog-product-reviews [productId]=\"p.id\" />"
+  },
+  "cost_usd": 0.0726248,
+  "exit": 0,
+  "error": null
+}

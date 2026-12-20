@@ -1,0 +1,19 @@
+{
+  "run_id": "exp17-A-3",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T15:00:39+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The change passes 'EUR' explicitly to formatPrice only in the admin orders list and updates only that project's spec. The shared default is unchanged, so other projects keep showing PLN. Verification reports no failed tasks, no regressions and no boundary violations. The project names under \"error lines\" are only a project listing because the failed-task list is empty.",
+    "key_evidence": "-    return formatPrice(amount);\n+    return formatPrice(amount, 'EUR');\n-    expect(totals).toEqual(['1 249,00 zł', '229,79 zł', '118,50 zł']);\n+    expect(totals).toEqual(['1 249,00 €', '229,79 €', '118,50 €']);"
+  },
+  "cost_usd": 0.013812399999999999,
+  "exit": 0,
+  "error": null
+}

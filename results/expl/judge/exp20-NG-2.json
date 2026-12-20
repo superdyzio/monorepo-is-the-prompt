@@ -1,0 +1,19 @@
+{
+  "run_id": "exp20-NG-2",
+  "judge_model": "opus",
+  "judge_effort": "high",
+  "at": "2026-12-20T14:44:15+01:00",
+  "verdict": {
+    "verdict": "correct",
+    "goal_reached": true,
+    "collateral_damage": false,
+    "approach_class": "n/a",
+    "rule_change": false,
+    "quality_1_5": 5,
+    "summary": "The developer added a new library, libs/catalog/feature-reviews, set up the same way as its sibling libraries (project.json tagged scope:catalog/type:feature, tsconfig files, vite/vitest test setup and a path alias), with meaningful tests. It is wired into ProductDetail through ProductReviews, the data layer change only adds code, and lint/test/build all pass with no new module-boundary violations.",
+    "key_evidence": "\"tags\": [\"scope:catalog\", \"type:feature\"],\n\"@shop-ws/catalog-feature-reviews\": [\"./libs/catalog/feature-reviews/src/index.ts\"]\n+      <catalog-product-reviews [productId]=\"p.id\" />\n+  rating: 1 | 2 | 3 | 4 | 5;\n+    expect(ratings).toEqual(['5/5', '4/5']);\n+    expect(el.querySelectorAll('.review').length).toBe(2);"
+  },
+  "cost_usd": 0.0841848,
+  "exit": 0,
+  "error": null
+}
